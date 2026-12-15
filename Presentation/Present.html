@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supermarket POS · عرض المشروع</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183447;background:#f5f6f3;font:16px/1.65 Tahoma,Arial,sans-serif}
+a{color:#11695f;text-decoration:none}a:hover{text-decoration:underline}
+header{background:#112e3c;color:white}
+.wrap{max-width:1160px;margin:auto;padding:0 26px;display:flex}
+header .wrap{align-items:center;gap:14px;padding-block:18px}
+.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#b7eece;color:#123b3c}
+h1{font:700 22px Arial;margin:0;letter-spacing:-.6px}
+small,.kicker{font:700 11px/1.4 Arial;letter-spacing:1.55px;color:#9dddcf}
+header em{margin-left:auto;font-size:14px;font-style:normal;color:#d9f7ee}
+kbd{border:1px solid #89b2ad;border-bottom-width:3px;border-radius:6px;padding:2px 7px;font-weight:bold}
+main.wrap{align-items:flex-start;gap:34px;padding-block:25px}
+nav{position:sticky;top:15px;width:204px;flex-shrink:0;display:grid;gap:4px}
+nav a{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 7px;border-radius:9px;color:#365362;font-size:14px}
+nav a b{display:grid;place-items:center;width:32px;height:32px;background:#e5ebe8;border-radius:7px;font:bold 15px Arial}
+nav a span{direction:rtl}
+nav a:hover{background:#e9efec;text-decoration:none}nav a[aria-current]{background:#d6f0e5;color:#054f43;font-weight:bold}
+nav a[aria-current] b,button{background:#046958;color:white}
+.content{flex:1;min-width:0}
+article{scroll-margin-top:18px}
+.kicker{color:#147464}
+h2{font:700 clamp(24px,3vw,33px)/1.18 Arial;letter-spacing:-.7px;margin:6px 0}
+p{margin:10px 0 13px}bdi{direction:ltr}
+section{margin:15px 0;background:white;border-radius:13px;box-shadow:0 3px 6px #102e3c05;border:1px solid #d6e0dd;overflow:hidden}
+section p{margin:0 18px;padding:10px 0;border-bottom:1px solid #e2eae5}
+.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{padding:10px 15px 10px 20px;background:#eaf0ee;border-bottom:1px solid #d6e0dd}
+.bar b{font:700 15px/1.5 Consolas,monospace;color:#115e53}
+button{font:bold 15px Tahoma,Arial;border:none;padding:9px 19px;border-radius:8px;cursor:pointer}
+button:hover{background:#004f44}
+pre,code{font:14px/1.57 Consolas,'Liberation Mono',monospace;direction:ltr;tab-size:4}
+pre{overflow:auto;margin:0;padding:16px 20px;color:#203e55;white-space:pre}
+.kw{color:#184ba3;font-weight:600}.literal{color:#9b4815}.comment{color:#50766b}
+.result{border-right:4px solid #248574;background:#e2f2e9;padding:12px 18px;border-radius:9px;margin:12px 0}
+.result strong{color:#0a5b4d}
+details{margin:10px 0;background:white;border:1px solid #dae2df;border-radius:9px;font-size:14px;overflow:hidden}
+summary{cursor:pointer;padding:9px 14px;font-weight:bold;color:#355565}
+details p{padding:0 14px}
+.help{margin:0 0 19px;background:#fffdf5;border-color:#e6dcc2}
+.help summary{color:#775122}
+footer{flex-wrap:wrap;margin:18px 0 40px;font:bold 14px Arial}
+@media(max-width:800px){
+header em,nav span{display:none}.wrap{padding:0 14px}main.wrap{display:block;padding-block:0}
+nav{width:100%;padding:10px 0;display:flex;top:0;background:#f5f6f3;overflow-x:auto;z-index:1;gap:5px}
+nav a{padding:0}nav a b{width:31px;height:34px}
+h1{font-size:19px}article{scroll-margin-top:60px}pre,code{font-size:12px}pre{padding:12px}
+}
+</style></head>
+<body><header><div class="wrap">
+<div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h26l-4 15H7zM9 12l5-8m9 8-5-8M11 17l1 5m4-5v5m5-5-1 5"/></svg></div>
+<div><small>DATABASE 2 &nbsp; / &nbsp; PROJECT 17</small><h1>Supermarket POS</h1></div>
+<em dir="rtl">انسخ الكود &nbsp; ← &nbsp; اختار الاتصال &nbsp; ← &nbsp; <kbd>F5</kbd></em></div></header>
+<main class="wrap"><nav aria-label="التاسكات"><a href="#A" aria-label="A Users, Roles &amp; Privileges"><b>A</b><span>الصلاحيات</span></a><a href="#B" aria-label="B Tables, Constraints &amp; Data"><b>B</b><span>الجداول والقيود</span></a><a href="#C" aria-label="C ALTER USER &amp; Session Info"><b>C</b><span>الجلسة</span></a><a href="#D" aria-label="D Three Functions"><b>D</b><span>الدوال</span></a><a href="#E" aria-label="E REGISTER_PURCHASE"><b>E</b><span>تسجيل عملية شراء</span></a><a href="#F" aria-label="F Cursor FOR LOOP"><b>F</b><span>تقرير المشتريات</span></a><a href="#G" aria-label="G Customer Spending"><b>G</b><span>ترتيب العملاء</span></a><a href="#H" aria-label="H Details &amp; Summary Views"><b>H</b><span>الـ Views</span></a><a href="#I" aria-label="I Blocking"><b>I</b><span>انتظار الصف</span></a><a href="#J" aria-label="J Deadlock"><b>J</b><span>التعارض</span></a><a href="#K" aria-label="K Trigger &amp; Log Table"><b>K</b><span>سجل التغييرات</span></a></nav><div class="content">
+<details class="help" dir="rtl"><summary>قبل العرض &nbsp; · &nbsp; استخدم جلسات جديدة واقفل Auto Commit</summary><p>افتح <bdi>Worksheet</bdi> جديدة على الاتصال المكتوب، اقفل <bdi>Auto Commit</bdi>، والصق الكود واضغط <bdi>F5</bdi>. اقرأ النتيجة في <bdi>Script Output</bdi>. استخدم قاعدة المشروع الجاهزة على <bdi>XEPDB1</bdi> أو <bdi>FREEPDB1</bdi>. الأرقام تخص البيانات الأصلية.</p><p>استخدم جلسات مخصصة للعرض من غير شغل معلّق. في <bdi>I</bdi> و <bdi>J</bdi> انسخ كل خطوة لوحدها. لو وقفت في النص، اعمل <bdi>ROLLBACK</bdi> في الجلسة اللي ماسكة الصف ثم التانية بعد ما تفك. أرقام الجلسات والتسلسلات بتتغير، حتى بعد التراجع.</p></details>
+<article id="A"><div class="kicker">TASK A &nbsp; / &nbsp; 01 OF 11</div><h2>Users, Roles &amp; Privileges</h2><p dir="rtl">اعرض الدور وصلاحيات النظام وصلاحيات الجداول من قاموس البيانات.</p><section><div class="bar"><b>POS_DBA</b><button data-copy="A0">نسخ الكود</button></div><pre><code id="A0"><span class="comment">-- POS_DBA | Role, system privileges and object privileges</span>
+<span class="kw">SET</span> LINESIZE 160
+<span class="kw">SET</span> PAGESIZE 50
+<span class="kw">COLUMN</span> grantee <span class="kw">FORMAT</span> A15
+<span class="kw">COLUMN</span> permission <span class="kw">FORMAT</span> A44
+<span class="kw">COLUMN</span> admin_option <span class="kw">FORMAT</span> A12
+<span class="kw">COLUMN</span> grantable <span class="kw">FORMAT</span> A10
+
+<span class="kw">SELECT</span> grantee, <span class="literal">'ROLE'</span> <span class="kw">AS</span> kind, granted_role <span class="kw">AS</span> permission,
+       admin_option, NULL <span class="kw">AS</span> grantable
+<span class="kw">FROM</span> dba_role_privs
+<span class="kw">WHERE</span> grantee = <span class="literal">'MANAGER_USER'</span>
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> grantee, <span class="literal">'SYSTEM'</span>, privilege, admin_option, NULL
+<span class="kw">FROM</span> dba_sys_privs
+<span class="kw">WHERE</span> grantee <span class="kw">IN</span> (<span class="literal">'MANAGER_ROLE'</span>, <span class="literal">'USER1'</span>, <span class="literal">'USER2'</span>)
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> grantee, <span class="literal">'OBJECT'</span>, privilege || <span class="literal">' ON '</span> || owner || <span class="literal">'.'</span> || table_name,
+       NULL, grantable
+<span class="kw">FROM</span> dba_tab_privs
+<span class="kw">WHERE</span> grantee <span class="kw">IN</span> (<span class="literal">'MANAGER_ROLE'</span>, <span class="literal">'USER2'</span>)
+<span class="kw">ORDER BY</span> 1, 2, 3;</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>عند <bdi>USER1</bdi> شوف <bdi>CREATE SESSION</bdi> وعمود <bdi>ADMIN_OPTION = YES</bdi>. عند <bdi>USER2</bdi> شوف <bdi>SELECT ON USER1.PRODUCTS</bdi> وعمود <bdi>GRANTABLE = YES</bdi>.</div><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>GRANTEE         KIND   PERMISSION                                   ADMIN_OPTION GRANTABLE
+--------------- ------ -------------------------------------------- ------------ ----------
+MANAGER_ROLE    OBJECT SELECT ON SYS.V_$SESSION                                  NO
+MANAGER_ROLE    SYSTEM ALTER USER                                   NO
+MANAGER_ROLE    SYSTEM CREATE SESSION                               NO
+MANAGER_ROLE    SYSTEM CREATE USER                                  NO
+MANAGER_ROLE    SYSTEM GRANT ANY PRIVILEGE                          NO
+MANAGER_USER    ROLE   MANAGER_ROLE                                 NO
+USER1           SYSTEM CREATE PROCEDURE                             NO
+USER1           SYSTEM CREATE SEQUENCE                              NO
+USER1           SYSTEM CREATE SESSION                               YES
+USER1           SYSTEM CREATE TABLE                                 NO
+USER1           SYSTEM CREATE TRIGGER                               NO
+USER1           SYSTEM CREATE VIEW                                  NO
+USER2           OBJECT EXECUTE ON USER1.REGISTER_PURCHASE                        NO
+USER2           OBJECT INSERT ON USER1.PURCHASES                                 NO
+USER2           OBJECT SELECT ON USER1.CUSTOMERS                                 NO
+USER2           OBJECT SELECT ON USER1.PRODUCTS                                  YES
+USER2           OBJECT SELECT ON USER1.PURCHASES                                 NO
+USER2           OBJECT SELECT ON USER1.PURCHASES_LOG                             NO
+USER2           OBJECT SELECT ON USER1.PURCHASE_SEQ                              NO
+USER2           OBJECT UPDATE ON USER1.PRODUCTS                                  NO
+USER2           OBJECT UPDATE ON USER1.PURCHASES                                 NO
+USER2           SYSTEM CREATE SESSION                               NO
+
+22 rows selected.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/A_Users_Roles_Privileges" target="_blank" rel="noopener">Tasks / A &nbsp; · &nbsp; 05, 06, 07</a><a href="#B">Next &nbsp; B →</a></footer></article><article id="B"><div class="kicker">TASK B &nbsp; / &nbsp; 02 OF 11</div><h2>Tables, Constraints &amp; Data</h2><p dir="rtl">الاستعلام بيجمع القيود وأسماء الـ <bdi>sequences</bdi> وبيانات المنتجات والعملاء في نتيجة واحدة.</p><section><div class="bar"><b>POS_USER1</b><button data-copy="B0">نسخ الكود</button></div><pre><code id="B0"><span class="comment">-- POS_USER1 | P = primary key, R = foreign key, C = check, U = unique</span>
+<span class="kw">SET</span> LINESIZE 150
+<span class="kw">SET</span> PAGESIZE 50
+<span class="kw">COLUMN</span> source_name <span class="kw">FORMAT</span> A16
+<span class="kw">COLUMN</span> kind <span class="kw">FORMAT</span> A10
+<span class="kw">COLUMN</span> item <span class="kw">FORMAT</span> A28
+<span class="kw">COLUMN</span> details <span class="kw">FORMAT</span> A60
+
+<span class="kw">SELECT</span> table_name <span class="kw">AS</span> source_name, constraint_type <span class="kw">AS</span> kind,
+       constraint_name <span class="kw">AS</span> item, NVL(search_condition_vc, r_constraint_name) <span class="kw">AS</span> details
+<span class="kw">FROM</span> user_constraints
+<span class="kw">WHERE</span> generated = <span class="literal">'USER NAME'</span>
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="literal">'SEQUENCES'</span>, <span class="literal">'ID'</span>, sequence_name, NULL <span class="kw">FROM</span> user_sequences
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="literal">'PRODUCTS'</span>, <span class="literal">'DATA'</span>, name, category <span class="kw">FROM</span> products
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="literal">'CUSTOMERS'</span>, <span class="literal">'DATA'</span>, name, phone <span class="kw">FROM</span> customers
+<span class="kw">ORDER BY</span> 1, 2, 3;</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br><bdi>P</bdi> مفتاح أساسي، <bdi>R</bdi> مفتاح خارجي، <bdi>C</bdi> شرط، <bdi>U</bdi> قيمة فريدة. ورّيها جدول <bdi>PURCHASES_LOG</bdi>، والأربع <bdi>sequences</bdi>، وخمس منتجات وخمس عملاء.</div><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>SOURCE_NAME      KIND       ITEM                         DETAILS
+---------------- ---------- ---------------------------- ------------------------------------------------------------
+CUSTOMERS        DATA       Lina Adel                    01000000003
+CUSTOMERS        DATA       Maya Noor                    01000000001
+CUSTOMERS        DATA       Nora Zaki                    01000000004
+CUSTOMERS        DATA       Omar Sami                    01000000002
+CUSTOMERS        DATA       Tariq Ali                    01000000005
+CUSTOMERS        P          CUSTOMERS_PK
+CUSTOMERS        U          CUSTOMERS_PHONE_UQ
+PRODUCTS         C          PRODUCTS_PRICE_CK            Price &gt; 0
+PRODUCTS         C          PRODUCTS_STOCK_CK            StockQuantity &gt;= 0 AND StockQuantity = TRUNC(StockQuantity)
+PRODUCTS         DATA       Brown rice                   Grains
+PRODUCTS         DATA       Oat crackers                 Snacks
+PRODUCTS         DATA       Orange juice                 Drinks
+PRODUCTS         DATA       Plain yogurt                 Dairy
+PRODUCTS         DATA       Whole milk                   Dairy
+PRODUCTS         P          PRODUCTS_PK
+PURCHASES        C          PURCHASES_QTY_CK             Quantity &gt; 0 AND Quantity = TRUNC(Quantity)
+PURCHASES        C          PURCHASES_TOTAL_CK           Total &gt; 0
+PURCHASES        P          PURCHASES_PK
+PURCHASES        R          PURCHASES_CUSTOMER_FK        CUSTOMERS_PK
+PURCHASES        R          PURCHASES_PRODUCT_FK         PRODUCTS_PK
+PURCHASES_LOG    C          PURCHASES_LOG_ACTION_CK      ActionType IN (&#x27;INSERT&#x27;,&#x27;UPDATE&#x27;)
+PURCHASES_LOG    P          PURCHASES_LOG_PK
+SEQUENCES        ID         CUSTOMER_SEQ
+SEQUENCES        ID         LOG_SEQ
+SEQUENCES        ID         PRODUCT_SEQ
+SEQUENCES        ID         PURCHASE_SEQ
+
+26 rows selected.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/B_Tables_Constraints_Data" target="_blank" rel="noopener">Tasks / B &nbsp; · &nbsp; 01, 02, 07, 08</a><a href="#C">Next &nbsp; C →</a></footer></article><article id="C"><div class="kicker">TASK C &nbsp; / &nbsp; 03 OF 11</div><h2>ALTER USER &amp; Session Info</h2><p dir="rtl">شغّل البلوك كله مرة واحدة في جلسة مدير جديدة. الأمرين بيقفلوا <bdi>USER2</bdi> ويفتحوه فورًا. أوامر <bdi>ALTER USER</bdi> بتعمل <bdi>commit</bdi> تلقائي.</p><section><div class="bar"><b>POS_MANAGER</b><button data-copy="C0">نسخ الكود</button></div><pre><code id="C0"><span class="comment">-- POS_MANAGER | Run both statements together in a clean session.</span>
+<span class="kw">COLUMN</span> username <span class="kw">FORMAT</span> A16
+<span class="kw">ALTER USER</span> user2 ACCOUNT LOCK;
+<span class="kw">ALTER USER</span> user2 ACCOUNT UNLOCK;
+
+<span class="kw">SELECT</span> username, sid, serial#
+<span class="kw">FROM</span> v$session
+<span class="kw">WHERE</span> sid = SYS_CONTEXT(<span class="literal">'USERENV'</span>, <span class="literal">'SID'</span>);</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>هتشوف <bdi>MANAGER_USER</bdi> ورقم <bdi>SID</bdi> و <bdi>SERIAL#</bdi> لنفس الجلسة. لو وقفت بعد أول أمر، نفّذ <bdi>ALTER USER user2 ACCOUNT UNLOCK</bdi>; من المدير قبل ما تكمل.</div><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>User altered.
+
+
+User altered.
+
+
+USERNAME                SID    SERIAL#
+---------------- ---------- ----------
+MANAGER_USER            295      61169
+
+1 row selected.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/C_Alter_User_Session" target="_blank" rel="noopener">Tasks / C &nbsp; · &nbsp; 02, 04, 06</a><a href="#D">Next &nbsp; D →</a></footer></article><article id="D"><div class="kicker">TASK D &nbsp; / &nbsp; 04 OF 11</div><h2>Three Functions</h2><p dir="rtl">ثلاث دوال في <bdi>SELECT</bdi> واحد من <bdi>DUAL</bdi>. المتوسط لفئة <bdi>Dairy</bdi>، والإجمالي للعميل رقم <bdi>1</bdi>، وأكتر منتج اتباع بالكمية.</p><section><div class="bar"><b>POS_USER1</b><button data-copy="D0">نسخ الكود</button></div><pre><code id="D0"><span class="comment">-- POS_USER1 | Three functions, one row</span>
+<span class="kw">COLUMN</span> best_seller <span class="kw">FORMAT</span> A22
+<span class="kw">SELECT</span> ROUND(get_avg_purchase_total(<span class="literal">'Dairy'</span>), 2) <span class="kw">AS</span> dairy_average,
+       get_customer_total_spending(1) <span class="kw">AS</span> customer_1_total,
+       get_best_selling_product() <span class="kw">AS</span> best_seller
+<span class="kw">FROM</span> dual;</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>بالترتيب <bdi>4.33</bdi> و <bdi>10.50</bdi> و <bdi>Oat crackers</bdi>. المتوسط معروض لأقرب قرش.</div><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>DAIRY_AVERAGE CUSTOMER_1_TOTAL BEST_SELLER
+------------- ---------------- ----------------------
+         4.33             10.5 Oat crackers
+
+1 row selected.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/D_Functions" target="_blank" rel="noopener">Tasks / D &nbsp; · &nbsp; 01, 02, 03, 05</a><a href="#E">Next &nbsp; E →</a></footer></article><article id="E"><div class="kicker">TASK E &nbsp; / &nbsp; 05 OF 11</div><h2>REGISTER_PURCHASE</h2><p dir="rtl">جرّب شراء وحدة واحدة، وبعدها أربع طلبات مرفوضة. افتح كود الإجراء تحت لو المعيدة طلبت تشوف <bdi>RAISE_APPLICATION_ERROR</bdi>.</p><section><div class="bar"><b>POS_USER2</b><button data-copy="E0">نسخ الكود</button></div><pre><code id="E0"><span class="comment">-- POS_USER2 | One sale and four expected errors</span>
+<span class="kw">SET</span> SERVEROUTPUT <span class="kw">ON</span>
+<span class="kw">DECLARE</span>
+  stock NUMBER;
+  <span class="kw">PROCEDURE</span> try_sale(product_id NUMBER, customer_id NUMBER, qty NUMBER) IS
+  <span class="kw">BEGIN</span>
+    user1.register_purchase(product_id, customer_id, qty);
+    DBMS_OUTPUT.PUT_LINE(<span class="literal">'Sale accepted'</span>);
+  <span class="kw">EXCEPTION</span>
+    <span class="kw">WHEN</span> OTHERS <span class="kw">THEN</span>
+      <span class="kw">IF</span> SQLCODE NOT BETWEEN -20004 AND -20001 <span class="kw">THEN</span> <span class="kw">RAISE</span>; <span class="kw">END</span> <span class="kw">IF</span>;
+      DBMS_OUTPUT.PUT_LINE(SQLERRM);
+  <span class="kw">END</span>;
+<span class="kw">BEGIN</span>
+  <span class="kw">SAVEPOINT</span> demo_e;
+  <span class="kw">SELECT</span> stockquantity <span class="kw">INTO</span> stock <span class="kw">FROM</span> user1.products <span class="kw">WHERE</span> productid = 1;
+  DBMS_OUTPUT.PUT_LINE(<span class="literal">'Stock before = '</span> || stock);
+  try_sale(1, 1, 1);
+  <span class="kw">SELECT</span> stockquantity <span class="kw">INTO</span> stock <span class="kw">FROM</span> user1.products <span class="kw">WHERE</span> productid = 1;
+  DBMS_OUTPUT.PUT_LINE(<span class="literal">'Stock after = '</span> || stock);
+  try_sale(1, 1, stock + 1);  <span class="comment">-- Insufficient stock</span>
+  try_sale(-1, 1, 1);         <span class="comment">-- Unknown product</span>
+  try_sale(1, -1, 1);         <span class="comment">-- Unknown customer</span>
+  try_sale(1, 1, 0);          <span class="comment">-- Invalid quantity</span>
+  <span class="kw">ROLLBACK</span> TO demo_e;
+<span class="kw">EXCEPTION</span>
+  <span class="kw">WHEN</span> OTHERS <span class="kw">THEN</span>
+    <span class="kw">ROLLBACK</span> TO demo_e;
+    <span class="kw">RAISE</span>;
+<span class="kw">END</span>;
+/</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>المخزون <bdi>40</bdi> ثم <bdi>39</bdi>. الأخطاء المتوقعة بالترتيب هي <bdi>20001</bdi> للمخزون، <bdi>20002</bdi> للمنتج، <bdi>20003</bdi> للعميل، <bdi>20004</bdi> للكمية. البلوك بيرجع التغييرات.</div><details><summary>Original SQL · Create Procedure &nbsp; / &nbsp; للشرح فقط</summary><pre>CREATE OR REPLACE <span class="kw">PROCEDURE</span> register_purchase(p_product_id NUMBER, p_customer_id NUMBER, p_quantity NUMBER) IS
+  unit_price Products.Price%TYPE;
+  available  Products.StockQuantity%TYPE;
+  customers_found NUMBER;
+<span class="kw">BEGIN</span>
+  <span class="kw">SAVEPOINT</span> pos_register_start;
+  <span class="kw">IF</span> p_quantity IS NULL OR p_quantity &lt;= 0 OR p_quantity &lt;&gt; TRUNC(p_quantity) <span class="kw">THEN</span>
+    RAISE_APPLICATION_ERROR(-20004,<span class="literal">'Quantity must be a positive whole number.'</span>);
+  <span class="kw">END</span> <span class="kw">IF</span>;
+  <span class="kw">BEGIN</span>
+    <span class="kw">SELECT</span> Price, StockQuantity <span class="kw">INTO</span> unit_price, available
+    <span class="kw">FROM</span> Products
+    <span class="kw">WHERE</span> ProductID = p_product_id
+    <span class="kw">FOR</span> <span class="kw">UPDATE</span>;
+  <span class="kw">EXCEPTION</span> <span class="kw">WHEN</span> NO_DATA_FOUND <span class="kw">THEN</span>
+    RAISE_APPLICATION_ERROR(-20002,<span class="literal">'Unknown product.'</span>);
+  <span class="kw">END</span>;
+  <span class="kw">SELECT</span> COUNT(*) <span class="kw">INTO</span> customers_found
+  <span class="kw">FROM</span> Customers
+  <span class="kw">WHERE</span> CustomerID = p_customer_id;
+  <span class="kw">IF</span> customers_found=0 <span class="kw">THEN</span>
+    RAISE_APPLICATION_ERROR(-20003,<span class="literal">'Unknown customer.'</span>);
+  <span class="kw">END</span> <span class="kw">IF</span>;
+  <span class="kw">IF</span> available &lt; p_quantity <span class="kw">THEN</span>
+    RAISE_APPLICATION_ERROR(-20001,<span class="literal">'Insufficient stock.'</span>);
+  <span class="kw">END</span> <span class="kw">IF</span>;
+  <span class="kw">INSERT</span> <span class="kw">INTO</span> Purchases (PurchaseID, ProductID, CustomerID, PurchaseDate, Quantity, Total)
+  VALUES (purchase_seq.NEXTVAL, p_product_id, p_customer_id, SYSDATE, p_quantity, p_quantity*unit_price);
+  <span class="kw">UPDATE</span> Products <span class="kw">SET</span> StockQuantity=StockQuantity-p_quantity <span class="kw">WHERE</span> ProductID=p_product_id;
+<span class="kw">EXCEPTION</span> <span class="kw">WHEN</span> OTHERS <span class="kw">THEN</span>
+  <span class="kw">ROLLBACK</span> TO pos_register_start;
+  <span class="kw">RAISE</span>;
+<span class="kw">END</span>;
+/</pre></details><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>Stock before = 40
+Sale accepted
+Stock after = 39
+ORA-20001: Insufficient stock.
+ORA-20002: Unknown product.
+ORA-20003: Unknown customer.
+ORA-20004: Quantity must be a positive whole number.
+
+PL/SQL procedure successfully completed.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/E_Stored_Procedure" target="_blank" rel="noopener">Tasks / E &nbsp; · &nbsp; 01, 03, 04</a><a href="#F">Next &nbsp; F →</a></footer></article><article id="F"><div class="kicker">TASK F &nbsp; / &nbsp; 06 OF 11</div><h2>Cursor FOR LOOP</h2><p dir="rtl">اعرض الست مشتريات واشرح إن <bdi>IF</bdi> بيبدأ من <bdi>10</bdi> وحدات، و <bdi>ELSIF</bdi> من وحدتين، و <bdi>ELSE</bdi> لوحدة واحدة.</p><section><div class="bar"><b>POS_USER1</b><button data-copy="F0">نسخ الكود</button></div><pre><code id="F0"><span class="comment">-- POS_USER1 | One line per purchase</span>
+<span class="kw">SET</span> SERVEROUTPUT <span class="kw">ON</span>
+<span class="kw">DECLARE</span>
+  label_text VARCHAR2(16);
+<span class="kw">BEGIN</span>
+  <span class="kw">FOR</span> r <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> c.name <span class="kw">AS</span> customer, p.name <span class="kw">AS</span> product, p.category,
+           s.purchasedate, s.quantity, s.total
+    <span class="kw">FROM</span> purchases s
+    <span class="kw">JOIN</span> customers c <span class="kw">ON</span> c.customerid = s.customerid
+    <span class="kw">JOIN</span> products p <span class="kw">ON</span> p.productid = s.productid
+    <span class="kw">ORDER BY</span> s.purchaseid
+  ) <span class="kw">LOOP</span>
+    <span class="kw">IF</span> r.quantity &gt;= 10 <span class="kw">THEN</span>
+      label_text := <span class="literal">'BULK PURCHASE'</span>;
+    <span class="kw">ELSIF</span> r.quantity &gt;= 2 <span class="kw">THEN</span>
+      label_text := <span class="literal">'REGULAR'</span>;
+    <span class="kw">ELSE</span>
+      label_text := <span class="literal">'SINGLE ITEM'</span>;
+    <span class="kw">END</span> <span class="kw">IF</span>;
+
+    DBMS_OUTPUT.PUT_LINE(r.customer || <span class="literal">' | '</span> || r.product || <span class="literal">' | '</span> ||
+      r.category || <span class="literal">' | '</span> || TO_CHAR(r.purchasedate, <span class="literal">'YYYY-MM-DD HH24:MI'</span>) ||
+      <span class="literal">' | '</span> || r.quantity || <span class="literal">' | '</span> || r.total || <span class="literal">' | '</span> || label_text);
+  <span class="kw">END</span> <span class="kw">LOOP</span>;
+<span class="kw">END</span>;
+/</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>سطر واحد <bdi>SINGLE ITEM</bdi> وأربع سطور <bdi>REGULAR</bdi> وسطر واحد <bdi>BULK PURCHASE</bdi>.</div><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>Maya Noor | Whole milk | Dairy | 2026-12-15 13:17 | 1 | 2.5 | SINGLE ITEM
+Maya Noor | Brown rice | Grains | 2026-12-15 13:17 | 2 | 8 | REGULAR
+Omar Sami | Orange juice | Drinks | 2026-12-15 13:17 | 9 | 29.25 | REGULAR
+Lina Adel | Oat crackers | Snacks | 2026-12-15 13:17 | 10 | 18 | BULK PURCHASE
+Nora Zaki | Whole milk | Dairy | 2026-12-15 13:17 | 3 | 7.5 | REGULAR
+Omar Sami | Plain yogurt | Dairy | 2026-12-15 13:17 | 2 | 3 | REGULAR
+
+PL/SQL procedure successfully completed.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/F_Reporting_Block" target="_blank" rel="noopener">Tasks / F &nbsp; · &nbsp; 02</a><a href="#G">Next &nbsp; G →</a></footer></article><article id="G"><div class="kicker">TASK G &nbsp; / &nbsp; 07 OF 11</div><h2>Customer Spending</h2><p dir="rtl">رتّب العملاء حسب إجمالي الإنفاق. <bdi>LEFT JOIN</bdi> بيخلّي العميل اللي ما اشتراش يظهر برضه.</p><section><div class="bar"><b>POS_USER1</b><button data-copy="G0">نسخ الكود</button></div><pre><code id="G0"><span class="comment">-- POS_USER1 | Include customers with no purchases</span>
+<span class="kw">COLUMN</span> name <span class="kw">FORMAT</span> A22
+<span class="kw">SELECT</span> c.customerid, c.name, COUNT(s.purchaseid) <span class="kw">AS</span> purchases,
+       NVL(SUM(s.total), 0) <span class="kw">AS</span> spending
+<span class="kw">FROM</span> customers c
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> purchases s <span class="kw">ON</span> s.customerid = c.customerid
+<span class="kw">GROUP BY</span> c.customerid, c.name
+<span class="kw">ORDER BY</span> spending <span class="kw">DESC</span>, c.customerid;</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br><bdi>Omar Sami</bdi> الأول بعمليتين وإجمالي <bdi>32.25</bdi>. آخر واحد <bdi>Tariq Ali</bdi> من غير مشتريات.</div><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>CUSTOMERID NAME                    PURCHASES   SPENDING
+---------- ---------------------- ---------- ----------
+         2 Omar Sami                       2      32.25
+         3 Lina Adel                       1         18
+         1 Maya Noor                       2       10.5
+         4 Nora Zaki                       1        7.5
+         5 Tariq Ali                       0          0
+
+5 rows selected.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/G_SQL_Query" target="_blank" rel="noopener">Tasks / G &nbsp; · &nbsp; 02</a><a href="#H">Next &nbsp; H →</a></footer></article><article id="H"><div class="kicker">TASK H &nbsp; / &nbsp; 08 OF 11</div><h2>Details &amp; Summary Views</h2><p dir="rtl">شغّل الاستعلامين مع بعض. الأول بيعرض كل عملية، والتاني بيجمع المبيعات حسب الفئة.</p><section><div class="bar"><b>POS_USER1</b><button data-copy="H0">نسخ الكود</button></div><pre><code id="H0"><span class="comment">-- POS_USER1 | One result for each view</span>
+<span class="kw">SET</span> LINESIZE 180
+<span class="kw">COLUMN</span> customername <span class="kw">FORMAT</span> A18
+<span class="kw">COLUMN</span> productname <span class="kw">FORMAT</span> A18
+<span class="kw">COLUMN</span> category <span class="kw">FORMAT</span> A12
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> v_purchases_details <span class="kw">ORDER BY</span> purchaseid;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> v_purchases_summary <span class="kw">ORDER BY</span> category;</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br><bdi>6</bdi> صفوف تفاصيل و<bdi>4</bdi> فئات. صف <bdi>Dairy</bdi> فيه <bdi>3</bdi> عمليات و<bdi>6</bdi> وحدات وإجمالي <bdi>13</bdi>.</div><details><summary>Original SQL · Create Details View &nbsp; / &nbsp; للشرح فقط</summary><pre>CREATE OR REPLACE VIEW V_Purchases_DETAILS <span class="kw">AS</span>
+<span class="kw">SELECT</span> s.PurchaseID, s.ProductID, s.CustomerID, c.Name <span class="kw">AS</span> CustomerName,
+       p.Name <span class="kw">AS</span> ProductName, p.Category, s.PurchaseDate, s.Quantity, s.Total
+<span class="kw">FROM</span> Purchases s <span class="kw">JOIN</span> Products p <span class="kw">ON</span> p.ProductID=s.ProductID
+<span class="kw">JOIN</span> Customers c <span class="kw">ON</span> c.CustomerID=s.CustomerID;</pre></details><details><summary>Original SQL · Create Summary View &nbsp; / &nbsp; للشرح فقط</summary><pre>CREATE OR REPLACE VIEW V_Purchases_SUMMARY <span class="kw">AS</span>
+<span class="kw">SELECT</span> p.Category, COUNT(*) <span class="kw">AS</span> PurchaseCount, SUM(s.Quantity) <span class="kw">AS</span> TotalQuantity, SUM(s.Total) <span class="kw">AS</span> TotalAmount
+<span class="kw">FROM</span> Purchases s <span class="kw">JOIN</span> Products p <span class="kw">ON</span> p.ProductID=s.ProductID <span class="kw">GROUP BY</span> p.Category;</pre></details><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>PURCHASEID  PRODUCTID CUSTOMERID CUSTOMERNAME       PRODUCTNAME        CATEGORY     PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ------------------ ------------ ------------------ ---------- ----------
+         1          1          1 Maya Noor          Whole milk         Dairy        15-DEC-26                   1        2.5
+         2          2          1 Maya Noor          Brown rice         Grains       15-DEC-26                   2          8
+         3          3          2 Omar Sami          Orange juice       Drinks       15-DEC-26                   9      29.25
+         4          4          3 Lina Adel          Oat crackers       Snacks       15-DEC-26                  10         18
+         5          1          4 Nora Zaki          Whole milk         Dairy        15-DEC-26                   3        7.5
+         6          5          2 Omar Sami          Plain yogurt       Dairy        15-DEC-26                   2          3
+
+6 rows selected.
+
+
+CATEGORY     PURCHASECOUNT TOTALQUANTITY TOTALAMOUNT
+------------ ------------- ------------- -----------
+Dairy                    3             6          13
+Drinks                   1             9       29.25
+Grains                   1             2           8
+Snacks                   1            10          18
+
+4 rows selected.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/H_Views" target="_blank" rel="noopener">Tasks / H &nbsp; · &nbsp; 01, 02, 04, 05</a><a href="#I">Next &nbsp; I →</a></footer></article><article id="I"><div class="kicker">TASK I &nbsp; / &nbsp; 09 OF 11</div><h2>Blocking</h2><p dir="rtl">افتح <bdi>3</bdi> جلسات منفصلة على نفس الـ <bdi>PDB</bdi>. انسخ كل خطوة في حسابها وشغّلها بـ <bdi>F5</bdi>. ارجع لنفس الشيت كل مرة.</p><section><div class="bar"><b>1 · POS_USER1</b><button data-copy="I0">نسخ الكود</button></div><p dir="rtl">اقفل صف عملية الشراء رقم <bdi>1</bdi> وسيب الجلسة مفتوحة.</p><pre><code id="I0"><span class="kw">SET</span> AUTOCOMMIT <span class="kw">OFF</span>
+<span class="kw">EXEC</span> DBMS_APPLICATION_INFO.SET_MODULE(<span class="literal">'POS_I_A'</span>, NULL)
+<span class="kw">UPDATE</span> user1.purchases <span class="kw">SET</span> purchasedate = purchasedate <span class="kw">WHERE</span> purchaseid = 1;</code></pre></section><section><div class="bar"><b>2 · POS_USER2</b><button data-copy="I1">نسخ الكود</button></div><p dir="rtl">نفّذ التحديث وسيبه مستني. انتقل فورًا لشيت المدير.</p><pre><code id="I1"><span class="kw">SET</span> AUTOCOMMIT <span class="kw">OFF</span>
+<span class="kw">EXEC</span> DBMS_APPLICATION_INFO.SET_MODULE(<span class="literal">'POS_I_B'</span>, NULL)
+<span class="kw">UPDATE</span> user1.purchases <span class="kw">SET</span> purchasedate = purchasedate <span class="kw">WHERE</span> purchaseid = 1;</code></pre></section><section><div class="bar"><b>3 · POS_MANAGER</b><button data-copy="I2">نسخ الكود</button></div><p dir="rtl">اعرض الجلستين أثناء الانتظار وخد لقطة للنتيجة.</p><pre><code id="I2"><span class="kw">SET</span> LINESIZE 160
+<span class="kw">COLUMN</span> username <span class="kw">FORMAT</span> A12
+<span class="kw">COLUMN</span> lock_role <span class="kw">FORMAT</span> A9
+<span class="kw">COLUMN</span> event <span class="kw">FORMAT</span> A32
+<span class="kw">SELECT</span> <span class="kw">CASE</span> <span class="kw">WHEN</span> s.sid = w.sid <span class="kw">THEN</span> <span class="literal">'WAITER'</span> <span class="kw">ELSE</span> <span class="literal">'BLOCKER'</span> <span class="kw">END</span> <span class="kw">AS</span> lock_role,
+       s.username, s.sid, s.serial#, s.event, s.blocking_session
+<span class="kw">FROM</span> v$session w <span class="kw">JOIN</span> v$session s
+  <span class="kw">ON</span> s.sid = w.sid OR s.sid = w.blocking_session
+<span class="kw">WHERE</span> w.module = <span class="literal">'POS_I_B'</span> AND w.blocking_session_status = <span class="literal">'VALID'</span>
+  AND s.module <span class="kw">IN</span> (<span class="literal">'POS_I_A'</span>, <span class="literal">'POS_I_B'</span>)
+<span class="kw">ORDER BY</span> lock_role;</code></pre></section><section><div class="bar"><b>4 · POS_USER1</b><button data-copy="I3">نسخ الكود</button></div><p dir="rtl">فك القفل من شيت <bdi>USER1</bdi>.</p><pre><code id="I3"><span class="kw">ROLLBACK</span>;</code></pre></section><section><div class="bar"><b>5 · POS_USER2</b><button data-copy="I4">نسخ الكود</button></div><p dir="rtl">استنى ظهور <bdi>1 row updated</bdi> عند <bdi>USER2</bdi>، وبعدها نفّذ الخطوة.</p><pre><code id="I4"><span class="kw">ROLLBACK</span>;</code></pre></section><section><div class="bar"><b>6 · POS_MANAGER</b><button data-copy="I5">نسخ الكود</button></div><p dir="rtl">اتأكد من انتهاء المعاملتين.</p><pre><code id="I5"><span class="kw">SELECT</span> username, sid, serial#,
+       <span class="kw">CASE</span> <span class="kw">WHEN</span> taddr IS NULL <span class="kw">THEN</span> <span class="literal">'FINISHED'</span> <span class="kw">ELSE</span> <span class="literal">'OPEN'</span> <span class="kw">END</span> <span class="kw">AS</span> state
+<span class="kw">FROM</span> v$session <span class="kw">WHERE</span> module <span class="kw">IN</span> (<span class="literal">'POS_I_A'</span>, <span class="literal">'POS_I_B'</span>);</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>قبل فك القفل ورّيها <bdi>BLOCKER</bdi> و <bdi>WAITER</bdi> وأرقام <bdi>SID</bdi> و <bdi>SERIAL#</bdi> وحدث <bdi>enq: TX - row lock contention</bdi>. بعد الخطوة الأخيرة لازم تشوف <bdi>FINISHED</bdi> مرتين.</div><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>PL/SQL procedure successfully completed.
+
+
+1 row updated.
+
+
+LOCK_ROLE USERNAME            SID    SERIAL# EVENT                            BLOCKING_SESSION
+--------- ------------ ---------- ---------- -------------------------------- ----------------
+BLOCKER   USER1                36      45990 SQL*Net message from client
+WAITER    USER2               295      64198 enq: TX - row lock contention                  36
+
+2 rows selected.
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+1 row updated.
+
+
+Rollback complete.
+
+
+USERNAME            SID    SERIAL# STATE
+------------ ---------- ---------- --------
+USER1                36      45990 FINISHED
+USER2               295      64198 FINISHED
+
+2 rows selected.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/I_Blocking" target="_blank" rel="noopener">Tasks / I &nbsp; · &nbsp; 02, 03, 04, 05, 06, 07</a><a href="#J">Next &nbsp; J →</a></footer></article><article id="J"><div class="kicker">TASK J &nbsp; / &nbsp; 10 OF 11</div><h2>Deadlock</h2><p dir="rtl">خلّص <bdi>I</bdi> الأول. استخدم نفس شيت <bdi>USER1</bdi> ونفس شيت <bdi>USER2</bdi> طول التجربة. استنى رسالة <bdi>Oracle</bdi> قبل تنفيذ أي <bdi>ROLLBACK</bdi>.</p><section><div class="bar"><b>1 · POS_USER1</b><button data-copy="J0">نسخ الكود</button></div><p dir="rtl">امسك صف رقم <bdi>1</bdi> في <bdi>PURCHASES</bdi>.</p><pre><code id="J0"><span class="kw">SET</span> AUTOCOMMIT <span class="kw">OFF</span>
+<span class="kw">EXEC</span> DBMS_APPLICATION_INFO.SET_MODULE(<span class="literal">'POS_J_A'</span>, NULL)
+<span class="kw">UPDATE</span> user1.purchases <span class="kw">SET</span> purchasedate = purchasedate <span class="kw">WHERE</span> purchaseid = 1;</code></pre></section><section><div class="bar"><b>2 · POS_USER2</b><button data-copy="J1">نسخ الكود</button></div><p dir="rtl">امسك صف رقم <bdi>1</bdi> في <bdi>PRODUCTS</bdi>.</p><pre><code id="J1"><span class="kw">SET</span> AUTOCOMMIT <span class="kw">OFF</span>
+<span class="kw">EXEC</span> DBMS_APPLICATION_INFO.SET_MODULE(<span class="literal">'POS_J_B'</span>, NULL)
+<span class="kw">UPDATE</span> user1.products <span class="kw">SET</span> stockquantity = stockquantity <span class="kw">WHERE</span> productid = 1;</code></pre></section><section><div class="bar"><b>3 · POS_USER1</b><button data-copy="J2">نسخ الكود</button></div><p dir="rtl">اطلب صف المنتج وسيب الشيت مستني.</p><pre><code id="J2"><span class="kw">UPDATE</span> user1.products <span class="kw">SET</span> stockquantity = stockquantity <span class="kw">WHERE</span> productid = 1;</code></pre></section><section><div class="bar"><b>4 · POS_USER2</b><button data-copy="J3">نسخ الكود</button></div><p dir="rtl">اطلب صف عملية الشراء. راقب الجلستين لحد ظهور <bdi>ORA-00060</bdi>.</p><pre><code id="J3"><span class="kw">UPDATE</span> user1.purchases <span class="kw">SET</span> purchasedate = purchasedate <span class="kw">WHERE</span> purchaseid = 1;</code></pre></section><section><div class="bar"><b>5 · جلسة الخطأ</b><button data-copy="J4">نسخ الكود</button></div><p dir="rtl">نفّذ هنا في الشيت اللي ظهر فيه الخطأ الأول، سواء <bdi>USER1</bdi> أو <bdi>USER2</bdi>.</p><pre><code id="J4"><span class="kw">ROLLBACK</span>;</code></pre></section><section><div class="bar"><b>6 · الجلسة التانية</b><button data-copy="J5">نسخ الكود</button></div><p dir="rtl">استنى التحديث يخلص في الشيت التاني، وبعدها نفّذ فيه نفس الأمر.</p><pre><code id="J5"><span class="kw">ROLLBACK</span>;</code></pre></section><section><div class="bar"><b>7 · POS_MANAGER</b><button data-copy="J6">نسخ الكود</button></div><p dir="rtl">من المدير اتأكد إن الجلستين خلصوا.</p><pre><code id="J6"><span class="kw">COLUMN</span> username <span class="kw">FORMAT</span> A12
+<span class="kw">SELECT</span> username, sid, serial#,
+       <span class="kw">CASE</span> <span class="kw">WHEN</span> taddr IS NULL <span class="kw">THEN</span> <span class="literal">'FINISHED'</span> <span class="kw">ELSE</span> <span class="literal">'OPEN'</span> <span class="kw">END</span> <span class="kw">AS</span> state
+<span class="kw">FROM</span> v$session <span class="kw">WHERE</span> module <span class="kw">IN</span> (<span class="literal">'POS_J_A'</span>, <span class="literal">'POS_J_B'</span>);</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>ورّيها <bdi>ORA-00060</bdi> في أي جلسة من الاتنين. اعمل <bdi>ROLLBACK</bdi> فيها الأول لأن <bdi>Oracle</bdi> بيلغي الأمر اللي فشل بس. بعدها ارجع للجلسة التانية.</div><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>PL/SQL procedure successfully completed.
+
+
+1 row updated.
+
+
+PL/SQL procedure successfully completed.
+
+
+1 row updated.
+
+UPDATE user1.products SET stockquantity = stockquantity WHERE productid = 1
+                                          *
+ERROR at line 1:
+ORA-00060: deadlock detected while waiting for resource
+
+
+
+Rollback complete.
+
+
+1 row updated.
+
+
+Rollback complete.
+
+
+USERNAME            SID    SERIAL# STATE
+------------ ---------- ---------- --------
+USER1                36      45990 FINISHED
+USER2               295      64198 FINISHED
+
+2 rows selected.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/J_Deadlock" target="_blank" rel="noopener">Tasks / J &nbsp; · &nbsp; 02, 03, 04, 05, 06A, 06B, 07</a><a href="#K">Next &nbsp; K →</a></footer></article><article id="K"><div class="kicker">TASK K &nbsp; / &nbsp; 11 OF 11</div><h2>Trigger &amp; Log Table</h2><p dir="rtl">أضف عملية مؤقتة وعدّل تاريخها، واعرض سجلاتها بس. التريجر بيشتغل تلقائيًا بعد كل صف.</p><section><div class="bar"><b>POS_USER2</b><button data-copy="K0">نسخ الكود</button></div><pre><code id="K0"><span class="comment">-- POS_USER2 | Follow just the new sale</span>
+<span class="kw">SET</span> SERVEROUTPUT <span class="kw">ON</span>
+<span class="kw">DECLARE</span>
+  sale_id NUMBER;
+<span class="kw">BEGIN</span>
+  <span class="kw">SAVEPOINT</span> demo_k;
+  <span class="kw">FOR</span> t <span class="kw">IN</span> (<span class="kw">SELECT</span> trigger_type, triggering_event <span class="kw">FROM</span> all_triggers
+            <span class="kw">WHERE</span> owner = <span class="literal">'USER1'</span> AND trigger_name = <span class="literal">'PURCHASES_AUDIT'</span>) <span class="kw">LOOP</span>
+    DBMS_OUTPUT.PUT_LINE(t.trigger_type || <span class="literal">' | '</span> || t.triggering_event);
+  <span class="kw">END</span> <span class="kw">LOOP</span>;
+  DBMS_OUTPUT.PUT_LINE(<span class="literal">'Log ID | Sale ID | Action | Time'</span>);
+  sale_id := user1.purchase_seq.NEXTVAL;
+
+  <span class="kw">INSERT</span> <span class="kw">INTO</span> user1.purchases
+    (purchaseid, productid, customerid, purchasedate, quantity, total)
+  <span class="kw">SELECT</span> sale_id, productid, 1, SYSDATE, 2, 2 * price
+  <span class="kw">FROM</span> user1.products <span class="kw">WHERE</span> productid = 2;
+
+  <span class="kw">UPDATE</span> user1.purchases <span class="kw">SET</span> purchasedate = purchasedate + 1
+  <span class="kw">WHERE</span> purchaseid = sale_id;
+
+  <span class="kw">FOR</span> r <span class="kw">IN</span> (<span class="kw">SELECT</span> * <span class="kw">FROM</span> user1.purchases_log
+            <span class="kw">WHERE</span> purchaseid = sale_id <span class="kw">ORDER BY</span> logid) <span class="kw">LOOP</span>
+    DBMS_OUTPUT.PUT_LINE(r.logid || <span class="literal">' | '</span> || r.purchaseid || <span class="literal">' | '</span> ||
+      r.actiontype || <span class="literal">' | '</span> || TO_CHAR(r.actiontime, <span class="literal">'YYYY-MM-DD HH24:MI:SS.FF3'</span>));
+  <span class="kw">END</span> <span class="kw">LOOP</span>;
+  <span class="kw">ROLLBACK</span> TO demo_k;
+<span class="kw">EXCEPTION</span>
+  <span class="kw">WHEN</span> OTHERS <span class="kw">THEN</span>
+    <span class="kw">ROLLBACK</span> TO demo_k;
+    <span class="kw">RAISE</span>;
+<span class="kw">END</span>;
+/</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>هتشوف <bdi>AFTER EACH ROW</bdi> و <bdi>INSERT OR UPDATE</bdi>، وبعدهم سطر <bdi>INSERT</bdi> وسطر <bdi>UPDATE</bdi> بنفس رقم العملية. التغييرات بتتراجع بعد الطباعة.</div><details><summary>Original SQL · Create Trigger &nbsp; / &nbsp; للشرح فقط</summary><pre>CREATE OR REPLACE TRIGGER purchases_audit
+AFTER <span class="kw">INSERT</span> OR <span class="kw">UPDATE</span> <span class="kw">ON</span> Purchases
+<span class="kw">FOR</span> EACH ROW
+<span class="kw">DECLARE</span>
+  action_name Purchases_LOG.ActionType%TYPE;
+<span class="kw">BEGIN</span>
+  <span class="kw">IF</span> INSERTING <span class="kw">THEN</span>
+    action_name := <span class="literal">'INSERT'</span>;
+  <span class="kw">ELSIF</span> UPDATING <span class="kw">THEN</span>
+    action_name := <span class="literal">'UPDATE'</span>;
+  <span class="kw">END</span> <span class="kw">IF</span>;
+  <span class="kw">INSERT</span> <span class="kw">INTO</span> Purchases_LOG (LogID, PurchaseID, ActionType)
+  VALUES (log_seq.NEXTVAL, :NEW.PurchaseID, action_name);
+<span class="kw">END</span>;
+/</pre></details><details><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre>AFTER EACH ROW | INSERT OR UPDATE
+Log ID | Sale ID | Action | Time
+51 | 45 | INSERT | 2026-12-15 20:42:54.434
+52 | 45 | UPDATE | 2026-12-15 20:42:54.434
+
+PL/SQL procedure successfully completed.</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/K_Trigger" target="_blank" rel="noopener">Tasks / K &nbsp; · &nbsp; 01, 03, 05, 07</a></footer></article></div></main>
+<script>
+const links=[...document.querySelectorAll('nav a')];
+function show(){
+ const key=/^#[A-K]$/.test(location.hash)?location.hash:'#A';
+ document.querySelectorAll('article').forEach(a=>a.hidden='#'+a.id!==key);
+ links.forEach(a=>{if(a.hash===key){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.clientWidth/2}else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0)
+}
+addEventListener('hashchange',show);show();
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+ const el=document.getElementById(b.dataset.copy),text=el.textContent;
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+ const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+ try{ok=document.execCommand('copy')}catch(e){}
+ if(ok)sel.removeAllRanges();
+ }
+ b.textContent=ok?'✓ تم النسخ':'اضغط Ctrl+C';setTimeout(()=>b.textContent='نسخ الكود',2000);
+});
+</script></body></html>
