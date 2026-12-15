@@ -30,12 +30,14 @@ a{color:#00675d;font-weight:bold;text-underline-offset:4px}
 </ol>
 <p class="warn"><strong>خلي بالك</strong>، ملف <code>Launch_Project.bat</code> بيمسح النسخة اللي قدر يتعرّف عليها ويعيد بناءها من الصفر. استخدمه بس لو عايز ترجع للبيانات الأصلية.</p>
 </section>
+<section><h2>لو ملفات التاسكات بتفتح في Microsoft</h2>
+<p>افتح <code>Set_SQL_Developer.bat</code> مرة واحدة. لو ويندوز طلب تأكيد، اختار Oracle SQL Developer لكل ملفات <code>.sql</code> واضغط <bdi>Set default</bdi>. أو دوس يمين على ملف SQL واختار <bdi>Open with → Choose another app → Oracle SQL Developer → Always</bdi>. تقدر كمان تسحب ملف SQL على ملف الإعداد عشان تفتحه من غير تنفيذ.</p></section>
 <div class="grid">
 <section><h2>لو Oracle مش موجود</h2>
 <p>على جهاز ويندوز 64 بت مخصص للتدريب، نزّل <a href="https://www.oracle.com/database/technologies/xe-downloads.html">Oracle Database 21c XE</a> لو مش متثبت. فك الضغط وشغّل <code>setup.exe</code> بحساب مسؤول. احتفظ بكلمة سر الإدارة عندك.</p>
 <p>نزّل <a href="https://www.oracle.com/database/sqldeveloper/technologies/download/">SQL Developer Desktop</a> لويندوز مع <bdi>JDK</bdi>، فك الضغط وافتحه مرة واقفله. بعد كده افتح <code>Open_Project.bat</code>.</p></section>
-<section><h2>لو الاتصال مش ظاهر</h2>
-<p>اضغط يمين على <bdi>Connections</bdi> واختار <bdi>Import Connections</bdi>، وحدد <code>Install/POS-connections.json</code>.</p>
+<section><h2>لو الاتصال مش ظاهر أو ظهر creator is null</h2>
+<p>اضغط يمين على <bdi>Connections</bdi> واختار <bdi>Import Connections</bdi>، وحدد <code>Install/POS-connections.json</code> من النسخة الجديدة. لو بتصلّح الاتصالات الأربعة القديمة بتاعة المشروع، اختار <bdi>Strip</bdi> و<bdi>Replace</bdi> ليهم بس.</p>
 <p>للعرض استخدم <code>POS_USER1</code>. اسم المستخدم <code>USER1</code> وكلمة مرور التجربة <code>Supermarket123</code>. اختار <bdi>Service name</bdi> واكتب <code>XEPDB1</code>، والعنوان <code>localhost</code> والمنفذ <code>1521</code>.</p></section>
 </div>
 <details open><summary>لو ظهر ORA-01017</summary>

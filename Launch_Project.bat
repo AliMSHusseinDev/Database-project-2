@@ -29,7 +29,8 @@ if not exist "%ps%" goto direct
 if not "%errorlevel%"=="0" goto direct
 "%ps%" -NoLogo -NoProfile -NonInteractive -STA -File ".\Install\Launch.ps1" %option%
 set "rc=%errorlevel%"
-if not "%rc%"=="0" pause
+if "%rc%"=="0" goto open
+pause
 goto done
 
 :passwordLogin
@@ -73,9 +74,9 @@ if defined option goto desktop
 :browse
 echo Use POS_USER1. Import Install\POS-connections.json if needed.
 set "rc=0"
-if not defined dev goto manual
 :open
-start "" "%dev%" "%CD%\Start_POS.sql" || goto manual
+call Set_SQL_Developer.bat --open
+if errorlevel 1 goto manual
 goto done
 
 :manual

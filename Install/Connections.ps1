@@ -1,23 +1,14 @@
 # Import metadata only. SQL Developer owns its password store.
 function Get-PosConnections {
-    foreach ($name in 'USER1','USER2','MANAGER','DBA') {
-        $user = switch ($name) {
-            'DBA' { 'SYS' }
-            'MANAGER' { 'MANAGER_USER' }
-            default { $name }
+    $file = Join-Path $PSScriptRoot 'POS-connections.json'
+    $entries = ([IO.File]::ReadAllText($file) | ConvertFrom-Json).connections
+    if ($entries.Count -ne 4) { throw 'Incomplete POS connection file.' }
+    foreach ($entry in $entries) {
+        if ($entry.name -notin 'POS_USER1','POS_USER2','POS_MANAGER','POS_DBA' -or
+            $entry.type -cne 'jdbc' -or $entry.info.subtype -cne 'oraJDBC') {
+            throw 'Invalid POS connection definition.'
         }
-        $role = if ($name -eq 'DBA') { 'SYSDBA' } else { 'default' }
-        [pscustomobject]@{
-            name = "POS_$name"
-            type = 'jdbc'
-            info = [ordered]@{
-                user=$user; role=$role; hostname='localhost'; port='1521'
-                serviceName='XEPDB1'; OracleConnectionType='BASIC'
-                RaptorConnectionType='Oracle'; oraDriverType='thin'
-                driver='oracle.jdbc.OracleDriver'; SavePassword='false'
-                customUrl='jdbc:oracle:thin:@//localhost:1521/XEPDB1'
-            }
-        }
+        $entry
     }
 }
 function Add-PosConnections([string]$Path) {
@@ -28,10 +19,19 @@ function Add-PosConnections([string]$Path) {
     foreach ($entry in Get-PosConnections) {
         $old = @($data.connections | Where-Object { $_.name -eq $entry.name })
         if ($old.Count) {
-            foreach ($key in 'user','role','hostname','port','serviceName','customUrl') {
-                if ($old.Count -ne 1 -or $old[0].info.$key -ne $entry.info[$key]) {
+            foreach ($key in 'user','role','hostname','port','serviceName','customUrl','OracleConnectionType','driver') {
+                if ($old.Count -ne 1 -or $old[0].info.$key -ne $entry.info.$key) {
                     throw "Existing connection conflicts with $($entry.name). Profile preserved."
                 }
+            }
+            # Repair only the missing provider in matching earlier demo imports.
+            $info = $old[0].info
+            if ($old[0].type -cne 'jdbc' -or ($info.subtype -and $info.subtype -cne 'oraJDBC')) {
+                throw "Existing provider conflicts with $($entry.name). Profile preserved."
+            }
+            if (!$info.subtype) {
+                $info | Add-Member -NotePropertyName subtype -NotePropertyValue 'oraJDBC' -Force
+                $changed = $true
             }
         } else {
             $data.connections += $entry
