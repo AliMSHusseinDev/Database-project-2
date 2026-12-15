@@ -5,12 +5,6 @@
 -- Expected: The view shows one row per sale with customer and product names.
 -- Transaction: DDL commits. Run during initial setup.
 
-SET LINESIZE 180
-SET PAGESIZE 80
-COLUMN NAME FORMAT A27
-COLUMN CATEGORY FORMAT A12
-COLUMN CUSTOMERNAME FORMAT A18
-COLUMN PRODUCTNAME FORMAT A18
 CREATE OR REPLACE VIEW V_Purchases_DETAILS AS
 SELECT s.PurchaseID, s.ProductID, s.CustomerID, c.Name AS CustomerName,
        p.Name AS ProductName, p.Category, s.PurchaseDate, s.Quantity, s.Total

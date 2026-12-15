@@ -5,9 +5,6 @@
 -- Expected: The smallest product ID wins a tie. An empty sales table returns NULL.
 -- Transaction: DDL commits. Run during initial setup.
 
-SET LINESIZE 180
-SET PAGESIZE 80
-COLUMN NAME FORMAT A27
 CREATE OR REPLACE FUNCTION get_best_selling_product RETURN VARCHAR2 IS
   winner Products.Name%TYPE;
 BEGIN

@@ -5,8 +5,6 @@
 -- Expected: A valid request stores one purchase at the locked price. The caller decides when to commit.
 -- Transaction: DDL commits. Run during initial setup.
 
-SET LINESIZE 180
-SET PAGESIZE 80
 CREATE OR REPLACE PROCEDURE register_purchase(p_product_id NUMBER, p_customer_id NUMBER, p_quantity NUMBER) IS
   unit_price Products.Price%TYPE;
   available  Products.StockQuantity%TYPE;

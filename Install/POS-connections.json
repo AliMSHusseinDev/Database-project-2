@@ -1,0 +1,72 @@
+{
+  "connections": [
+    {
+      "name": "POS_USER1",
+      "type": "jdbc",
+      "info": {
+        "user": "USER1",
+        "role": "default",
+        "hostname": "localhost",
+        "port": "1521",
+        "serviceName": "XEPDB1",
+        "OracleConnectionType": "BASIC",
+        "RaptorConnectionType": "Oracle",
+        "oraDriverType": "thin",
+        "driver": "oracle.jdbc.OracleDriver",
+        "SavePassword": "false",
+        "customUrl": "jdbc:oracle:thin:@//localhost:1521/XEPDB1"
+      }
+    },
+    {
+      "name": "POS_USER2",
+      "type": "jdbc",
+      "info": {
+        "user": "USER2",
+        "role": "default",
+        "hostname": "localhost",
+        "port": "1521",
+        "serviceName": "XEPDB1",
+        "OracleConnectionType": "BASIC",
+        "RaptorConnectionType": "Oracle",
+        "oraDriverType": "thin",
+        "driver": "oracle.jdbc.OracleDriver",
+        "SavePassword": "false",
+        "customUrl": "jdbc:oracle:thin:@//localhost:1521/XEPDB1"
+      }
+    },
+    {
+      "name": "POS_MANAGER",
+      "type": "jdbc",
+      "info": {
+        "user": "MANAGER_USER",
+        "role": "default",
+        "hostname": "localhost",
+        "port": "1521",
+        "serviceName": "XEPDB1",
+        "OracleConnectionType": "BASIC",
+        "RaptorConnectionType": "Oracle",
+        "oraDriverType": "thin",
+        "driver": "oracle.jdbc.OracleDriver",
+        "SavePassword": "false",
+        "customUrl": "jdbc:oracle:thin:@//localhost:1521/XEPDB1"
+      }
+    },
+    {
+      "name": "POS_DBA",
+      "type": "jdbc",
+      "info": {
+        "user": "SYS",
+        "role": "SYSDBA",
+        "hostname": "localhost",
+        "port": "1521",
+        "serviceName": "XEPDB1",
+        "OracleConnectionType": "BASIC",
+        "RaptorConnectionType": "Oracle",
+        "oraDriverType": "thin",
+        "driver": "oracle.jdbc.OracleDriver",
+        "SavePassword": "false",
+        "customUrl": "jdbc:oracle:thin:@//localhost:1521/XEPDB1"
+      }
+    }
+  ]
+}

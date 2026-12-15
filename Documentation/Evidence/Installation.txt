@@ -1,0 +1,964 @@
+=== Step 1/6: Checking local XEPDB1 and project ownership
+
+Session altered.
+
+PL/SQL procedure successfully completed.
+
+PL/SQL procedure successfully completed.
+
+User created.
+
+Role created.
+
+Grant succeeded.
+
+Grant succeeded.
+
+Grant succeeded.
+
+=== Step 2/6: Manager - create USER1 and USER2 ===
+
+User created.
+
+User created.
+
+Grant succeeded.
+
+Grant succeeded.
+
+User altered.
+
+ROLE             PRIVILEGE              ADM
+---------------- ---------------------- ---
+MANAGER_ROLE     ALTER USER             NO
+MANAGER_ROLE     CREATE SESSION         NO
+MANAGER_ROLE     CREATE USER            NO
+MANAGER_ROLE     GRANT ANY PRIVILEGE    NO
+
+ROLE             OWNER        TABLE_NAME           PRIVILEGE              GRA
+---------------- ------------ -------------------- ---------------------- ---
+MANAGER_ROLE     SYS          V_$SESSION           SELECT                 NO
+
+User altered.
+
+User altered.
+
+USERNAME                SID    SERIAL#
+---------------- ---------- ----------
+MANAGER_USER             43      60939
+
+=== Step 3/6: USER1 - create objects, seed reference data and grant access ===
+
+Grant succeeded.
+
+Table created.
+
+Table created.
+
+Table created.
+
+Table created.
+
+Sequence created.
+
+Sequence created.
+
+Sequence created.
+
+Sequence created.
+
+Index created.
+
+Index created.
+
+INDEX_NAME                                                                                                                       TABLE_NAME
+-------------------------------------------------------------------------------------------------------------------------------- --------------------
+PURCHASES_CUSTOMER_IDX                                                                                                           PURCHASES
+PURCHASES_PK                                                                                                                     PURCHASES
+PURCHASES_PRODUCT_IDX                                                                                                            PURCHASES
+
+Trigger created.
+
+No errors.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+Commit complete.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+Commit complete.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+View created.
+
+View created.
+
+Trigger created.
+
+No errors.
+
+Grant succeeded.
+
+Grant succeeded.
+
+Grant succeeded.
+
+Grant succeeded.
+
+Grant succeeded.
+
+Grant succeeded.
+
+Grant succeeded.
+
+GRANTEE          TABLE_NAME           PRIVILEGE              GRA
+---------------- -------------------- ---------------------- ---
+USER2            CUSTOMERS            SELECT                 NO
+USER2            PRODUCTS             SELECT                 YES
+USER2            PRODUCTS             UPDATE                 NO
+USER2            PURCHASES            INSERT                 NO
+USER2            PURCHASES            SELECT                 NO
+USER2            PURCHASES            UPDATE                 NO
+USER2            PURCHASES_LOG        SELECT                 NO
+USER2            PURCHASE_SEQ         SELECT                 NO
+USER2            REGISTER_PURCHASE    EXECUTE                NO
+
+9 rows selected.
+
+=== Step 4/6: USER2 - insert initial purchases ===
+
+OWNER        TABLE_NAME           PRIVILEGE              GRA
+------------ -------------------- ---------------------- ---
+USER1        CUSTOMERS            SELECT                 NO
+USER1        PRODUCTS             SELECT                 YES
+USER1        PRODUCTS             UPDATE                 NO
+USER1        PURCHASES            INSERT                 NO
+USER1        PURCHASES            SELECT                 NO
+USER1        PURCHASES            UPDATE                 NO
+USER1        PURCHASES_LOG        SELECT                 NO
+USER1        PURCHASE_SEQ         SELECT                 NO
+USER1        REGISTER_PURCHASE    EXECUTE                NO
+
+9 rows selected.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+1 row created.
+
+Commit complete.
+
+=== Step 5/6: USER1 - verify schema and initial data ===
+
+TABLE_NAME
+--------------------
+CUSTOMERS
+PRODUCTS
+PURCHASES
+PURCHASES_LOG
+
+ Name                                                                                                  Null?    Type
+ ----------------------------------------------------------------------------------------------------- -------- --------------------------------------------------------------------
+ PRODUCTID                                                                                             NOT NULL NUMBER
+ NAME                                                                                                  NOT NULL VARCHAR2(80)
+ CATEGORY                                                                                              NOT NULL VARCHAR2(40)
+ PRICE                                                                                                 NOT NULL NUMBER(10,2)
+ STOCKQUANTITY                                                                                         NOT NULL NUMBER
+
+ Name                                                                                                  Null?    Type
+ ----------------------------------------------------------------------------------------------------- -------- --------------------------------------------------------------------
+ CUSTOMERID                                                                                            NOT NULL NUMBER
+ NAME                                                                                                  NOT NULL VARCHAR2(80)
+ PHONE                                                                                                 NOT NULL VARCHAR2(24)
+
+ Name                                                                                                  Null?    Type
+ ----------------------------------------------------------------------------------------------------- -------- --------------------------------------------------------------------
+ PURCHASEID                                                                                            NOT NULL NUMBER
+ PRODUCTID                                                                                             NOT NULL NUMBER
+ CUSTOMERID                                                                                            NOT NULL NUMBER
+ PURCHASEDATE                                                                                          NOT NULL DATE
+ QUANTITY                                                                                              NOT NULL NUMBER
+ TOTAL                                                                                                 NOT NULL NUMBER(10,2)
+
+ Name                                                                                                  Null?    Type
+ ----------------------------------------------------------------------------------------------------- -------- --------------------------------------------------------------------
+ LOGID                                                                                                 NOT NULL NUMBER
+ PURCHASEID                                                                                            NOT NULL NUMBER
+ ACTIONTYPE                                                                                            NOT NULL VARCHAR2(6)
+ ACTIONTIME                                                                                            NOT NULL TIMESTAMP(6)
+
+SEQUENCE_NAME      INCREMENT_BY
+------------------ ------------
+CUSTOMER_SEQ                  1
+LOG_SEQ                       1
+PRODUCT_SEQ                   1
+PURCHASE_SEQ                  1
+
+ PRODUCTID NAME                        CATEGORY          PRICE STOCKQUANTITY
+---------- --------------------------- ------------ ---------- -------------
+         1 Whole milk                  Dairy               2.5            40
+         2 Brown rice                  Grains                4            55
+         3 Orange juice                Drinks             3.25            24
+         4 Oat crackers                Snacks              1.8            65
+         5 Plain yogurt                Dairy               1.5            36
+
+CUSTOMERID NAME                        PHONE
+---------- --------------------------- ------------------
+         1 Maya Noor                   01000000001
+         2 Omar Sami                   01000000002
+         3 Lina Adel                   01000000003
+         4 Nora Zaki                   01000000004
+         5 Tariq Ali                   01000000005
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         1          1          1 15-DEC-26                   1        2.5
+         2          2          1 15-DEC-26                   2          8
+         3          3          2 15-DEC-26                   9      29.25
+         4          4          3 15-DEC-26                  10         18
+         5          1          4 15-DEC-26                   3        7.5
+         6          5          2 15-DEC-26                   2          3
+
+6 rows selected.
+
+     LOGID PURCHASEID ACTION ACTIONTIME
+---------- ---------- ------ ---------------------------------------------------------------------------
+         1          1 INSERT 15-DEC-26 11.39.20.301712 AM
+         2          2 INSERT 15-DEC-26 11.39.20.305192 AM
+         3          3 INSERT 15-DEC-26 11.39.20.308267 AM
+         4          4 INSERT 15-DEC-26 11.39.20.310272 AM
+         5          5 INSERT 15-DEC-26 11.39.20.312272 AM
+         6          6 INSERT 15-DEC-26 11.39.20.314004 AM
+
+6 rows selected.
+
+  PRODUCTS  CUSTOMERS  PURCHASES       LOGS
+---------- ---------- ---------- ----------
+         5          5          6          6
+
+Compare immediately after seeding, before prices change.
+
+PURCHASEID      TOTAL EXPECTED_AT_SETUP
+---------- ---------- -----------------
+         1        2.5               2.5
+         2          8                 8
+         3      29.25             29.25
+         4         18                18
+         5        7.5               7.5
+         6          3                 3
+
+6 rows selected.
+
+TABLE_NAME           CONSTRAINT_NAME              C COLUMN_NAME          STATUS
+-------------------- ---------------------------- - -------------------- --------
+CUSTOMERS            CUSTOMERS_PHONE_UQ           U PHONE                ENABLED
+CUSTOMERS            CUSTOMERS_PK                 P CUSTOMERID           ENABLED
+CUSTOMERS            SYS_C008360                  C NAME                 ENABLED
+CUSTOMERS            SYS_C008361                  C PHONE                ENABLED
+PRODUCTS             PRODUCTS_PK                  P PRODUCTID            ENABLED
+PRODUCTS             PRODUCTS_PRICE_CK            C PRICE                ENABLED
+PRODUCTS             PRODUCTS_STOCK_CK            C STOCKQUANTITY        ENABLED
+PRODUCTS             SYS_C008353                  C NAME                 ENABLED
+PRODUCTS             SYS_C008354                  C CATEGORY             ENABLED
+PRODUCTS             SYS_C008355                  C PRICE                ENABLED
+PRODUCTS             SYS_C008356                  C STOCKQUANTITY        ENABLED
+PURCHASES            PURCHASES_CUSTOMER_FK        R CUSTOMERID           ENABLED
+PURCHASES            PURCHASES_PK                 P PURCHASEID           ENABLED
+PURCHASES            PURCHASES_PRODUCT_FK         R PRODUCTID            ENABLED
+PURCHASES            PURCHASES_QTY_CK             C QUANTITY             ENABLED
+PURCHASES            PURCHASES_TOTAL_CK           C TOTAL                ENABLED
+PURCHASES            SYS_C008364                  C PRODUCTID            ENABLED
+PURCHASES            SYS_C008365                  C CUSTOMERID           ENABLED
+PURCHASES            SYS_C008366                  C PURCHASEDATE         ENABLED
+PURCHASES            SYS_C008367                  C QUANTITY             ENABLED
+PURCHASES            SYS_C008368                  C TOTAL                ENABLED
+PURCHASES_LOG        PURCHASES_LOG_ACTION_CK      C ACTIONTYPE           ENABLED
+PURCHASES_LOG        PURCHASES_LOG_PK             P LOGID                ENABLED
+PURCHASES_LOG        SYS_C008374                  C PURCHASEID           ENABLED
+PURCHASES_LOG        SYS_C008375                  C ACTIONTYPE           ENABLED
+PURCHASES_LOG        SYS_C008376                  C ACTIONTIME           ENABLED
+
+26 rows selected.
+
+no rows selected
+
+OBJECT_TYPE     OBJECT_NAME                  STATUS
+--------------- ---------------------------- -------
+FUNCTION        GET_AVG_PURCHASE_TOTAL       VALID
+FUNCTION        GET_BEST_SELLING_PRODUCT     VALID
+FUNCTION        GET_CUSTOMER_TOTAL_SPENDING  VALID
+INDEX           CUSTOMERS_PHONE_UQ           VALID
+INDEX           CUSTOMERS_PK                 VALID
+INDEX           PRODUCTS_PK                  VALID
+INDEX           PURCHASES_CUSTOMER_IDX       VALID
+INDEX           PURCHASES_LOG_PK             VALID
+INDEX           PURCHASES_PK                 VALID
+INDEX           PURCHASES_PRODUCT_IDX        VALID
+PROCEDURE       REGISTER_PURCHASE            VALID
+SEQUENCE        CUSTOMER_SEQ                 VALID
+SEQUENCE        LOG_SEQ                      VALID
+SEQUENCE        PRODUCT_SEQ                  VALID
+SEQUENCE        PURCHASE_SEQ                 VALID
+TABLE           CUSTOMERS                    VALID
+TABLE           PRODUCTS                     VALID
+TABLE           PURCHASES                    VALID
+TABLE           PURCHASES_LOG                VALID
+TRIGGER         PURCHASES_AUDIT              VALID
+TRIGGER         PURCHASES_TOTAL_CHECK        VALID
+VIEW            V_PURCHASES_DETAILS          VALID
+VIEW            V_PURCHASES_SUMMARY          VALID
+
+23 rows selected.
+
+Verified 16 named objects and 2 FK indexes, 5 products, 5 customers, 6 sales and 6 insert logs.
+
+PL/SQL procedure successfully completed.
+
+=== Step 6/6: DBA - verify users, roles and privileges ===
+
+Session altered.
+
+PL/SQL procedure successfully completed.
+
+USERNAME         ACCOUNT_STATUS     DEFAULT_TABLESPACE
+---------------- ------------------ ------------------
+MANAGER_USER     OPEN               USERS
+USER1            OPEN               USERS
+USER2            OPEN               USERS
+
+GRANTEE          GRANTED_ROLE       ADM
+---------------- ------------------ ---
+SYS              MANAGER_ROLE       YES
+MANAGER_USER     MANAGER_ROLE       NO
+
+USERNAME         TABLESPACE_NAME     MAX_BYTES
+---------------- ------------------ ----------
+USER1            USERS                      -1
+
+OWNER        OBJECT_TYPE     OBJECT_NAME                  STATUS
+------------ --------------- ---------------------------- -------
+USER1        FUNCTION        GET_AVG_PURCHASE_TOTAL       VALID
+USER1        FUNCTION        GET_BEST_SELLING_PRODUCT     VALID
+USER1        FUNCTION        GET_CUSTOMER_TOTAL_SPENDING  VALID
+USER1        INDEX           CUSTOMERS_PHONE_UQ           VALID
+USER1        INDEX           CUSTOMERS_PK                 VALID
+USER1        INDEX           PRODUCTS_PK                  VALID
+USER1        INDEX           PURCHASES_CUSTOMER_IDX       VALID
+USER1        INDEX           PURCHASES_LOG_PK             VALID
+USER1        INDEX           PURCHASES_PK                 VALID
+USER1        INDEX           PURCHASES_PRODUCT_IDX        VALID
+USER1        PROCEDURE       REGISTER_PURCHASE            VALID
+USER1        SEQUENCE        CUSTOMER_SEQ                 VALID
+USER1        SEQUENCE        LOG_SEQ                      VALID
+USER1        SEQUENCE        PRODUCT_SEQ                  VALID
+USER1        SEQUENCE        PURCHASE_SEQ                 VALID
+USER1        TABLE           CUSTOMERS                    VALID
+USER1        TABLE           PRODUCTS                     VALID
+USER1        TABLE           PURCHASES                    VALID
+USER1        TABLE           PURCHASES_LOG                VALID
+USER1        TRIGGER         PURCHASES_AUDIT              VALID
+USER1        TRIGGER         PURCHASES_TOTAL_CHECK        VALID
+USER1        VIEW            V_PURCHASES_DETAILS          VALID
+USER1        VIEW            V_PURCHASES_SUMMARY          VALID
+
+23 rows selected.
+
+GRANTEE          PRIVILEGE              ADM
+---------------- ---------------------- ---
+MANAGER_ROLE     ALTER USER             NO
+MANAGER_ROLE     CREATE SESSION         NO
+MANAGER_ROLE     CREATE USER            NO
+MANAGER_ROLE     GRANT ANY PRIVILEGE    NO
+USER1            CREATE PROCEDURE       NO
+USER1            CREATE SEQUENCE        NO
+USER1            CREATE SESSION         YES
+USER1            CREATE TABLE           NO
+USER1            CREATE TRIGGER         NO
+USER1            CREATE VIEW            NO
+USER2            CREATE SESSION         NO
+
+11 rows selected.
+
+GRANTEE          OWNER        TABLE_NAME           PRIVILEGE              GRA
+---------------- ------------ -------------------- ---------------------- ---
+MANAGER_ROLE     SYS          V_$SESSION           SELECT                 NO
+USER2            USER1        CUSTOMERS            SELECT                 NO
+USER2            USER1        PRODUCTS             SELECT                 YES
+USER2            USER1        PRODUCTS             UPDATE                 NO
+USER2            USER1        PURCHASES            INSERT                 NO
+USER2            USER1        PURCHASES            SELECT                 NO
+USER2            USER1        PURCHASES            UPDATE                 NO
+USER2            USER1        PURCHASES_LOG        SELECT                 NO
+USER2            USER1        PURCHASE_SEQ         SELECT                 NO
+USER2            USER1        REGISTER_PURCHASE    EXECUTE                NO
+
+10 rows selected.
+
+PL/SQL procedure successfully completed.
+
+Savepoint created.
+
+duplicate product ID -> ORA-00001: unique constraint (USER1.PRODUCTS_PK) violated
+duplicate phone -> ORA-00001: unique constraint (USER1.CUSTOMERS_PHONE_UQ) violated
+null name -> ORA-01407: cannot update ("USER1"."CUSTOMERS"."NAME") to NULL
+unknown product -> ORA-02291: integrity constraint (USER1.PURCHASES_PRODUCT_FK) violated - parent key not found
+unknown customer -> ORA-02291: integrity constraint (USER1.PURCHASES_CUSTOMER_FK) violated - parent key not found
+Quantity = 0 -> ORA-02290: check constraint (USER1.PURCHASES_QTY_CK) violated
+Quantity = -1 -> ORA-02290: check constraint (USER1.PURCHASES_QTY_CK) violated
+Quantity = 1.5 -> ORA-02290: check constraint (USER1.PURCHASES_QTY_CK) violated
+StockQuantity = -1 -> ORA-02290: check constraint (USER1.PRODUCTS_STOCK_CK) violated
+StockQuantity = 0.5 -> ORA-02290: check constraint (USER1.PRODUCTS_STOCK_CK) violated
+Price = 0 -> ORA-02290: check constraint (USER1.PRODUCTS_PRICE_CK) violated
+Total = 0 -> ORA-02290: check constraint (USER1.PURCHASES_TOTAL_CK) violated
+ActionType = 'DELETE' -> ORA-02290: check constraint (USER1.PURCHASES_LOG_ACTION_CK) violated
+
+PL/SQL procedure successfully completed.
+
+Rollback complete.
+
+ORA-20005: Total must equal quantity times unit price.
+ORA-06512: at "USER1.PURCHASES_TOTAL_CHECK", line 16
+ORA-04088: error during execution of trigger
+'USER1.PURCHASES_TOTAL_CHECK'
+ORA-20005: Total must equal quantity times unit price.
+ORA-06512: at "USER1.PURCHASES_TOTAL_CHECK", line 16
+ORA-04088: error during execution of trigger
+'USER1.PURCHASES_TOTAL_CHECK'
+Historical price: 2 x 2.50 = 5.00 accepted.
+
+PL/SQL procedure successfully completed.
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         1          1          1 15-DEC-26                   1        2.5
+
+ PRODUCTID NAME                        CATEGORY          PRICE STOCKQUANTITY
+---------- --------------------------- ------------ ---------- -------------
+         1 Whole milk                  Dairy               2.5            40
+
+PURCHASEID CUSTOMERID  PRODUCTID NAME                        CATEGORY       QUANTITY      TOTAL
+---------- ---------- ---------- --------------------------- ------------ ---------- ----------
+         1          1          1 Whole milk                  Dairy                 1        2.5
+         2          1          2 Brown rice                  Grains                2          8
+         3          2          3 Orange juice                Drinks                9      29.25
+         4          3          4 Oat crackers                Snacks               10         18
+         5          4          1 Whole milk                  Dairy                 3        7.5
+         6          2          5 Plain yogurt                Dairy                 2          3
+
+6 rows selected.
+
+ACTUAL_AVERAGE
+--------------
+    4.33333333
+
+EXPECTED_AVERAGE
+----------------
+      4.33333333
+
+ACTUAL_SPENDING
+---------------
+           10.5
+
+EXPECTED_SPENDING
+-----------------
+             10.5
+
+ACTUAL_WINNER
+--------------------
+Oat crackers
+
+ PRODUCTID NAME                             UNITS
+---------- --------------------------- ----------
+         4 Oat crackers                        10
+         3 Orange juice                         9
+         1 Whole milk                           4
+         2 Brown rice                           2
+         5 Plain yogurt                         2
+
+6 rows deleted.
+
+EXPECT_ZERO EXPECT_ZERO_SPEND EXPECT_NULL
+----------- ----------------- --------------------
+          0                 0
+
+PL/SQL procedure successfully completed.
+
+2 rows created.
+
+ PRODUCTID      UNITS
+---------- ----------
+         1          4
+         2          4
+
+EXPECTED             ACTUAL
+-------------------- --------------------
+Whole milk           Whole milk
+
+PL/SQL procedure successfully completed.
+
+Rollback complete.
+
+PURCHASEID  PRODUCTID CUSTOMERID CUSTOMERNAME       PRODUCTNAME        CATEGORY     PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ------------------ ------------ ------------------ ---------- ----------
+         1          1          1 Maya Noor          Whole milk         Dairy        15-DEC-26                   1        2.5
+         2          2          1 Maya Noor          Brown rice         Grains       15-DEC-26                   2          8
+         3          3          2 Omar Sami          Orange juice       Drinks       15-DEC-26                   9      29.25
+         4          4          3 Lina Adel          Oat crackers       Snacks       15-DEC-26                  10         18
+         5          1          4 Nora Zaki          Whole milk         Dairy        15-DEC-26                   3        7.5
+         6          5          2 Omar Sami          Plain yogurt       Dairy        15-DEC-26                   2          3
+
+6 rows selected.
+
+Maya Noor | Whole milk | Dairy | 2026-12-15 11:39:20 | 1 | 2.50 | SINGLE ITEM
+Maya Noor | Brown rice | Grains | 2026-12-15 11:39:20 | 2 | 8.00 | REGULAR
+Omar Sami | Orange juice | Drinks | 2026-12-15 11:39:20 | 9 | 29.25 | REGULAR
+Lina Adel | Oat crackers | Snacks | 2026-12-15 11:39:20 | 10 | 18.00 | BULK PURCHASE
+Nora Zaki | Whole milk | Dairy | 2026-12-15 11:39:20 | 3 | 7.50 | REGULAR
+Omar Sami | Plain yogurt | Dairy | 2026-12-15 11:39:20 | 2 | 3.00 | REGULAR
+
+PL/SQL procedure successfully completed.
+
+PURCHASEID   QUANTITY EXPECTED_LABE
+---------- ---------- -------------
+         1          1 SINGLE ITEM
+         2          2 REGULAR
+         3          9 REGULAR
+         4         10 BULK PURCHASE
+         6          2 REGULAR
+
+CUSTOMERID NAME                        PHONE
+---------- --------------------------- ------------------
+         1 Maya Noor                   01000000001
+         2 Omar Sami                   01000000002
+         3 Lina Adel                   01000000003
+         4 Nora Zaki                   01000000004
+         5 Tariq Ali                   01000000005
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         1          1          1 15-DEC-26                   1        2.5
+         2          2          1 15-DEC-26                   2          8
+         3          3          2 15-DEC-26                   9      29.25
+         6          5          2 15-DEC-26                   2          3
+         4          4          3 15-DEC-26                  10         18
+         5          1          4 15-DEC-26                   3        7.5
+
+6 rows selected.
+
+CUSTOMERID NAME                        PURCHASE_COUNT   SPENDING
+---------- --------------------------- -------------- ----------
+         2 Omar Sami                                2      32.25
+         3 Lina Adel                                1         18
+         1 Maya Noor                                2       10.5
+         4 Nora Zaki                                1        7.5
+         5 Tariq Ali                                0          0
+
+Independent totals for comparison with the ranking
+
+CUSTOMERID  PURCHASES   SPENDING
+---------- ---------- ----------
+         1          2       10.5
+         2          2      32.25
+         3          1         18
+         4          1        7.5
+
+ PRODUCTID NAME                        CATEGORY          PRICE STOCKQUANTITY
+---------- --------------------------- ------------ ---------- -------------
+         1 Whole milk                  Dairy               2.5            40
+         2 Brown rice                  Grains                4            55
+         3 Orange juice                Drinks             3.25            24
+         4 Oat crackers                Snacks              1.8            65
+         5 Plain yogurt                Dairy               1.5            36
+
+CUSTOMERID NAME                        PHONE
+---------- --------------------------- ------------------
+         1 Maya Noor                   01000000001
+         2 Omar Sami                   01000000002
+         3 Lina Adel                   01000000003
+         4 Nora Zaki                   01000000004
+         5 Tariq Ali                   01000000005
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         1          1          1 15-DEC-26                   1        2.5
+         2          2          1 15-DEC-26                   2          8
+         3          3          2 15-DEC-26                   9      29.25
+         4          4          3 15-DEC-26                  10         18
+         5          1          4 15-DEC-26                   3        7.5
+         6          5          2 15-DEC-26                   2          3
+
+6 rows selected.
+
+PURCHASEID  PRODUCTID CUSTOMERID CUSTOMERNAME       PRODUCTNAME        CATEGORY     PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ------------------ ------------ ------------------ ---------- ----------
+         1          1          1 Maya Noor          Whole milk         Dairy        15-DEC-26                   1        2.5
+         2          2          1 Maya Noor          Brown rice         Grains       15-DEC-26                   2          8
+         3          3          2 Omar Sami          Orange juice       Drinks       15-DEC-26                   9      29.25
+         4          4          3 Lina Adel          Oat crackers       Snacks       15-DEC-26                  10         18
+         5          1          4 Nora Zaki          Whole milk         Dairy        15-DEC-26                   3        7.5
+         6          5          2 Omar Sami          Plain yogurt       Dairy        15-DEC-26                   2          3
+
+6 rows selected.
+
+Expected rows from the base tables
+
+PURCHASEID  PRODUCTID CUSTOMERID CUSTOMERNAME       PRODUCTNAME        CATEGORY     PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ------------------ ------------ ------------------ ---------- ----------
+         1          1          1 Maya Noor          Whole milk         Dairy        15-DEC-26                   1        2.5
+         2          2          1 Maya Noor          Brown rice         Grains       15-DEC-26                   2          8
+         3          3          2 Omar Sami          Orange juice       Drinks       15-DEC-26                   9      29.25
+         4          4          3 Lina Adel          Oat crackers       Snacks       15-DEC-26                  10         18
+         5          1          4 Nora Zaki          Whole milk         Dairy        15-DEC-26                   3        7.5
+         6          5          2 Omar Sami          Plain yogurt       Dairy        15-DEC-26                   2          3
+
+6 rows selected.
+
+CATEGORY     PURCHASECOUNT TOTALQUANTITY TOTALAMOUNT
+------------ ------------- ------------- -----------
+Dairy                    3             6          13
+Drinks                   1             9       29.25
+Grains                   1             2           8
+Snacks                   1            10          18
+
+Expected rows from the base tables
+
+CATEGORY     PURCHASECOUNT TOTALQUANTITY TOTALAMOUNT
+------------ ------------- ------------- -----------
+Dairy                    3             6          13
+Drinks                   1             9       29.25
+Grains                   1             2           8
+Snacks                   1            10          18
+
+USER             PDB
+---------------- ------------------
+USER2            XEPDB1
+
+ PRODUCTID NAME                             PRICE STOCKQUANTITY
+---------- --------------------------- ---------- -------------
+         1 Whole milk                         2.5            40
+         2 Brown rice                           4            55
+         3 Orange juice                      3.25            24
+         4 Oat crackers                       1.8            65
+         5 Plain yogurt                       1.5            36
+
+CUSTOMERID NAME
+---------- ---------------------------
+         1 Maya Noor
+         2 Omar Sami
+         3 Lina Adel
+         4 Nora Zaki
+         5 Tariq Ali
+
+Product 1 | stock before 40 | request 1 | expected total 2.5
+Purchase 10 | customer 1 | product 1 | units 1 | total 2.5 | stock after 39
+
+PL/SQL procedure successfully completed.
+
+Rollback complete.
+
+ORA-20001: Insufficient stock.
+ORA-20002: Unknown product.
+ORA-20002: Unknown product.
+ORA-20003: Unknown customer.
+ORA-20003: Unknown customer.
+ORA-20004: Quantity must be a positive whole number.
+ORA-20004: Quantity must be a positive whole number.
+ORA-20004: Quantity must be a positive whole number.
+ORA-20004: Quantity must be a positive whole number.
+
+PL/SQL procedure successfully completed.
+
+Product 1 | stock before 40 | request 40 | expected total 100
+Purchase 11 | customer 1 | product 1 | units 40 | total 100 | stock after 0
+
+PL/SQL procedure successfully completed.
+
+Rollback complete.
+
+ PRODUCTID NAME                        STOCKQUANTITY
+---------- --------------------------- -------------
+         1 Whole milk                             40
+         2 Brown rice                             55
+         3 Orange juice                           24
+         4 Oat crackers                           65
+         5 Plain yogurt                           36
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         6          5          2 15-DEC-26                   2          3
+         5          1          4 15-DEC-26                   3        7.5
+         4          4          3 15-DEC-26                  10         18
+         3          3          2 15-DEC-26                   9      29.25
+         2          2          1 15-DEC-26                   2          8
+         1          1          1 15-DEC-26                   1        2.5
+
+6 rows selected.
+
+     LOGID PURCHASEID ACTION ACTIONTIME
+---------- ---------- ------ ---------------------------------------------------------------------------
+         1          1 INSERT 15-DEC-26 11.39.20.301712 AM
+         2          2 INSERT 15-DEC-26 11.39.20.305192 AM
+         3          3 INSERT 15-DEC-26 11.39.20.308267 AM
+         4          4 INSERT 15-DEC-26 11.39.20.310272 AM
+         5          5 INSERT 15-DEC-26 11.39.20.312272 AM
+         6          6 INSERT 15-DEC-26 11.39.20.314004 AM
+
+6 rows selected.
+
+1 row created.
+
+ DEMO_SALE
+----------
+        12
+
+PL/SQL procedure successfully completed.
+
+     LOGID PURCHASEID ACTION ACTIONTIME
+---------- ---------- ------ ---------------------------------------------------------------------------
+        14         12 INSERT 15-DEC-26 11.39.21.790137 AM
+
+PL/SQL procedure successfully completed.
+
+     LOGID PURCHASEID ACTION ACTIONTIME
+---------- ---------- ------ ---------------------------------------------------------------------------
+         1          1 INSERT 15-DEC-26 11.39.20.301712 AM
+         2          2 INSERT 15-DEC-26 11.39.20.305192 AM
+         3          3 INSERT 15-DEC-26 11.39.20.308267 AM
+         4          4 INSERT 15-DEC-26 11.39.20.310272 AM
+         5          5 INSERT 15-DEC-26 11.39.20.312272 AM
+         6          6 INSERT 15-DEC-26 11.39.20.314004 AM
+        14         12 INSERT 15-DEC-26 11.39.21.790137 AM
+        15         12 UPDATE 15-DEC-26 11.39.21.798768 AM
+
+8 rows selected.
+
+Verified INSERT and UPDATE
+
+PL/SQL procedure successfully completed.
+
+no rows selected
+
+OBJECT_TYPE     OBJECT_NAME                  STATUS
+--------------- ---------------------------- -------
+FUNCTION        GET_AVG_PURCHASE_TOTAL       VALID
+FUNCTION        GET_BEST_SELLING_PRODUCT     VALID
+FUNCTION        GET_CUSTOMER_TOTAL_SPENDING  VALID
+INDEX           CUSTOMERS_PHONE_UQ           VALID
+INDEX           CUSTOMERS_PK                 VALID
+INDEX           PRODUCTS_PK                  VALID
+INDEX           PURCHASES_CUSTOMER_IDX       VALID
+INDEX           PURCHASES_LOG_PK             VALID
+INDEX           PURCHASES_PK                 VALID
+INDEX           PURCHASES_PRODUCT_IDX        VALID
+PROCEDURE       REGISTER_PURCHASE            VALID
+SEQUENCE        CUSTOMER_SEQ                 VALID
+SEQUENCE        LOG_SEQ                      VALID
+SEQUENCE        PRODUCT_SEQ                  VALID
+SEQUENCE        PURCHASE_SEQ                 VALID
+TABLE           CUSTOMERS                    VALID
+TABLE           PRODUCTS                     VALID
+TABLE           PURCHASES                    VALID
+TABLE           PURCHASES_LOG                VALID
+TRIGGER         PURCHASES_AUDIT              VALID
+TRIGGER         PURCHASES_TOTAL_CHECK        VALID
+VIEW            V_PURCHASES_DETAILS          VALID
+VIEW            V_PURCHASES_SUMMARY          VALID
+
+23 rows selected.
+
+Verified 16 named objects and 2 FK indexes, 5 products, 5 customers, 6 sales and 6 insert logs.
+
+PL/SQL procedure successfully completed.
+
+PL/SQL procedure successfully completed.
+
+POS17 SQL SETUP PASSED
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         1          1          1 15-DEC-26                   1        2.5
+
+1 row selected.
+
+Rollback complete.
+
+PL/SQL procedure successfully completed.
+
+1 row updated.
+
+LOCK_ROLE USERNAME                SID    SERIAL# EVENT                            BLOCKING_SESSION
+--------- ---------------- ---------- ---------- -------------------------------- ----------------
+BLOCKER   USER1                    38      51299 SQL*Net message from client
+WAITER    USER2                   284       2652 enq: TX - row lock contention                  38
+
+2 rows selected.
+
+Rollback complete.
+
+PL/SQL procedure successfully completed.
+
+1 row updated.
+
+Rollback complete.
+
+USERNAME                SID    SERIAL# BLOCKING_SESSION TRANSACT
+---------------- ---------- ---------- ---------------- --------
+USER1                    38      51299                  FINISHED
+USER2                   284       2652                  FINISHED
+
+2 rows selected.
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         1          1          1 15-DEC-26                   1        2.5
+
+1 row selected.
+
+ PRODUCTID NAME                        CATEGORY          PRICE STOCKQUANTITY
+---------- --------------------------- ------------ ---------- -------------
+         1 Whole milk                  Dairy               2.5            40
+
+1 row selected.
+
+     LOGID PURCHASEID ACTION ACTIONTIME
+---------- ---------- ------ ---------------------------------------------------------------------------
+         1          1 INSERT 15-DEC-26 11.39.20.301712 AM
+
+1 row selected.
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         1          1          1 15-DEC-26                   1        2.5
+
+1 row selected.
+
+ PRODUCTID NAME                        CATEGORY          PRICE STOCKQUANTITY
+---------- --------------------------- ------------ ---------- -------------
+         1 Whole milk                  Dairy               2.5            40
+
+1 row selected.
+
+Rollback complete.
+
+PL/SQL procedure successfully completed.
+
+1 row updated.
+
+PL/SQL procedure successfully completed.
+
+1 row updated.
+
+UPDATE USER1.Products SET StockQuantity=StockQuantity WHERE ProductID=1
+                                        *
+ERROR at line 1:
+ORA-00060: deadlock detected while waiting for resource
+
+Rollback complete.
+
+1 row updated.
+
+Rollback complete.
+
+Rollback complete.
+
+USERNAME                SID    SERIAL# BLOCKING_SESSION TRANSACT
+---------------- ---------- ---------- ---------------- --------
+USER1                    38      51299                  FINISHED
+USER2                   284       2652                  FINISHED
+
+2 rows selected.
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         1          1          1 15-DEC-26                   1        2.5
+
+1 row selected.
+
+ PRODUCTID NAME                        CATEGORY          PRICE STOCKQUANTITY
+---------- --------------------------- ------------ ---------- -------------
+         1 Whole milk                  Dairy               2.5            40
+
+1 row selected.
+
+     LOGID PURCHASEID ACTION ACTIONTIME
+---------- ---------- ------ ---------------------------------------------------------------------------
+         1          1 INSERT 15-DEC-26 11.39.20.301712 AM
+
+1 row selected.
+
+no rows selected
+
+OBJECT_TYPE     OBJECT_NAME                  STATUS
+--------------- ---------------------------- -------
+FUNCTION        GET_AVG_PURCHASE_TOTAL       VALID
+FUNCTION        GET_BEST_SELLING_PRODUCT     VALID
+FUNCTION        GET_CUSTOMER_TOTAL_SPENDING  VALID
+INDEX           CUSTOMERS_PHONE_UQ           VALID
+INDEX           CUSTOMERS_PK                 VALID
+INDEX           PRODUCTS_PK                  VALID
+INDEX           PURCHASES_CUSTOMER_IDX       VALID
+INDEX           PURCHASES_LOG_PK             VALID
+INDEX           PURCHASES_PK                 VALID
+INDEX           PURCHASES_PRODUCT_IDX        VALID
+PROCEDURE       REGISTER_PURCHASE            VALID
+SEQUENCE        CUSTOMER_SEQ                 VALID
+SEQUENCE        LOG_SEQ                      VALID
+SEQUENCE        PRODUCT_SEQ                  VALID
+SEQUENCE        PURCHASE_SEQ                 VALID
+TABLE           CUSTOMERS                    VALID
+TABLE           PRODUCTS                     VALID
+TABLE           PURCHASES                    VALID
+TABLE           PURCHASES_LOG                VALID
+TRIGGER         PURCHASES_AUDIT              VALID
+TRIGGER         PURCHASES_TOTAL_CHECK        VALID
+VIEW            V_PURCHASES_DETAILS          VALID
+VIEW            V_PURCHASES_SUMMARY          VALID
+
+23 rows selected.
+
+Verified 16 named objects and 2 FK indexes, 5 products, 5 customers, 6 sales and 6 insert logs.
+
+PL/SQL procedure successfully completed.
+
+PL/SQL procedure successfully completed.
+
+POS17 SESSIONS PASSED

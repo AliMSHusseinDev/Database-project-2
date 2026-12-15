@@ -5,8 +5,6 @@
 -- Expected: A numeric result, or zero when there are no matches.
 -- Transaction: DDL commits. Run during initial setup.
 
-SET LINESIZE 180
-SET PAGESIZE 80
 CREATE OR REPLACE FUNCTION get_customer_total_spending(p_customer_id NUMBER)
 RETURN NUMBER IS
   answer NUMBER;

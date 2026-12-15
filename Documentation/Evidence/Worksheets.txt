@@ -1,0 +1,108 @@
+USER
+--------------------------------------------------------------------------------------------------------------------------------
+PDB
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+USER1
+XEPDB1
+
+ PRODUCTID NAME                                                                             CATEGORY                                      PRICE STOCKQUANTITY
+---------- -------------------------------------------------------------------------------- ---------------------------------------- ---------- -------------
+         1 Whole milk                                                                       Dairy                                           2.5            40
+         2 Brown rice                                                                       Grains                                            4            55
+         3 Orange juice                                                                     Drinks                                         3.25            24
+         4 Oat crackers                                                                     Snacks                                          1.8            65
+         5 Plain yogurt                                                                     Dairy                                           1.5            36
+
+CUSTOMERID NAME                                                                             PHONE
+---------- -------------------------------------------------------------------------------- ------------------------
+         1 Maya Noor                                                                        01000000001
+         2 Omar Sami                                                                        01000000002
+         3 Lina Adel                                                                        01000000003
+         4 Nora Zaki                                                                        01000000004
+         5 Tariq Ali                                                                        01000000005
+
+PURCHASEID  PRODUCTID CUSTOMERID CUSTOMERNAME
+---------- ---------- ---------- --------------------------------------------------------------------------------
+PRODUCTNAME                                                                      CATEGORY                                 PURCHASEDATE         QUANTITY      TOTAL
+-------------------------------------------------------------------------------- ---------------------------------------- ------------------ ---------- ----------
+         1          1          1 Maya Noor
+Whole milk                                                                       Dairy                                    15-DEC-26                   1        2.5
+
+         2          2          1 Maya Noor
+Brown rice                                                                       Grains                                   15-DEC-26                   2          8
+
+         3          3          2 Omar Sami
+Orange juice                                                                     Drinks                                   15-DEC-26                   9      29.25
+
+PURCHASEID  PRODUCTID CUSTOMERID CUSTOMERNAME
+---------- ---------- ---------- --------------------------------------------------------------------------------
+PRODUCTNAME                                                                      CATEGORY                                 PURCHASEDATE         QUANTITY      TOTAL
+-------------------------------------------------------------------------------- ---------------------------------------- ------------------ ---------- ----------
+         4          4          3 Lina Adel
+Oat crackers                                                                     Snacks                                   15-DEC-26                  10         18
+
+         5          1          4 Nora Zaki
+Whole milk                                                                       Dairy                                    15-DEC-26                   3        7.5
+
+         6          5          2 Omar Sami
+Plain yogurt                                                                     Dairy                                    15-DEC-26                   2          3
+
+6 rows selected.
+
+CATEGORY                                 PURCHASECOUNT TOTALQUANTITY TOTALAMOUNT
+---------------------------------------- ------------- ------------- -----------
+Dairy                                                3             6          13
+Drinks                                               1             9       29.25
+Grains                                               1             2           8
+Snacks                                               1            10          18
+
+BEST_SELLER
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Oat crackers
+
+     LOGID PURCHASEID ACTION ACTIONTIME
+---------- ---------- ------ ---------------------------------------------------------------------------
+         1          1 INSERT 15-DEC-26 11.39.20.301712 AM
+         2          2 INSERT 15-DEC-26 11.39.20.305192 AM
+         3          3 INSERT 15-DEC-26 11.39.20.308267 AM
+         4          4 INSERT 15-DEC-26 11.39.20.310272 AM
+         5          5 INSERT 15-DEC-26 11.39.20.312272 AM
+         6          6 INSERT 15-DEC-26 11.39.20.314004 AM
+
+6 rows selected.
+
+Session altered.
+
+PL/SQL procedure successfully completed.
+
+USERNAME         ACCOUNT_STATUS
+---------------- ------------------
+USER2            OPEN
+
+User altered.
+
+Session altered.
+
+PL/SQL procedure successfully completed.
+
+USERNAME         ACCOUNT_STATUS
+---------------- ------------------
+USER2            LOCKED
+
+User altered.
+
+USERNAME                SID    SERIAL#
+---------------- ---------- ----------
+MANAGER_USER             43      43381
+
+Session altered.
+
+PL/SQL procedure successfully completed.
+
+USERNAME         ACCOUNT_STATUS
+---------------- ------------------
+USER2            OPEN
+
+  COUNT(*)
+----------
+         0

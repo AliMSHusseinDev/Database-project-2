@@ -12,13 +12,23 @@ COLUMN NAME FORMAT A27
 COLUMN EXPECTED FORMAT A20
 COLUMN ACTUAL FORMAT A20
 COLUMN EXPECT_NULL FORMAT A20
-SAVEPOINT pos_tie;
 DELETE FROM Purchases;
 SELECT get_avg_purchase_total('Unused') AS expect_zero, get_customer_total_spending(5) AS expect_zero_spend,
        get_best_selling_product() AS expect_null FROM dual;
+BEGIN
+  IF get_best_selling_product() IS NOT NULL THEN
+    RAISE_APPLICATION_ERROR(-20112,'An empty store has no winner.');
+  END IF;
+END;
+/
 INSERT INTO Purchases SELECT purchase_seq.NEXTVAL, ProductID, 1, SYSDATE, 4, 4*Price
 FROM Products WHERE ProductID IN (1,2);
 SELECT ProductID, SUM(Quantity) AS units FROM Purchases GROUP BY ProductID ORDER BY ProductID;
 SELECT p.Name AS expected, get_best_selling_product() AS actual FROM Products p WHERE ProductID=1;
-ROLLBACK TO pos_tie;
+BEGIN
+  IF NVL(get_best_selling_product(),'missing') <> 'Whole milk' THEN
+    RAISE_APPLICATION_ERROR(-20113,'The smaller ID must win the tie.');
+  END IF;
+END;
+/
 ROLLBACK;

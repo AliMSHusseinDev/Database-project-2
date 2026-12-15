@@ -2,7 +2,7 @@
 -- Run as: USER2, in a clean session with no pending changes.
 -- Run ONLY after all other task tests and baseline checks.
 -- This demonstration permanently adds one sale and reduces stock.
--- Repeat the original baseline only in a fresh teaching PDB.
+-- Use the launcher to rebuild the original sample data.
 SET AUTOCOMMIT OFF
 SET SERVEROUTPUT ON
 DECLARE

@@ -1,0 +1,50 @@
+# Execution and five review passes
+
+## 1 · Assignment coverage
+
+Compared Project 17 and the three General Rules pages against tasks A–K. The uploaded project brief matched the repository file byte for byte. The [checklist](../Requirements/Project_Requirements.pdf) maps the 12 marks to the scripts and observed outcomes. The original instructor files remain intact. The seed purchases are entered directly by USER2. Only the procedure reduces stock, as the rules permit.
+
+## 2 · Course alignment and simplicity
+
+Extracted text from all 204 pages of DB2_ALL_Sections.pdf and reviewed the examples by topic. This was a text-based review. Screenshot-only details were not verified. Matched the implementation to these sections.
+
+| Pages | Project use |
+|---|---|
+| 1–15 | DDL, GROUP BY, inner joins, left join and foreign key indexes in B, F, G and H |
+| 16–61 | PDB, local users, quotas, grants, dictionary queries, lock and unlock in A–C |
+| 62–100 | ADMIN and GRANT options, role, SID and SERIAL#, SQL Developer |
+| 101–139 | Blocks, output, SELECT INTO, exception handling, DUAL and functions in D |
+| 140–163 | Procedure, IF / ELSIF / ELSE and implicit cursor FOR loop in E–F |
+| 164–185 | Validation, row audit, INSERTING / UPDATING and views in B, H and K |
+| 186–204 | Two transactions, manager observation, lock release and deadlock rollback in I–J |
+
+Kept the short grouped query with FETCH FIRST for a deterministic winner. Kept FOR UPDATE for the stock check, the savepoint to preserve earlier caller work and a separate total check to protect historical prices. The assignment requires caller-controlled commits even where lab examples commit inside procedures. Consolidated four repeated failure scripts into one helper with nine calls. Removed display formatting from creation scripts. The launcher keeps multi-session coordination outside classroom SQL.
+
+## 3 · Data and privileges
+
+Oracle 21c XE, local XEPDB1, Linux x86-64, SQL*Plus and PowerShell 7.4.19. [Actual installation output](Evidence/Installation.txt) includes the dictionary results, queries, audit rows and lock observations. [Worksheet output](Evidence/Worksheets.txt) includes the account checks.
+
+- Verified three open project users, manager role, eleven system grants, ten object grants including the role grant on V_$SESSION, both delegation options and owner quota. USER2 changed from OPEN to LOCKED to OPEN. The manager printed its SID and serial.
+- Verified 16 named objects and seven indexes, all valid. Five products, five customers, six sales and six insert logs remained. Thirteen invalid constraint cases and two incorrect totals were rejected. A historical price correction succeeded.
+- Checked all three functions, missing rows, an empty store and a forced tie. Verified all six report lines, all three labels, five ranked customers, six details and four category groups.
+- A one-unit sale reduced milk stock from 40 to 39. An exact-stock sale reached zero. Both rolled back. All nine rejected calls produced their expected codes and left counts and stock unchanged. A separate committed sale raised the purchase count to seven before a rebuild. The audit test recorded INSERT and UPDATE and removed both by rollback. Sequence gaps after rollback are normal.
+
+## 4 · Installation and compatibility
+
+| Actual run | Result |
+|---|---|
+| Fresh XE database | Passed in 10.6 seconds after database startup |
+| Consecutive rebuilds | Passed in 7.3 and 6.7 seconds on the same database |
+| Incomplete install | Removed USER2 and the summary view after the committed sale. Rebuild passed and restored the baseline. |
+| Unrelated object and account | With a test table present, cleanup stopped and its value 17 survived. With USER2 switched to the default profile, cleanup stopped and all six sales survived. |
+| Blocking | USER1 SID 38, serial 51299 held the row. USER2 SID 284, serial 2652 waited on TX row lock contention. Its update completed after rollback. |
+| Deadlock | The two opposite updates raised ORA-00060. Both sessions reported FINISHED after rollback for each demo. The final session count was zero. |
+| Paths and clients | SQL*Plus ran nested relative includes and an absolute worksheet path in a folder containing a space. PowerShell started separate SQL*Plus clients. A sample JSON profile passed merge, preservation, repeat and conflict checks. |
+
+Timings include the session tests and exclude image download and startup. They are observations, not a benchmark. SQL*Plus diagnostics from intentionally rejected calls and the deadlock are expected. Failed assertions stop the run.
+
+Windows, the user's installed XE instance, the desktop F5 runner, actual saved connections, the .sql default and double-click launching were **not tested**. The cloud host runs Linux. The Windows launcher uses local SYSDBA authentication and does not store a SYS password. It attempts to add connection metadata to one closed JSON profile with a backup. This depends on the desktop version. Legacy, ambiguous or conflicting profiles are left alone. First login may require credentials. Windows can require approval in Default apps. Unknown legacy ownership, a conflicting role or active sessions cause a safe stop. Oracle DDL commits immediately. Resolve ambiguous ownership before any migration.
+
+## 5 · Package and documentation
+
+The root contains the launcher, main setup and read-only worksheet. Install holds the local connection and reset logic. Verification holds result assertions and the multi-session driver. Task folders contain ordered worksheets and matching guides. Requirements preserves the source documents. The task guides reproduce selected statements from the final scripts. Rendered and visually inspected all 15 pages across 13 revised PDFs. Checked page bounds and preserved the original requirements. Installation and worksheet transcripts contain no administrator password.

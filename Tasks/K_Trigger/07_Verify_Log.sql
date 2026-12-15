@@ -8,25 +8,29 @@
 SET AUTOCOMMIT OFF
 SET LINESIZE 180
 SET PAGESIZE 80
-VARIABLE demo_sale NUMBER
-BEGIN
-  :demo_sale := USER1.purchase_seq.CURRVAL;
-END;
-/
 SET SERVEROUTPUT ON
 DECLARE
-  ok NUMBER;
+  sale_id NUMBER;
+  inserted NUMBER;
+  updated NUMBER;
+  remaining NUMBER;
 BEGIN
-  SELECT COUNT(*) INTO ok FROM (
-    SELECT PurchaseID FROM USER1.Purchases_LOG WHERE PurchaseID=:demo_sale
-    GROUP BY PurchaseID HAVING COUNT(*)=2 AND COUNT(DISTINCT LogID)=2
-      AND COUNT(DISTINCT ActionType)=2 AND COUNT(ActionTime)=2
-      AND MIN(CASE WHEN ActionType='INSERT' THEN LogID END)<MAX(CASE WHEN ActionType='UPDATE' THEN LogID END)
-  );
-  IF ok<>1 THEN RAISE_APPLICATION_ERROR(-20130,'Unexpected audit rows.'); END IF;
+  sale_id := USER1.purchase_seq.CURRVAL;
+  SELECT COUNT(CASE WHEN ActionType='INSERT' THEN 1 END),
+         COUNT(CASE WHEN ActionType='UPDATE' THEN 1 END)
+  INTO inserted, updated
+  FROM USER1.Purchases_LOG WHERE PurchaseID=sale_id AND ActionTime IS NOT NULL;
+  IF inserted<>1 OR updated<>1 THEN
+    RAISE_APPLICATION_ERROR(-20130,'Unexpected audit rows.');
+  END IF;
+  ROLLBACK;
+  SELECT COUNT(*) INTO remaining FROM USER1.Purchases_LOG WHERE PurchaseID=sale_id;
+  IF remaining<>0 THEN RAISE_APPLICATION_ERROR(-20131,'Audit rollback failed.'); END IF;
+  SELECT COUNT(*) INTO remaining FROM USER1.Purchases WHERE PurchaseID=sale_id;
+  IF remaining<>0 THEN RAISE_APPLICATION_ERROR(-20132,'Sale rollback failed.'); END IF;
   DBMS_OUTPUT.PUT_LINE('Verified INSERT and UPDATE');
+EXCEPTION WHEN OTHERS THEN
+  ROLLBACK;
+  RAISE;
 END;
 /
-ROLLBACK;
-SELECT (SELECT COUNT(*) FROM USER1.Purchases WHERE PurchaseID=:demo_sale) AS remaining_sales,
-       (SELECT COUNT(*) FROM USER1.Purchases_LOG WHERE PurchaseID=:demo_sale) AS remaining_logs FROM dual;

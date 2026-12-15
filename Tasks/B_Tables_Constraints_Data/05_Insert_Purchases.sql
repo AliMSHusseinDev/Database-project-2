@@ -8,7 +8,7 @@
 SET LINESIZE 180
 SET PAGESIZE 80
 INSERT INTO USER1.Purchases (PurchaseID, ProductID, CustomerID, PurchaseDate, Quantity, Total)
-SELECT USER1.purchase_seq.NEXTVAL, ProductID, 1, SYSDATE, 1, 1 * Price
+SELECT USER1.purchase_seq.NEXTVAL, ProductID, 1, SYSDATE, 1, Price
 FROM USER1.Products WHERE ProductID = 1;
 INSERT INTO USER1.Purchases (PurchaseID, ProductID, CustomerID, PurchaseDate, Quantity, Total)
 SELECT USER1.purchase_seq.NEXTVAL, ProductID, 1, SYSDATE, 2, 2 * Price

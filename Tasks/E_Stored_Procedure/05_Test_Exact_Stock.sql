@@ -1,5 +1,5 @@
 -- Task E | Stored Procedure
--- File: 08_Test_Exact_Stock.sql
+-- File: 05_Test_Exact_Stock.sql
 -- Run as: USER2
 -- Purpose: Buy every remaining unit of product 1.
 -- Expected: The new purchase has the expected amount and the stock falls by exactly the requested quantity.

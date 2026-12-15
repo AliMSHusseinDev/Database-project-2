@@ -1,5 +1,5 @@
 -- Task E | Stored Procedure
--- File: 09_Show_Results.sql
+-- File: 06_Show_Results.sql
 -- Run as: USER2
 -- Purpose: Read stock and recent purchases after each test.
 -- Expected: The rollback restores the original rows and stock. Sequence numbers can have gaps.
