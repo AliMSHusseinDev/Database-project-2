@@ -43,6 +43,10 @@ Oracle 21c XE, local XEPDB1, Linux x86-64, SQL*Plus and PowerShell 7.4.19. [Actu
 
 Timings include the session tests and exclude image download and startup. They are observations, not a benchmark. SQL*Plus diagnostics from intentionally rejected calls and the deadlock are expected. Failed assertions stop the run.
 
+**Launcher update.** Ran the direct SQL*Plus startup command on Linux XE with standard input closed. Tested a simulated legacy installation with all three DEFAULT profiles and no demo profile. The installer recognized the original tables and grants, rebuilt the database and passed a second direct run. A mixed account group, extra table, altered column list and substituted privilege each stopped cleanup. A final PowerShell run passed both session demonstrations. Mocked policy and file stream checks selected direct SQL*Plus for Restricted, AllSigned and downloaded scripts, and the normal launcher for unmarked files under RemoteSigned.
+
+Direct mode runs the database tests and tries to open SQL Developer. It leaves the Windows default app and connection profile unchanged. Use Install/POS-connections.json for import and Tasks I and J for the separate live exercises in this mode.
+
 Windows, the user's installed XE instance, the desktop F5 runner, actual saved connections, the .sql default and double-click launching were **not tested**. The cloud host runs Linux. The Windows launcher uses local SYSDBA authentication and does not store a SYS password. It attempts to add connection metadata to one closed JSON profile with a backup. This depends on the desktop version. Legacy, ambiguous or conflicting profiles are left alone. First login may require credentials. Windows can require approval in Default apps. Unknown legacy ownership, a conflicting role or active sessions cause a safe stop. Oracle DDL commits immediately. Resolve ambiguous ownership before any migration.
 
 ## 5 · Package and documentation
