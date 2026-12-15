@@ -1,14 +1,4 @@
 -- Local XE administrator. No SYS password is stored or sent.
 CONNECT / AS SYSDBA
 ALTER SESSION SET CONTAINER = XEPDB1;
-DECLARE
-  db VARCHAR2(128);
-BEGIN
-  SELECT name INTO db FROM v$database;
-  IF USER <> 'SYS' OR SYS_CONTEXT('USERENV','ISDBA') <> 'TRUE'
-     OR SYS_CONTEXT('USERENV','CON_NAME') <> 'XEPDB1'
-     OR db <> 'XE' THEN
-    RAISE_APPLICATION_ERROR(-20100,'Expected local XE / XEPDB1 and SYSDBA.');
-  END IF;
-END;
-/
+@@Validate_DBA.sql

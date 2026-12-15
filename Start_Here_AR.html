@@ -24,6 +24,7 @@ a{color:#00675d;font-weight:bold;text-underline-offset:4px}
 <ol>
 <li>فك الضغط بالكامل باستخدام <bdi>Extract All</bdi>. اقفل اتصالات المشروع في <bdi>SQL Developer</bdi>.</li>
 <li>افتح <code>Open_Project.bat</code> بدبل كليك. لو ويندوز طلب إذن لتشغيل خدمة Oracle، راجع اسم الخدمة ووافق لو الجهاز مخصص للتجربة.</li>
+<li>لو ظهر <code>SYS password:</code>، صاحب الجهاز يكتب كلمة سر <bdi>SYS</bdi> الخاصة بنسخة Oracle على الجهاز ده ويضغط <code>Enter</code>. اكتبها زي ما هي حتى لو فيها <code>@</code>، من غير علامات تنصيص. الحروف مش هتظهر.</li>
 <li>لو مفيش حسابات للمشروع، هيبدأ التثبيت. لو المشروع جاهز، هيفتحه ويحافظ على بياناته.</li>
 <li>في <bdi>SQL Developer</bdi> افتح <code>Start_POS.sql</code> على اتصال <code>POS_USER1</code> واضغط <code>F5</code>. أول تشغيل على البيانات الأصلية هيعرض ٥ منتجات و٥ عملاء و٦ عمليات شراء.</li>
 </ol>
@@ -37,6 +38,10 @@ a{color:#00675d;font-weight:bold;text-underline-offset:4px}
 <p>اضغط يمين على <bdi>Connections</bdi> واختار <bdi>Import Connections</bdi>، وحدد <code>Install/POS-connections.json</code>.</p>
 <p>للعرض استخدم <code>POS_USER1</code>. اسم المستخدم <code>USER1</code> وكلمة مرور التجربة <code>Supermarket123</code>. اختار <bdi>Service name</bdi> واكتب <code>XEPDB1</code>، والعنوان <code>localhost</code> والمنفذ <code>1521</code>.</p></section>
 </div>
+<details open><summary>لو ظهر ORA-01017</summary>
+<p>لو الرسالة ظهرت قبل طلب كلمة السر، يبقى Oracle رفض الدخول التلقائي بحساب ويندوز. استنى لحد ما يظهر <code>SYS password:</code>. لو الرفض حصل بعد كتابة الباسورد، اتأكد مع صاحب الجهاز من كلمة سر الإدارة المحلية. متستخدمش باسورد ويندوز أو <code>USER1</code>، ومتبعتش كلمة السر لحد.</p>
+<p>بعد التثبيت تقدر تفتح <code>Start_POS.sql</code> على اتصال <code>POS_USER1</code> وتضغط <code>F5</code> من غير دخول بالإدارة كل مرة. لو استخدمت مسار الباسورد للتثبيت، هتلاقي نتائج الاختبارات في <code>POS17-Setup.log</code> داخل فولدر المشروع.</p>
+</details>
 <details open><summary>لو ظهر ORA-12541 أو No listener</summary>
 <p>اضغط <code>Win + R</code> واكتب <code>services.msc</code>. دوّر على <code>OracleServiceXE</code> وخدمة Oracle اللي اسمها بينتهي بـ <code>TNSListener</code> والخاصة بنسخة XE. لو خدمة واقفة، اضغط يمين عليها واختار <bdi>Start</bdi>. استنى شوية وافتح <code>Open_Project.bat</code> تاني.</p>
 <p>لو المشكلة مستمرة، شغّل <code>Check_Oracle.bat</code> وابعت نتيجة الفحص من <code>%TEMP%\POS17-Check.log</code>. الفحص للقراءة فقط. متبعتش كلمات مرور.</p>

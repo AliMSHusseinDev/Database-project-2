@@ -1,7 +1,6 @@
 -- Only the local DBA runs this file. Complete all checks before any DROP.
 WHENEVER SQLERROR EXIT FAILURE ROLLBACK
-@@Prepare_XE.sql
-@@Local_DBA.sql
+@@Validate_DBA.sql
 SET SERVEROUTPUT ON
 DECLARE
   n NUMBER;

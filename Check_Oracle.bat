@@ -22,6 +22,9 @@ set "online=no"
 "%ctl%" services "%endpoint%" | findstr /I /R /C:"\<XEPDB1\>" >nul && set "online=yes"
 echo XEPDB1 listed at localhost:1521: %online%
 "%sql%" -s -L /nolog @Install/Inspect_XE.sql <nul
-if errorlevel 1 exit /b 1
+if errorlevel 1 (
+    echo Inventory unavailable. For ORA-01017 or ORA-01031, use Open_Project.bat for a hidden SYS prompt.
+    exit /b 1
+)
 if "%online%"=="no" exit /b 1
 exit /b 0

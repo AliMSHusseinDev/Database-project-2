@@ -11,6 +11,7 @@ if not errorlevel 1 call :StartService OracleOraDB21Home1TNSListener
 call :StartService OracleServiceXE
 
 rem Wait only for startup. Never retry a failed project installation.
+set "auth=0"
 set /a attempts=0
 :prepare
 set /a attempts+=1
@@ -20,6 +21,16 @@ findstr /L /C:"POS17 XE NETWORK CHECK PASSED" "%network%" >nul || goto failed
 goto registration
 
 :checkFailure
+rem Only a rejected local login can switch the authentication method.
+findstr /L /C:"POS17 OS LOGIN OK" "%network%" >nul
+if not errorlevel 1 goto retryNetwork
+findstr /L /C:"ORA-01017" /C:"ORA-01031" /C:"ORA-12638" "%network%" >nul
+if errorlevel 1 goto retryNetwork
+echo Oracle rejected the Windows SYSDBA login. No project accounts were changed.
+set "auth=17"
+goto registration
+
+:retryNetwork
 findstr /L /C:"ORA-20140" /C:"ORA-01033" /C:"ORA-01034" /C:"ORA-12560" /C:"ORA-27101" /C:"ORA-01109" "%network%" >nul || goto failed
 if %attempts% GEQ 15 goto failed
 timeout /t 2 /nobreak >nul
@@ -34,7 +45,7 @@ set /a attempts+=1
 if errorlevel 1 goto retry
 findstr /I /R /C:"\<XEPDB1\>" "%check%" >nul || goto retry
 echo Oracle listener found XEPDB1 on localhost:1521.
-exit /b 0
+exit /b %auth%
 
 :retry
 if %attempts% GEQ 30 goto failed
