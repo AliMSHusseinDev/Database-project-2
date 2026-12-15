@@ -4,9 +4,10 @@ DECLARE
 BEGIN
   SELECT name INTO db FROM v$database;
   IF USER <> 'SYS' OR SYS_CONTEXT('USERENV','ISDBA') <> 'TRUE'
-     OR SYS_CONTEXT('USERENV','CON_NAME') <> 'XEPDB1'
-     OR db <> 'XE' THEN
-    RAISE_APPLICATION_ERROR(-20100,'Expected local XE / XEPDB1 and SYSDBA.');
+     OR db NOT IN ('XE','FREE')
+     OR SYS_CONTEXT('USERENV','CON_NAME') <> db||'PDB1'
+     OR SYS_CONTEXT('USERENV','CON_NAME') <> '&pos_pdb' THEN
+    RAISE_APPLICATION_ERROR(-20100,'Expected SYSDBA on the selected XE/XEPDB1 or FREE/FREEPDB1 pair.');
   END IF;
 END;
 /

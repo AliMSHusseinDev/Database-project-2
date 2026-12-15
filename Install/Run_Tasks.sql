@@ -6,9 +6,18 @@ SET ECHO OFF
 SET VERIFY OFF
 SET AUTOCOMMIT OFF
 SET SERVEROUTPUT ON
-@Install/Demo.sql
+-- Both entry points have already validated the target as SYSDBA.
+DEFINE pos_service = "localhost:1521/&pos_pdb"
+PROMPT POS17 TARGET &pos_pdb
 PROMPT === Step 2/6: Manager - create USER1 and USER2 ===
 CONNECT manager_user/"&manager_pw"@"&pos_service"
+BEGIN
+  IF SYS_CONTEXT('USERENV','CON_NAME') <> '&pos_pdb'
+     OR SYS_CONTEXT('USERENV','CDB_NAME')||'PDB1' <> '&pos_pdb' THEN
+    RAISE_APPLICATION_ERROR(-20100,'Manager connection reached an unexpected database.');
+  END IF;
+END;
+/
 @Tasks/A_Users_Roles_Privileges/02_Manager_Setup.sql
 @Tasks/A_Users_Roles_Privileges/09_Show_Role_Contents.sql
 @Tasks/C_Alter_User_Session/02_Lock_User.sql

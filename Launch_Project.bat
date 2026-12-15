@@ -3,15 +3,22 @@ setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
 set "mode=install"
 if /I "%~1"=="--open" set "mode=open"
-call Install\Find_XE.cmd
+if not exist "Install\Find_Oracle.cmd" goto incomplete
+if not exist "Install\Ensure_Oracle.cmd" goto incomplete
+if not exist "Install\Validate_DBA.sql" goto incomplete
+if not exist "Install\Reset.sql" goto incomplete
+if not exist "Full_Setup.sql" goto incomplete
+if not exist "Start_POS.sql" goto incomplete
+call Install\Find_Oracle.cmd
 if errorlevel 1 goto help
+if not exist "Install\%pos_json%" goto incomplete
 set "option="
-call Install\Ensure_XE.cmd
+call Install\Ensure_Oracle.cmd
 if "%errorlevel%"=="17" goto passwordLogin
 if errorlevel 1 goto help
 
 if "%mode%"=="open" (
-    "%sql%" -s -L /nolog @Install/Inspect_XE.sql <nul >"%TEMP%\POS17-Inventory.log" 2>&1
+    "%sql%" -s -L /nolog @Install/Inspect_Oracle.sql %pos_pdb% <nul >"%TEMP%\POS17-Inventory.log" 2>&1
     if errorlevel 1 goto inventoryError
     type "%TEMP%\POS17-Inventory.log"
     findstr /X /C:"POS17 READY" "%TEMP%\POS17-Inventory.log" >nul && set "option=-OpenOnly"
@@ -36,7 +43,7 @@ goto done
 :passwordLogin
 rem SQL*Plus owns the hidden prompt. No password goes through cmd or its arguments.
 echo Use SYS for this computer, not USER1 or your Windows password.
-"%sql%" -L /nolog @Install/Password_Login.sql %mode%
+"%sql%" -L /nolog @Install/Password_Login.sql %mode% %pos_pdb%
 set "dbResult=%errorlevel%"
 if "%dbResult%"=="21" goto existing
 if "%dbResult%"=="20" (
@@ -49,7 +56,7 @@ if "%dbResult%"=="22" (
     goto verifyLog
 )
 echo Oracle could not complete the operation. Read the Oracle error above.
-echo If you saw ORA-01017 at the password prompt, check the SYS password for this XE installation.
+echo If you saw ORA-01017 at the password prompt, check the SYS password for this %ORACLE_SID% installation.
 echo If setup started, see POS17-Setup.log in the project folder.
 echo Do not send or share the password.
 set "rc=1"
@@ -59,20 +66,20 @@ goto done
 :direct
 if defined option goto browse
 echo Using SQL*Plus directly. No PowerShell scripts are required.
-echo Rebuilding the verified project in XEPDB1 and running SQL tests...
+echo Rebuilding the verified project in %pos_pdb% and running SQL tests...
 "%sql%" -s -L /nolog @Full_Setup.sql <nul >"%log%" 2>&1
 if not "%errorlevel%"=="0" goto failed
 :verifyLog
 findstr /L /C:"SP2-" /C:"PLS-" /C:"ERROR at line" /C:"compilation errors" "%log%" >nul
 if not "%errorlevel%"=="1" goto failed
-for %%M in ("POS17 SQL SETUP PASSED" "Verified 16 named objects" "Verified INSERT and UPDATE" "SINGLE ITEM" "BULK PURCHASE" "REGULAR") do (
+for %%M in ("POS17 TARGET %pos_pdb%" "POS17 SQL SETUP PASSED" "Verified 16 named objects" "Verified INSERT and UPDATE" "SINGLE ITEM" "BULK PURCHASE" "REGULAR") do (
     findstr /L /C:%%M "%log%" >nul || goto failed
 )
 echo POS17 SQL setup passed. See "%log%"
 echo Run the live blocking and deadlock demos separately in Tasks I and J.
 if defined option goto desktop
 :browse
-echo Use POS_USER1. Import Install\POS-connections.json if needed.
+echo Use POS_USER1. Import Install\%pos_json% if needed.
 set "rc=0"
 :open
 call Set_SQL_Developer.bat --open
@@ -80,21 +87,27 @@ if errorlevel 1 goto manual
 goto done
 
 :manual
-start "" "%CD%\Start_Here_AR.html"
+if exist "%CD%\Start_Here_AR.html" start "" "%CD%\Start_Here_AR.html"
+if not exist "%CD%\Start_Here_AR.html" echo Extract the complete ZIP before launching.
 echo Open Start_POS.sql in Oracle SQL Developer and press F5 on POS_USER1.
 pause
 goto done
 
 :inventoryError
-findstr /L /C:"ORA-01017" /C:"ORA-01031" /C:"ORA-12638" "%TEMP%\POS17-Inventory.log" >nul && goto passwordLogin
+findstr /L /C:"ORA-01017" /C:"ORA-01031" /C:"ORA-12638" /C:"ORA-12241" "%TEMP%\POS17-Inventory.log" >nul && goto passwordLogin
 type "%TEMP%\POS17-Inventory.log"
+goto help
+
+:incomplete
+echo Missing project files. Extract the complete ZIP to a new folder.
 goto help
 
 :existing
 echo Existing accounts need review. No demo data was changed.
 echo For a deliberate clean rebuild of this demo only, use Launch_Project.bat.
 :help
-start "" "%CD%\Start_Here_AR.html"
+if exist "%CD%\Start_Here_AR.html" start "" "%CD%\Start_Here_AR.html"
+if not exist "%CD%\Start_Here_AR.html" echo Extract the complete ZIP before launching.
 set "rc=1"
 pause
 goto done

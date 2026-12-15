@@ -1,15 +1,18 @@
 # Supermarket POS · Project 17
 
-**ابدأ من ملف Open_Project.bat بعد فك الضغط.** [دليل الفريق بالعربي](Start_Here_AR.html)
+**فك الضغط بالكامل وافتح Open_Project.bat.** [دليل التشغيل بالعربي](Start_Here_AR.html)
 
-1. Extract the whole ZIP into a new folder. Close project connections. Double-click **Open_Project.bat**. It checks the XE listener, installs on first use and preserves a ready demo. Each computer has its own data. If Windows authentication fails, the owner can enter that machine’s Oracle SYS password once at the hidden prompt, exactly as set, without extra quotes.
-2. Select **POS_USER1** in SQL Developer and run **Start_POS.sql** with **F5**. If needed, import **Install/POS-connections.json**. The public demo passwords are in Install/Demo.sql.
-3. For connection errors, run **Check_Oracle.bat**. It writes a read-only diagnostic report to `%TEMP%\POS17-Check.log`. For a deliberate clean rebuild only, **Launch_Project.bat** removes the recognized demo and its data.
+1. Close SQL Developer and extract the entire ZIP to a new folder. Double-click **Open_Project.bat**. It detects the local Oracle service, installs on first use and preserves a ready demo. If both editions exist, choose **F** for Free or **X** for XE. If Windows login fails, enter this computer’s Oracle SYS password at the hidden prompt.
+2. In SQL Developer open **Start_POS.sql**, select **POS_USER1** and press **F5**. The first result should show USER1 and the PDB below. The demo password is `Supermarket123`.
+3. If connections are missing, right-click **Oracle Connections → Import Connections**. Import only the matching file. Choose **Strip** and replace only obsolete POS entries you recognize. Back up any same-name connections you still need.
 
-Use a dedicated Windows training machine with Oracle XE 21c, SQL Developer desktop and either Oracle OS administrator access or the local SYS password. Windows may ask for permission to start a service. The password route saves POS17-Setup.log beside the launcher. For later viewing, open Start_POS.sql directly as POS_USER1. Direct mode leaves connection import and live sessions I and J to the user. Do not expose the powerful classroom accounts to a shared network.
+| Windows service | Service name on localhost port 1521 | Import file |
+|---|---|---|
+| OracleServiceFREE | FREEPDB1 | [Install/POS-connections-FREE.json](Install/POS-connections-FREE.json) |
+| OracleServiceXE | XEPDB1 | [Install/POS-connections.json](Install/POS-connections.json) |
 
-**Opening task files.** Double-click Set_SQL_Developer.bat to register Oracle SQL Developer for all .sql files in your Windows account. If Windows asks, choose Oracle SQL Developer and click Always or Set default. You can also drag one .sql file onto the helper to open it directly. It never runs SQL.
+**Launch_Project.bat resets the recognized project and deletes its demo data.** Use Open_Project.bat for normal visits. Check_Oracle.bat writes a read-only diagnostic report to `%TEMP%\POS17-Check.log`. Set_SQL_Developer.bat registers Oracle for .sql files. Choose Always if Windows asks.
 
-If you see "creator is null", reimport the updated Install/POS-connections.json with Strip and Replace for the four broken POS entries only.
+Use a dedicated local Windows training machine with Oracle Database Free or XE, SQL Developer and Oracle administrator access. The demo accounts in Install/Demo.sql have public passwords and powerful grants. Use the I and J worksheets for the live lock exercises after direct or password setup.
 
 [Project guide](Documentation/Project_Documentation.pdf) · [Test report](Documentation/Review.md)

@@ -11,17 +11,17 @@ popd
 exit /b %result%
 
 :diagnose
-echo Oracle XE diagnostics - no service starts or database changes
-call Install\Find_XE.cmd
+echo Oracle XE / Free diagnostics - no service starts or database changes
+call Install\Find_Oracle.cmd diagnose
 if errorlevel 1 exit /b 1
 echo SQL*Plus and listener tools found.
 "%sql%" -V
 if defined dev (echo SQL Developer found.) else (echo SQL Developer not found in the usual folders.)
 set "online=no"
-"%ctl%" services "%endpoint%" | findstr /I /R /C:"TNS-" /C:"\<XEPDB1\>"
-"%ctl%" services "%endpoint%" | findstr /I /R /C:"\<XEPDB1\>" >nul && set "online=yes"
-echo XEPDB1 listed at localhost:1521: %online%
-"%sql%" -s -L /nolog @Install/Inspect_XE.sql <nul
+"%ctl%" services "%endpoint%" | findstr /I /R /C:"TNS-" /C:"\<%pos_pdb%\>"
+"%ctl%" services "%endpoint%" | findstr /I /R /C:"\<%pos_pdb%\>" >nul && set "online=yes"
+echo %pos_pdb% listed at localhost:1521: %online%
+"%sql%" -s -L /nolog @Install/Inspect_Oracle.sql %pos_pdb% <nul
 if errorlevel 1 (
     echo Inventory unavailable. For ORA-01017 or ORA-01031, use Open_Project.bat for a hidden SYS prompt.
     exit /b 1

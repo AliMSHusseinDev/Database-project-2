@@ -1,0 +1,76 @@
+{
+  "connections": [
+    {
+      "name": "POS_USER1",
+      "type": "jdbc",
+      "info": {
+        "subtype": "oraJDBC",
+        "user": "USER1",
+        "role": "default",
+        "hostname": "localhost",
+        "port": "1521",
+        "serviceName": "FREEPDB1",
+        "OracleConnectionType": "BASIC",
+        "RaptorConnectionType": "Oracle",
+        "oraDriverType": "thin",
+        "driver": "oracle.jdbc.OracleDriver",
+        "SavePassword": "false",
+        "customUrl": "jdbc:oracle:thin:@//localhost:1521/FREEPDB1"
+      }
+    },
+    {
+      "name": "POS_USER2",
+      "type": "jdbc",
+      "info": {
+        "subtype": "oraJDBC",
+        "user": "USER2",
+        "role": "default",
+        "hostname": "localhost",
+        "port": "1521",
+        "serviceName": "FREEPDB1",
+        "OracleConnectionType": "BASIC",
+        "RaptorConnectionType": "Oracle",
+        "oraDriverType": "thin",
+        "driver": "oracle.jdbc.OracleDriver",
+        "SavePassword": "false",
+        "customUrl": "jdbc:oracle:thin:@//localhost:1521/FREEPDB1"
+      }
+    },
+    {
+      "name": "POS_MANAGER",
+      "type": "jdbc",
+      "info": {
+        "subtype": "oraJDBC",
+        "user": "MANAGER_USER",
+        "role": "default",
+        "hostname": "localhost",
+        "port": "1521",
+        "serviceName": "FREEPDB1",
+        "OracleConnectionType": "BASIC",
+        "RaptorConnectionType": "Oracle",
+        "oraDriverType": "thin",
+        "driver": "oracle.jdbc.OracleDriver",
+        "SavePassword": "false",
+        "customUrl": "jdbc:oracle:thin:@//localhost:1521/FREEPDB1"
+      }
+    },
+    {
+      "name": "POS_DBA",
+      "type": "jdbc",
+      "info": {
+        "subtype": "oraJDBC",
+        "user": "SYS",
+        "role": "SYSDBA",
+        "hostname": "localhost",
+        "port": "1521",
+        "serviceName": "FREEPDB1",
+        "OracleConnectionType": "BASIC",
+        "RaptorConnectionType": "Oracle",
+        "oraDriverType": "thin",
+        "driver": "oracle.jdbc.OracleDriver",
+        "SavePassword": "false",
+        "customUrl": "jdbc:oracle:thin:@//localhost:1521/FREEPDB1"
+      }
+    }
+  ]
+}

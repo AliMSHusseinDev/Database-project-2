@@ -1,10 +1,16 @@
 # Import metadata only. SQL Developer owns its password store.
 function Get-PosConnections {
-    $file = Join-Path $PSScriptRoot 'POS-connections.json'
+    $file = switch ($env:POS_PDB) {
+        'XEPDB1'   { Join-Path $PSScriptRoot 'POS-connections.json' }
+        'FREEPDB1' { Join-Path $PSScriptRoot 'POS-connections-FREE.json' }
+        default    { throw 'No supported Oracle service selected.' }
+    }
     $entries = ([IO.File]::ReadAllText($file) | ConvertFrom-Json).connections
     if ($entries.Count -ne 4) { throw 'Incomplete POS connection file.' }
     foreach ($entry in $entries) {
         if ($entry.name -notin 'POS_USER1','POS_USER2','POS_MANAGER','POS_DBA' -or
+            $entry.info.serviceName -cne $env:POS_PDB -or
+            $entry.info.customUrl -cne "jdbc:oracle:thin:@//localhost:1521/$env:POS_PDB" -or
             $entry.type -cne 'jdbc' -or $entry.info.subtype -cne 'oraJDBC') {
             throw 'Invalid POS connection definition.'
         }

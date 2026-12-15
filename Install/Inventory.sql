@@ -1,4 +1,4 @@
--- Inspect only after validating the connected local XEPDB1 administrator.
+-- Inspect only after validating the connected local PDB administrator.
 SET SERVEROUTPUT ON
 VARIABLE inventory VARCHAR2(32)
 DECLARE

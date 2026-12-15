@@ -1,5 +1,6 @@
 # Drive three SQL*Plus sessions with the same files used in class.
-param([string]$SqlPlus = 'sqlplus')
+param([string]$SqlPlus = 'sqlplus', [ValidateSet('XEPDB1','FREEPDB1')][string]$Pdb = $env:POS_PDB)
+if (!$Pdb) { throw 'Pass the verified PDB to the session tests.' }
 $ErrorActionPreference = 'Stop'
 $clients = @()
 function Start-Session($login) {
@@ -17,7 +18,7 @@ function Start-Session($login) {
     $p.StandardInput.WriteLine("whenever oserror exit failure rollback")
     $p.StandardInput.WriteLine("set echo off verify off autocommit off sqlblanklines on")
     $p.StandardInput.WriteLine("@Install/Demo.sql")
-    $p.StandardInput.WriteLine("connect $login@&pos_service")
+    $p.StandardInput.WriteLine("connect ${login}@localhost:1521/$Pdb")
     $p.StandardInput.WriteLine("set feedback 1")
     return $p
 }

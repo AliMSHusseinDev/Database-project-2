@@ -11,8 +11,8 @@ DECLARE
   END;
 BEGIN
   SELECT COUNT(*) INTO n FROM v$pdbs
-  WHERE name='XEPDB1' AND open_mode='READ WRITE' AND restricted='NO';
-  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20100,'XEPDB1 is not writable.'); END IF;
+  WHERE name=SYS_CONTEXT('USERENV','CON_NAME') AND open_mode='READ WRITE' AND restricted='NO';
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20100,'The selected PDB is not writable.'); END IF;
 
   SELECT COUNT(*) INTO n FROM dba_users
   WHERE (username IN ('USER1','USER2','MANAGER_USER') AND

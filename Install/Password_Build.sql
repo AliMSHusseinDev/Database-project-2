@@ -15,7 +15,7 @@ SPOOL OFF
 SET TERMOUT ON
 SET VERIFY OFF
 SET ECHO OFF
-CONNECT SYS/"&pos_admin"@"localhost:1521/XEPDB1" AS SYSDBA
+CONNECT SYS/"&pos_admin"@"localhost:1521/&pos_pdb" AS SYSDBA
 UNDEFINE pos_admin
 @Install/Validate_DBA.sql
 SET TERMOUT OFF
