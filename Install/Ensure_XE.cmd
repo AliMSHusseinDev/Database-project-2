@@ -1,0 +1,62 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+rem Called from Launch_Project.bat before choosing the setup route.
+set "check=%TEMP%\POS17-Listener.log"
+set "network=%TEMP%\POS17-Network.log"
+set "sc=%SystemRoot%\System32\sc.exe"
+echo Checking the Oracle listener at localhost:1521...
+"%ctl%" services "%endpoint%" >"%check%" 2>&1
+findstr /L /C:"TNS-12541" "%check%" >nul
+if not errorlevel 1 call :StartService OracleOraDB21Home1TNSListener
+call :StartService OracleServiceXE
+
+rem Wait only for startup. Never retry a failed project installation.
+set /a attempts=0
+:prepare
+set /a attempts+=1
+"%sql%" -s -L /nolog @Install/Prepare_XE.sql <nul >"%network%" 2>&1
+if errorlevel 1 goto checkFailure
+findstr /L /C:"POS17 XE NETWORK CHECK PASSED" "%network%" >nul || goto failed
+goto registration
+
+:checkFailure
+findstr /L /C:"ORA-20140" /C:"ORA-01033" /C:"ORA-01034" /C:"ORA-12560" /C:"ORA-27101" /C:"ORA-01109" "%network%" >nul || goto failed
+if %attempts% GEQ 15 goto failed
+timeout /t 2 /nobreak >nul
+goto prepare
+
+:registration
+echo Waiting for XEPDB1 to register...
+set /a attempts=0
+:probe
+set /a attempts+=1
+"%ctl%" services "%endpoint%" >"%check%" 2>&1
+if errorlevel 1 goto retry
+findstr /I /R /C:"\<XEPDB1\>" "%check%" >nul || goto retry
+echo Oracle listener found XEPDB1 on localhost:1521.
+exit /b 0
+
+:retry
+if %attempts% GEQ 30 goto failed
+timeout /t 2 /nobreak >nul
+goto probe
+
+:StartService
+rem Only start a known local XE service that Windows reports as stopped.
+"%sc%" query "%~1" | findstr /R /C:":  *1  *STOPPED" >nul || exit /b 0
+echo Starting %~1...
+"%sc%" start "%~1" >nul
+if not "%errorlevel%"=="5" exit /b 0
+if not exist "%ps%" exit /b 0
+echo Windows may ask for permission to start %~1.
+"%ps%" -NoLogo -NoProfile -Command "Start-Process -FilePath ($env:SystemRoot + '\System32\sc.exe') -ArgumentList 'start','%~1' -Verb RunAs -Wait -ErrorAction Stop"
+exit /b 0
+
+:failed
+echo Cannot confirm localhost:1521/XEPDB1. No project accounts were changed.
+type "%network%"
+"%ctl%" services "%endpoint%" >"%check%" 2>&1
+findstr /L /C:"TNS-" "%check%"
+echo Check OracleServiceXE and the XE TNSListener in Windows Services.
+echo See "%check%" and "%network%".
+exit /b 1

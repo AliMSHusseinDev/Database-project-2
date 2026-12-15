@@ -1,0 +1,27 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+pushd "%~dp0" || exit /b 1
+set "report=%TEMP%\POS17-Check.log"
+call :diagnose >"%report%" 2>&1
+set "result=%errorlevel%"
+type "%report%"
+echo Report saved to "%report%".
+pause
+popd
+exit /b %result%
+
+:diagnose
+echo Oracle XE diagnostics - no service starts or database changes
+call Install\Find_XE.cmd
+if errorlevel 1 exit /b 1
+echo SQL*Plus and listener tools found.
+"%sql%" -V
+if defined dev (echo SQL Developer found.) else (echo SQL Developer not found in the usual folders.)
+set "online=no"
+"%ctl%" services "%endpoint%" | findstr /I /R /C:"TNS-" /C:"\<XEPDB1\>"
+"%ctl%" services "%endpoint%" | findstr /I /R /C:"\<XEPDB1\>" >nul && set "online=yes"
+echo XEPDB1 listed at localhost:1521: %online%
+"%sql%" -s -L /nolog @Install/Inspect_XE.sql <nul
+if errorlevel 1 exit /b 1
+if "%online%"=="no" exit /b 1
+exit /b 0

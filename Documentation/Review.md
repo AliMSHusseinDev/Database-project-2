@@ -47,6 +47,10 @@ Timings include the session tests and exclude image download and startup. They a
 
 Direct mode runs the database tests and tries to open SQL Developer. It leaves the Windows default app and connection profile unchanged. Use Install/POS-connections.json for import and Tasks I and J for the separate live exercises in this mode.
 
+**Listener and team update.** Stopped the listener in the isolated XE container and reproduced TNS-12541. The SQL preflight rejected the run before reset. The three user IDs and six receipts were unchanged. Restarted the listener, registered the service and verified XEPDB1 was listed at localhost on port 1521. Also tested opening a mounted XEPDB1. The inventory query distinguished an empty project, the interrupted first manager login, the ready installation and a missing view. The direct SQL rebuild and full session run both passed. The cloud host ran the Oracle commands. Windows service discovery, UAC and batch dispatch still need a Windows check.
+
+Start with Open_Project.bat on a team computer. The Windows launcher tries the standard OracleServiceXE and OracleOraDB21Home1TNSListener services. If the listener uses a different name, start the correct XE listener in Windows Services. Check_Oracle.bat collects a read-only report. The Arabic help page includes prerequisites and first-login steps.
+
 Windows, the user's installed XE instance, the desktop F5 runner, actual saved connections, the .sql default and double-click launching were **not tested**. The cloud host runs Linux. The Windows launcher uses local SYSDBA authentication and does not store a SYS password. It attempts to add connection metadata to one closed JSON profile with a backup. This depends on the desktop version. Legacy, ambiguous or conflicting profiles are left alone. First login may require credentials. Windows can require approval in Default apps. Unknown legacy ownership, a conflicting role or active sessions cause a safe stop. Oracle DDL commits immediately. Resolve ambiguous ownership before any migration.
 
 ## 5 · Package and documentation

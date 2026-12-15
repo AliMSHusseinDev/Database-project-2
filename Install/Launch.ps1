@@ -1,3 +1,4 @@
+param([switch]$OpenOnly)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 . "$PSScriptRoot\Connections.ps1"
@@ -40,9 +41,12 @@ function Register-SqlFile($exe) {
 }
 try {
     $root = Split-Path $PSScriptRoot -Parent
-    $dev = Find-Developer
+    $dev = if ($env:dev -and (Test-Path -LiteralPath $env:dev -PathType Leaf) -and
+               (Split-Path $env:dev -Leaf) -eq 'sqldeveloper.exe') { $env:dev } else { Find-Developer }
     $sql = (Get-Command sqlplus.exe).Source
-    & "$root\Verification\Run.ps1" -SqlPlus $sql -LogDirectory $env:TEMP
+    if (!$OpenOnly) {
+        & "$root\Verification\Run.ps1" -SqlPlus $sql -LogDirectory $env:TEMP
+    }
     $notes = @()
     try {
         if (Get-Process sqldeveloper* -ErrorAction SilentlyContinue) { throw 'SQL Developer is open. Profile preserved.' }
@@ -52,7 +56,8 @@ try {
     } catch { $notes += $_.Exception.Message }
     try { $notes += Register-SqlFile $dev } catch { $notes += $_.Exception.Message }
     Start-Process -FilePath $dev -ArgumentList ('"{0}\Start_POS.sql"' -f $root) -WorkingDirectory $root
-    $message = "XE setup and tests passed. Use POS_USER1 for the worksheet. SQL Developer may ask for credentials."
+    $status = if ($OpenOnly) { 'Existing project opened. Data preserved.' } else { 'XE setup and tests passed.' }
+    $message = "$status Use POS_USER1 for the worksheet. SQL Developer may ask for credentials."
     [void][Windows.Forms.MessageBox]::Show((@($message) + $notes -join "`r`n"),'Supermarket POS')
 } catch {
     [void][Windows.Forms.MessageBox]::Show($_.Exception.Message,'POS launcher failed')

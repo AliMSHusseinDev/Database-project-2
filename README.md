@@ -1,11 +1,11 @@
 # Supermarket POS · Project 17
 
-1. Extract the whole ZIP into a new folder. Close all project connections.
-2. Double-click **Launch_Project.bat** on the dedicated Windows XE 21c lab machine. It deletes and rebuilds the recognized demo, including matching older installations. Unverified accounts, other tables and active sessions stop the rebuild.
-3. Open **Start_POS.sql** as **POS_USER1** and press **F5**. Use this worksheet for future visits without resetting data.
+**ابدأ من ملف Open_Project.bat بعد فك الضغط.** [دليل الفريق بالعربي](Start_Here_AR.html)
 
-Requires SQL Developer desktop, SQL*Plus on PATH and local Oracle OS administrator access to XE. Keep the public demo passwords and powerful manager account on an isolated lab machine.
+1. Extract the whole ZIP into a new folder. Close project connections. Double-click **Open_Project.bat**. It checks the XE listener, installs on first use and preserves a ready demo. On each Windows computer the data is local.
+2. Select **POS_USER1** in SQL Developer and run **Start_POS.sql** with **F5**. If needed, import **Install/POS-connections.json**. The public demo passwords are in Install/Demo.sql.
+3. For connection errors, run **Check_Oracle.bat**. It writes a read-only diagnostic report to `%TEMP%\POS17-Check.log`. For a deliberate clean rebuild only, **Launch_Project.bat** removes the recognized demo and its data.
 
-If Windows blocks PowerShell scripts, the launcher uses SQL*Plus directly. No policy change is needed. In this mode, import **Install/POS-connections.json** if needed and use the I and J worksheets for the live lock demos. SQL Developer may ask for credentials. See **%TEMP%\POS17-Setup.log** for the database results.
+Use a dedicated Windows training machine with Oracle XE 21c, local Oracle OS administrator access and SQL Developer desktop. Windows may ask for permission to start a service. If scripts are blocked, the SQL*Plus route leaves the default app, connection import and live sessions I and J to the user. Do not expose the powerful classroom accounts to a shared network.
 
 [Project guide](Documentation/Project_Documentation.pdf) · [Test report](Documentation/Review.md)

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ابدأ هنا | مشروع السوبر ماركت</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#183449;font:17px/1.85 Tahoma,Arial,sans-serif}
+main{margin:30px auto 64px;width:min(870px,92%)}header{background:#10374a;color:white;border-radius:20px;padding:26px 32px}
+header small{color:#8bdfd0;font-weight:bold}h1{font-size:clamp(24px,5vw,36px);margin:0}p{margin:6px 0}h2{font-size:20px;margin:0 0 8px}ol{padding-right:24px;margin:8px 0}
+section,details{background:white;border:1px solid #d5e3e4;border-radius:14px;padding:18px 24px;margin:14px 0}
+summary{font-weight:bold;cursor:pointer}code,bdi{direction:ltr;unicode-bidi:isolate;display:inline-block}code{font:600 .9em/1.6 Consolas,monospace;color:#075e58;background:#e2f4ef;border-radius:5px;padding:1px 6px;overflow-wrap:anywhere;max-width:100%}
+a{color:#00675d;font-weight:bold;text-underline-offset:4px}
+.warn{border-right:4px solid #d58c38;padding-right:12px;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid section{margin:0}
+@media(max-width:650px){.grid{display:block}.grid section{margin:14px 0}section,details,header{padding:16px}}
+@media print{main{margin:0;width:auto}details,section{break-inside:avoid}header{background:white;color:#10374a}}
+</style>
+<main>
+<header><small>قواعد البيانات ٢ &nbsp; / &nbsp; مشروع ١٧</small>
+<h1>تشغيل مشروع السوبر ماركت</h1>
+<p>ابعت ملف الـZIP كامل لكل زميل. كل جهاز بيشغّل نسخة محلية مستقلة على ويندوز.</p></header>
+<section>
+<h2>ابدأ من هنا في كل مرة</h2>
+<ol>
+<li>فك الضغط بالكامل باستخدام <bdi>Extract All</bdi>. اقفل اتصالات المشروع في <bdi>SQL Developer</bdi>.</li>
+<li>افتح <code>Open_Project.bat</code> بدبل كليك. لو ويندوز طلب إذن لتشغيل خدمة Oracle، راجع اسم الخدمة ووافق لو الجهاز مخصص للتجربة.</li>
+<li>لو مفيش حسابات للمشروع، هيبدأ التثبيت. لو المشروع جاهز، هيفتحه ويحافظ على بياناته.</li>
+<li>في <bdi>SQL Developer</bdi> افتح <code>Start_POS.sql</code> على اتصال <code>POS_USER1</code> واضغط <code>F5</code>. أول تشغيل على البيانات الأصلية هيعرض ٥ منتجات و٥ عملاء و٦ عمليات شراء.</li>
+</ol>
+<p class="warn"><strong>خلي بالك</strong>، ملف <code>Launch_Project.bat</code> بيمسح النسخة اللي قدر يتعرّف عليها ويعيد بناءها من الصفر. استخدمه بس لو عايز ترجع للبيانات الأصلية.</p>
+</section>
+<div class="grid">
+<section><h2>لو Oracle مش موجود</h2>
+<p>على جهاز ويندوز 64 بت مخصص للتدريب، نزّل <a href="https://www.oracle.com/database/technologies/xe-downloads.html">Oracle Database 21c XE</a> لو مش متثبت. فك الضغط وشغّل <code>setup.exe</code> بحساب مسؤول. احتفظ بكلمة سر الإدارة عندك.</p>
+<p>نزّل <a href="https://www.oracle.com/database/sqldeveloper/technologies/download/">SQL Developer Desktop</a> لويندوز مع <bdi>JDK</bdi>، فك الضغط وافتحه مرة واقفله. بعد كده افتح <code>Open_Project.bat</code>.</p></section>
+<section><h2>لو الاتصال مش ظاهر</h2>
+<p>اضغط يمين على <bdi>Connections</bdi> واختار <bdi>Import Connections</bdi>، وحدد <code>Install/POS-connections.json</code>.</p>
+<p>للعرض استخدم <code>POS_USER1</code>. اسم المستخدم <code>USER1</code> وكلمة مرور التجربة <code>Supermarket123</code>. اختار <bdi>Service name</bdi> واكتب <code>XEPDB1</code>، والعنوان <code>localhost</code> والمنفذ <code>1521</code>.</p></section>
+</div>
+<details open><summary>لو ظهر ORA-12541 أو No listener</summary>
+<p>اضغط <code>Win + R</code> واكتب <code>services.msc</code>. دوّر على <code>OracleServiceXE</code> وخدمة Oracle اللي اسمها بينتهي بـ <code>TNSListener</code> والخاصة بنسخة XE. لو خدمة واقفة، اضغط يمين عليها واختار <bdi>Start</bdi>. استنى شوية وافتح <code>Open_Project.bat</code> تاني.</p>
+<p>لو المشكلة مستمرة، شغّل <code>Check_Oracle.bat</code> وابعت نتيجة الفحص من <code>%TEMP%\POS17-Check.log</code>. الفحص للقراءة فقط. متبعتش كلمات مرور.</p>
+</details>
+<details><summary>إزاي أعرض المشروع قدّام الدكتور؟</summary>
+<p>ابدأ بنتائج <code>Start_POS.sql</code>. اشرح إن أكتر منتج اتباع بالكمية هو <bdi>Oat crackers</bdi>، وإن إجمالي المبيعات الأصلية <bdi>68.25</bdi>. كل مهمة في <code>Tasks</code> معاها دليل. لو PowerShell محظور، التثبيت المباشر بيشغّل اختبارات SQL وبيسيب تجارب الجلسات للعرض اليدوي.</p>
+<p><a href="Documentation/Project_Documentation.pdf">شرح المشروع</a> · <a href="Requirements/Project_Requirements.pdf">قائمة المطلوب</a> · <a href="Tasks/I_Blocking/I_Blocking.pdf">تجربة الانتظار</a> · <a href="Tasks/J_Deadlock/J_Deadlock.pdf">تجربة التعارض</a> · <a href="Documentation/Evidence/Installation.txt">نتائج اختبار سابقة</a></p>
+</details>
+<p>استخدم المشروع على جهاز تدريب معزول فقط. كلمات مرور التجربة معلنة وحساب المدير عنده صلاحيات كبيرة. لو هتستخدم جهاز الكلية، اتأكد من إذن المسؤول قبل تثبيت البرامج.</p>
+</main>
+</html>
