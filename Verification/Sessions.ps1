@@ -1,5 +1,5 @@
 # Drive three SQL*Plus sessions with the same files used in class.
-param([string]$SqlPlus = 'sqlplus', [ValidateSet('XEPDB1','FREEPDB1')][string]$Pdb = $env:POS_PDB)
+param([string]$SqlPlus = 'sqlplus', [ValidateSet('XEPDB1')][string]$Pdb = $env:POS_PDB)
 if (!$Pdb) { throw 'Pass the verified PDB to the session tests.' }
 $ErrorActionPreference = 'Stop'
 $clients = @()

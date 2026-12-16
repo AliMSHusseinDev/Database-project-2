@@ -7,13 +7,13 @@ SET VERIFY OFF
 SET AUTOCOMMIT OFF
 SET SERVEROUTPUT ON
 -- Both entry points have already validated the target as SYSDBA.
-DEFINE pos_service = "localhost:1521/&pos_pdb"
+DEFINE pos_service = "localhost:1521/XEPDB1"
 PROMPT POS17 TARGET &pos_pdb
 PROMPT === Step 2/6: Manager - create USER1 and USER2 ===
 CONNECT manager_user/"&manager_pw"@"&pos_service"
 BEGIN
-  IF SYS_CONTEXT('USERENV','CON_NAME') <> '&pos_pdb'
-     OR SYS_CONTEXT('USERENV','CDB_NAME')||'PDB1' <> '&pos_pdb' THEN
+  IF SYS_CONTEXT('USERENV','CON_NAME') <> 'XEPDB1'
+     OR SYS_CONTEXT('USERENV','CDB_NAME') <> 'XE' THEN
     RAISE_APPLICATION_ERROR(-20100,'Manager connection reached an unexpected database.');
   END IF;
 END;

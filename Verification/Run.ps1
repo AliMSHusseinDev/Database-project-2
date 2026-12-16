@@ -8,10 +8,10 @@ try {
     $log = Join-Path $LogDirectory 'POS17-Setup.log'
     $commands = @()
     if ($env:POS_PDB) {
-        if ($env:POS_PDB -notin 'XEPDB1','FREEPDB1') { throw 'Unsupported PDB.' }
+        if ($env:POS_PDB -notin 'XEPDB1') { throw 'Unsupported PDB.' }
         # Reject a mismatched local instance before any setup DDL.
         $commands += @('whenever sqlerror exit failure rollback','connect / as sysdba',
-            'begin', "  if sys_context('USERENV','CDB_NAME')||'PDB1' <> '$env:POS_PDB' then",
+            'begin', "  if sys_context('USERENV','CDB_NAME') <> 'XE' then",
             "    raise_application_error(-20100,'Unexpected local database.');",
             '  end if;', 'end;', '/')
     }
@@ -28,7 +28,7 @@ try {
         if ($output -notmatch $check) { throw "Missing result $check. See $log" }
     }
     if ([regex]::Matches($output,'ORA-2000[1-4]:').Count -ne 9) { throw "Missing rejection test. See $log" }
-    if ($output -notmatch '(?m)^POS17 TARGET (XEPDB1|FREEPDB1)\s*$') { throw 'Missing verified PDB.' }
+    if ($output -notmatch '(?m)^POS17 TARGET (XEPDB1)\s*$') { throw 'Missing verified PDB.' }
     $target = $Matches[1]
     if ($env:POS_PDB -and $target -ne $env:POS_PDB) { throw 'Unexpected setup target.' }
     $sessions = & "$PSScriptRoot/Sessions.ps1" -SqlPlus $SqlPlus -Pdb $target

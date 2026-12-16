@@ -1,4 +1,4 @@
--- Project 17 | local classroom XE or FREE. Run through Launch_Project.bat.
+-- Project 17 | local classroom XE / XEPDB1. Run through Launch_Project.bat.
 -- SQL*Plus uses Windows OS authentication and the selected local instance.
 WHENEVER OSERROR EXIT FAILURE ROLLBACK
 WHENEVER SQLERROR EXIT FAILURE ROLLBACK

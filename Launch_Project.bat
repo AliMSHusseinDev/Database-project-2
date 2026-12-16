@@ -6,6 +6,7 @@ if /I "%~1"=="--open" set "mode=open"
 if not exist "Install\Find_Oracle.cmd" goto incomplete
 if not exist "Install\Ensure_Oracle.cmd" goto incomplete
 if not exist "Install\Validate_DBA.sql" goto incomplete
+if not exist "Install\Check_Login.sql" goto incomplete
 if not exist "Install\Reset.sql" goto incomplete
 if not exist "Full_Setup.sql" goto incomplete
 if not exist "Start_POS.sql" goto incomplete
@@ -18,7 +19,7 @@ if "%errorlevel%"=="17" goto passwordLogin
 if errorlevel 1 goto help
 
 if "%mode%"=="open" (
-    "%sql%" -s -L /nolog @Install/Inspect_Oracle.sql %pos_pdb% <nul >"%TEMP%\POS17-Inventory.log" 2>&1
+    "%sql%" -s -L /nolog @Install/Inspect_Oracle.sql <nul >"%TEMP%\POS17-Inventory.log" 2>&1
     if errorlevel 1 goto inventoryError
     type "%TEMP%\POS17-Inventory.log"
     findstr /X /C:"POS17 READY" "%TEMP%\POS17-Inventory.log" >nul && set "option=-OpenOnly"
@@ -43,7 +44,7 @@ goto done
 :passwordLogin
 rem SQL*Plus owns the hidden prompt. No password goes through cmd or its arguments.
 echo Use SYS for this computer, not USER1 or your Windows password.
-"%sql%" -L /nolog @Install/Password_Login.sql %mode% %pos_pdb%
+"%sql%" -L /nolog @Install/Password_Login.sql %mode%
 set "dbResult=%errorlevel%"
 if "%dbResult%"=="21" goto existing
 if "%dbResult%"=="20" (
@@ -82,9 +83,20 @@ if defined option goto desktop
 echo Use POS_USER1. Import Install\%pos_json% if needed.
 set "rc=0"
 :open
+rem Confirm an actual network login, even when inventory used a local OS connection.
+"%sql%" -s -L /nolog @Install/Check_Login.sql <nul >"%TEMP%\POS17-Login.log" 2>&1
+if errorlevel 1 goto loginFailed
+findstr /X /C:"POS17 USER1 CONNECTED TO XEPDB1" "%TEMP%\POS17-Login.log" >nul || goto loginFailed
+echo Verified POS_USER1 on localhost:1521/XEPDB1.
 call Set_SQL_Developer.bat --open
 if errorlevel 1 goto manual
 goto done
+
+:loginFailed
+echo Cannot confirm POS_USER1 on localhost:1521/XEPDB1. No rebuild will be retried.
+type "%TEMP%\POS17-Login.log"
+echo Run Check_Oracle.bat for a read-only listener report.
+goto help
 
 :manual
 if exist "%CD%\Start_Here_AR.html" start "" "%CD%\Start_Here_AR.html"

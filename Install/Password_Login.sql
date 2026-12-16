@@ -1,5 +1,5 @@
 -- Fallback only. Run from the project root, in an interactive SQL*Plus session.
--- Arguments come from the launcher: mode and selected local PDB.
+-- The launcher supplies the open or install mode.
 WHENEVER OSERROR EXIT FAILURE ROLLBACK
 WHENEVER SQLERROR EXIT FAILURE ROLLBACK
 SET HISTORY OFF
@@ -10,7 +10,7 @@ SET FEEDBACK OFF
 SET SQLBLANKLINES ON
 SET AUTOCOMMIT OFF
 SET TERMOUT ON
-DEFINE pos_pdb = "&2"
+DEFINE pos_pdb = "XEPDB1"
 PROMPT Local Oracle &pos_pdb administrator login. Use this computer's SYS password.
 PROMPT Type it exactly as set, without adding quotes. The input stays hidden.
 ACCEPT pos_admin CHAR PROMPT 'SYS password: ' HIDE

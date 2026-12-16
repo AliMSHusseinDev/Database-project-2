@@ -11,9 +11,9 @@ DECLARE
   socket UTL_TCP.connection;
 BEGIN
   SELECT name INTO db_name FROM v$database;
-  IF db_name NOT IN ('XE','FREE') OR SYS_CONTEXT('USERENV','CON_NAME') <> 'CDB$ROOT'
+  IF db_name <> 'XE' OR SYS_CONTEXT('USERENV','CON_NAME') <> 'CDB$ROOT'
      OR USER <> 'SYS' OR SYS_CONTEXT('USERENV','ISDBA') <> 'TRUE' THEN
-    RAISE_APPLICATION_ERROR(-20100,'Expected the local XE or FREE root as SYSDBA.');
+    RAISE_APPLICATION_ERROR(-20100,'Expected the local XE root as SYSDBA.');
   END IF;
 
   BEGIN
@@ -23,16 +23,14 @@ BEGIN
     RAISE_APPLICATION_ERROR(-20140,'Cannot reach localhost:1521. Check the XE listener. '||SQLERRM);
   END;
 
-  SELECT open_mode INTO pdb_state FROM v$pdbs WHERE name=db_name||'PDB1';
+  SELECT open_mode INTO pdb_state FROM v$pdbs WHERE name='XEPDB1';
   IF pdb_state='MOUNTED' THEN
-    EXECUTE IMMEDIATE 'ALTER PLUGGABLE DATABASE '||db_name||'PDB1 OPEN READ WRITE';
+    EXECUTE IMMEDIATE 'ALTER PLUGGABLE DATABASE XEPDB1 OPEN READ WRITE';
   ELSIF pdb_state<>'READ WRITE' THEN
     RAISE_APPLICATION_ERROR(-20141,'The selected PDB must be read write.');
   END IF;
   EXECUTE IMMEDIATE 'ALTER SYSTEM REGISTER';
 END;
 /
--- Derive the target from Oracle itself, even for standalone Full_Setup.sql.
-COLUMN detected_pdb NEW_VALUE pos_pdb NOPRINT
-SELECT name||'PDB1' AS detected_pdb FROM v$database;
+DEFINE pos_pdb = "XEPDB1"
 PROMPT POS17 NETWORK CHECK PASSED &pos_pdb

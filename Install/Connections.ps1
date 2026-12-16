@@ -1,10 +1,7 @@
 # Import metadata only. SQL Developer owns its password store.
 function Get-PosConnections {
-    $file = switch ($env:POS_PDB) {
-        'XEPDB1'   { Join-Path $PSScriptRoot 'POS-connections.json' }
-        'FREEPDB1' { Join-Path $PSScriptRoot 'POS-connections-FREE.json' }
-        default    { throw 'No supported Oracle service selected.' }
-    }
+    if ($env:POS_PDB -cne 'XEPDB1') { throw 'Only XEPDB1 is supported.' }
+    $file = Join-Path $PSScriptRoot 'POS-connections.json'
     $entries = ([IO.File]::ReadAllText($file) | ConvertFrom-Json).connections
     if ($entries.Count -ne 4) { throw 'Incomplete POS connection file.' }
     foreach ($entry in $entries) {
@@ -25,7 +22,7 @@ function Add-PosConnections([string]$Path) {
     foreach ($entry in Get-PosConnections) {
         $old = @($data.connections | Where-Object { $_.name -eq $entry.name })
         if ($old.Count) {
-            foreach ($key in 'user','role','hostname','port','serviceName','customUrl','OracleConnectionType','driver') {
+            foreach ($key in 'user','role','hostname','port','OracleConnectionType','driver') {
                 if ($old.Count -ne 1 -or $old[0].info.$key -ne $entry.info.$key) {
                     throw "Existing connection conflicts with $($entry.name). Profile preserved."
                 }
@@ -34,6 +31,17 @@ function Add-PosConnections([string]$Path) {
             $info = $old[0].info
             if ($old[0].type -cne 'jdbc' -or ($info.subtype -and $info.subtype -cne 'oraJDBC')) {
                 throw "Existing provider conflicts with $($entry.name). Profile preserved."
+            }
+            # Recognize the former local demo only for a one-way migration.
+            # A fresh definition never transfers a saved login to a different database.
+            if ($info.serviceName -eq 'FREEPDB1' -and
+                $info.customUrl -eq 'jdbc:oracle:thin:@//localhost:1521/FREEPDB1') {
+                $old[0].info = $entry.info
+                $changed = $true
+                continue
+            }
+            if ($info.serviceName -ne $entry.info.serviceName -or $info.customUrl -ne $entry.info.customUrl) {
+                throw "Existing service conflicts with $($entry.name). Profile preserved."
             }
             if (!$info.subtype) {
                 $info | Add-Member -NotePropertyName subtype -NotePropertyValue 'oraJDBC' -Force

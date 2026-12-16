@@ -1,82 +1,73 @@
 @echo off
-rem Called inside the launcher's SETLOCAL. No system variables are changed.
+rem Only use the server home registered for the local XE instance.
 set "LOCAL="
 set "TWO_TASK="
 set "NLS_LANG=AMERICAN_AMERICA.AL32UTF8"
 set "log=%TEMP%\POS17-Setup.log"
 set "ps=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 set "services=HKLM\SYSTEM\CurrentControlSet\Services"
-set "xeFound="
-set "freeFound="
-set "sql="
+set "sc=%SystemRoot%\System32\sc.exe"
+set "ORACLE_SID=XE"
+set "pos_pdb=XEPDB1"
+set "pos_json=POS-connections.json"
+set "dbService=OracleServiceXE"
+set "endpoint=(ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=1521))"
+set "listener="
+set "matches=0"
 set "dev="
 set "dbImage="
 set "ORACLE_HOME="
-echo Supermarket POS - checking for Oracle XE or Free...
-reg query "%services%\OracleServiceXE" /v ImagePath >nul 2>&1 && set "xeFound=yes"
-reg query "%services%\OracleServiceFREE" /v ImagePath >nul 2>&1 && set "freeFound=yes"
-if defined xeFound if defined freeFound goto both
-if defined freeFound goto free
-if defined xeFound goto xe
-echo No local OracleServiceXE or OracleServiceFREE was found.
-echo Check Windows Services. SQL Developer alone does not include a database.
-exit /b 1
-
-:both
-echo Found both OracleServiceXE and OracleServiceFREE.
-if /I "%~1"=="diagnose" (
-    echo Run Open_Project.bat to select the project database.
-    exit /b 1
-)
-choice /C XFQ /M "Choose the project database: X for XE, F for Free, Q to cancel"
-if errorlevel 3 exit /b 1
-if errorlevel 2 goto free
-if errorlevel 1 goto xe
-exit /b 1
-
-:free
-set "ORACLE_SID=FREE"
-set "homeName=OraDB23Home1"
-set "pos_json=POS-connections-FREE.json"
-goto tools
-
-:xe
-set "ORACLE_SID=XE"
-set "homeName=OraDB21Home1"
-set "pos_json=POS-connections.json"
-
-:tools
-set "pos_pdb=%ORACLE_SID%PDB1"
-set "dbService=OracleService%ORACLE_SID%"
-set "listener=Oracle%homeName%TNSListener"
-set "endpoint=(ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=1521))"
-echo Selected %dbService% - localhost:1521/%pos_pdb%
-echo SQL Developer import file: Install\%pos_json%
-
-rem Prefer the running service's Oracle home over another client on PATH.
-for /f "tokens=2,*" %%A in ('reg query "%services%\%dbService%" /v ImagePath 2^>nul') do (
+echo Supermarket POS - Oracle XE only - localhost:1521/XEPDB1
+for /f "tokens=2,*" %%A in ('reg query "%services%\OracleServiceXE" /v ImagePath 2^>nul') do (
     if /I "%%A"=="REG_SZ" set "dbImage=%%B"
     if /I "%%A"=="REG_EXPAND_SZ" set "dbImage=%%B"
 )
-if not defined dbImage goto registry
+if not defined dbImage (
+    echo Cannot find OracleServiceXE. This project requires Oracle Database 21c XE on this PC.
+    echo SQL Developer alone does not install the XE database or listener.
+    exit /b 1
+)
+rem ImagePath may be quoted, contain spaces and end with the instance name.
 set "dbImage=%dbImage:"=%"
-for %%F in ("%dbImage%") do if exist "%%~dpFsqlplus.exe" set "sql=%%~dpFsqlplus.exe"
-:registry
-if not defined sql for /f "tokens=2,*" %%A in ('reg query "HKLM\SOFTWARE\ORACLE\KEY_%homeName%" /v ORACLE_HOME 2^>nul') do if exist "%%B\bin\sqlplus.exe" set "sql=%%B\bin\sqlplus.exe"
-if not defined sql for %%F in (sqlplus.exe) do set "sql=%%~$PATH:F"
-if not defined sql (
-    echo SQL*Plus not found. Check the Oracle database installation.
-    exit /b 1
+for %%F in ("%dbImage%") do set "xeBin=%%~dpF"
+for %%F in ("%xeBin%..") do set "ORACLE_HOME=%%~fF"
+set "sql=%xeBin%sqlplus.exe"
+set "ctl=%xeBin%lsnrctl.exe"
+if not exist "%sql%" goto missing
+if not exist "%ctl%" goto missing
+set "PATH=%xeBin%;%PATH%"
+echo XE tools: "%xeBin%"
+rem The Oracle home number is not always Home1. Do not start another home's listener.
+for /f "delims=" %%K in ('reg query "%services%" 2^>nul ^| findstr /I /L "TNSListener"') do (
+    for %%N in ("%%K") do call :candidate "%%~nxN"
 )
-for %%F in ("%sql%") do (
-    set "ctl=%%~dpFlsnrctl.exe"
-    set "PATH=%%~dpF;%PATH%"
+if not "%matches%"=="1" set "listener="
+if defined listener echo Matched XE listener: %listener%
+if not defined listener echo No unique listener service matched this Oracle home. Checking the endpoint.
+goto developer
+
+:candidate
+set "image="
+for /f "tokens=2,*" %%A in ('reg query "%services%\%~1" /v ImagePath 2^>nul') do (
+    if /I "%%A"=="REG_SZ" set "image=%%B"
+    if /I "%%A"=="REG_EXPAND_SZ" set "image=%%B"
 )
-if not exist "%ctl%" for %%F in (lsnrctl.exe) do set "ctl=%%~$PATH:F"
-if not exist "%ctl%" (
-    echo Cannot find lsnrctl.exe. Use the bin directory of the local Oracle server.
-    exit /b 1
+if not defined image exit /b 0
+set "image=%image:"=%"
+for %%F in ("%image%") do (
+    if /I not "%%~dpF"=="%xeBin%" exit /b 0
+    set "binary=%%~nxF"
 )
+for /f "tokens=1" %%F in ("%binary%") do if /I not "%%F"=="tnslsnr.exe" if /I not "%%F"=="tnslsnr" exit /b 0
+set /a matches+=1 >nul
+set "listener=%~1"
+exit /b 0
+
+:missing
+echo Missing SQL*Plus or lsnrctl.exe in the XE bin folder "%xeBin%".
+exit /b 1
+
+:developer
 for %%F in (sqldeveloper.exe) do set "dev=%%~$PATH:F"
 if defined dev exit /b 0
 if defined SQLDEVELOPER_HOME if exist "%SQLDEVELOPER_HOME%\sqldeveloper.exe" set "dev=%SQLDEVELOPER_HOME%\sqldeveloper.exe"
