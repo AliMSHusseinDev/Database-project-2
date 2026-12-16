@@ -18,7 +18,7 @@ UPDATE user1.purchases SET purchasedate = purchasedate WHERE purchaseid = 1;
 -- Task I | Blocking
 -- Run as: MANAGER_USER (POS_MANAGER)
 -- Purpose: 3. Show the waiter and the real blocker while USER2 waits.
-SET LINESIZE 175
+SET LINESIZE 210
 SET PAGESIZE 50
 COLUMN waiting_user FORMAT A12
 COLUMN waiting_event FORMAT A30
@@ -28,8 +28,10 @@ SELECT w.username AS waiting_user, w.sid AS waiting_sid,
        w.serial# AS waiting_serial, w.event AS waiting_event,
        w.blocking_session,
        b.username AS blocking_user, b.sid AS blocking_sid,
-       b.serial# AS blocking_serial, b.event AS blocking_event
-FROM v$session w JOIN v$session b ON w.blocking_session = b.sid
+       b.serial# AS blocking_serial, b.event AS blocking_event,
+       b.blocking_session AS blocker_waits_for
+FROM v$session w
+JOIN v$session b ON w.blocking_session = b.sid
 WHERE w.username = 'USER2' AND b.username = 'USER1';
 
 -- Task I | Blocking

@@ -4,9 +4,23 @@
 
 نفّذ I و J خطوة بخطوة في جلسات مستقلة. استخدم جلسات مخصصة للعرض لأن ROLLBACK بيلغي كل شغل الجلسة اللي لسه ما اتحفظش. في C أوامر ALTER USER بتعمل COMMIT تلقائي. لو وقفت في نص تجربة الأقفال، اعمل ROLLBACK في الجلسة اللي ماسكة الصف وبعدها في التانية أول ما تخلص.
 
-أسطر COLUMN و SET LINESIZE و SET PAGESIZE بتظبط شكل النتيجة بس. أرقام الصفحات هنا حسب ترتيب صفحات ملف DB2_ALL_Sections.pdf. الأمثلة متطبقة على جداول المشروع، وفيه استعلامات إضافية من قاموس Oracle لإثبات متطلبات الكفر شيت.
+أسطر COLUMN و SET LINESIZE و SET PAGESIZE بتظبط شكل النتيجة بس. أرقام الصفحات حسب ترتيب ملف DB2_ALL_Sections.pdf. استخدمنا USER_CONSTRAINTS و USER_SEQUENCES في B و ALL_SOURCE في E و ALL_TRIGGERS في K لإظهار دليل من قاعدة البيانات. أمثلة السكاشن هنا مطبّقة على جداول المشروع.
 
-[A](#task-a) · [B](#task-b) · [C](#task-c) · [D](#task-d) · [E](#task-e) · [F](#task-f) · [G](#task-g) · [H](#task-h) · [I](#task-i) · [J](#task-j) · [K](#task-k)
+## Cover sheet · دليل العرض
+
+| Task | Run as | الدليل في العرض |
+| --- | --- | --- |
+| [A · Users, Roles & Privileges](#task-a) | `POS_DBA` | ورّيها MANAGER_ROLE وصفّين في قاموس البيانات. USER1 عنده ADMIN_OPTION = YES على CREATE SESSION و USER2 عنده GRANTABLE = YES على قراءة PRODUCTS. |
+| [B · Tables, Constraints & Data](#task-b) | `POS_USER1` | ٤ جداول و٤ sequences. شاور على P و R و C، وبعدها ٥ منتجات و٥ عملاء و٦ مشتريات وجدول PURCHASES_LOG. |
+| [C · ALTER USER + Session Info](#task-c) | `POS_MANAGER` | نفّذ LOCK و UNLOCK مع بعض على USER2. شاور على MANAGER_USER ورقمي SID و SERIAL# في نفس الجلسة. |
+| [D · Functions (3)](#task-d) | `POS_USER1` | استعلام واحد من DUAL بيرجع متوسط 4.33 وإجمالي 10.50 والمنتج Oat crackers. |
+| [E · Stored Procedure](#task-e) | `POS_USER2` | ورّيها RAISE_APPLICATION_ERROR والبيع الناجح. المخزون 40 ثم 39 ثم 40. أخطاء ORA-20001 لحد ORA-20004 مقصودة. |
+| [F · Report Block](#task-f) | `POS_USER1` | شاور على FOR و JOIN و IF و ELSIF. الست سطور فيهم حالة SINGLE ITEM وأربع REGULAR وواحدة BULK PURCHASE. |
+| [G · Additional SQL Query](#task-g) | `POS_USER1` | ربط العملاء بالمشتريات. Omar Sami الأول بإجمالي 32.25 و Tariq Ali ظاهر بصفر بسبب LEFT JOIN. |
+| [H · Views (2)](#task-h) | `POS_USER1` | اعرض V_PURCHASES_DETAILS ثم V_PURCHASES_SUMMARY. ٦ عمليات و٤ فئات. إجمالي Dairy يساوي 13. |
+| [I · Blocking Demonstration](#task-i) | `POS_USER1 · POS_USER2 · POS_MANAGER` | وقت الانتظار ورّيها من المدير SID و SERIAL# لكل جلسة. USER2 مستني USER1. بعد أول ROLLBACK تحديث USER2 هيكمل. اتراجع عنه كمان. |
+| [J · Deadlock Demonstration](#task-j) | `POS_USER1 · POS_USER2 · POS_MANAGER` | ابدأ بـ PURCHASES عند USER1 و PRODUCTS عند USER2، وبعدين اعكس الطلبين. ورّيها ORA-00060، وبعدها اعمل ROLLBACK في الجلستين. |
+| [K · Trigger & Log Table](#task-k) | `POS_USER2` | التريجر AFTER INSERT OR UPDATE شغّال على PURCHASES. ورّيها سطر INSERT وسطر UPDATE لنفس PURCHASEID. |
 
 <a id="task-a"></a>
 
@@ -31,6 +45,7 @@ COLUMN granted_role FORMAT A15
 COLUMN privilege FORMAT A23
 COLUMN admin_option FORMAT A12
 COLUMN owner FORMAT A8
+COLUMN grantor FORMAT A10
 COLUMN table_name FORMAT A19
 COLUMN grantable FORMAT A10
 SELECT username, account_status
@@ -55,12 +70,12 @@ ORDER BY grantee, privilege;
 -- Task A | Users, Roles and Privileges
 -- Run as: SYS AS SYSDBA (POS_DBA)
 -- Purpose: Check object privileges and GRANT OPTION.
-SELECT grantee, owner, table_name, privilege, grantable
+SELECT grantee, owner, table_name, privilege, grantable, grantor
 FROM dba_tab_privs
 WHERE grantee IN ('MANAGER_ROLE', 'USER2')
 ORDER BY grantee, table_name, privilege;
 
--- GRANTEE receives the privilege. OWNER owns the object.
+-- GRANTOR gave the privilege to GRANTEE. OWNER owns the object.
 -- ADMIN_OPTION = YES lets USER1 grant CREATE SESSION to another user.
 -- GRANTABLE = YES lets USER2 grant SELECT on USER1.PRODUCTS to others.
 -- NO means this grant does not include the right to pass it on.
@@ -71,6 +86,7 @@ ORDER BY grantee, table_name, privilege;
 | المصطلح | معناه في النتيجة |
 | --- | --- |
 | `ACCOUNT_STATUS` | OPEN معناه إن الحساب مفتوح. الدخول نفسه محتاج صلاحية CREATE SESSION. |
+| `GRANTOR` | اللي منح الصلاحية. في صف PRODUCTS هتلاقي USER1 هو اللي منح الصلاحية لـ USER2. |
 | `GRANTEE` | المستخدم أو الدور اللي استلم الصلاحية. في صف قراءة المنتجات المستلم هو USER2. |
 | `GRANTED_ROLE` | اسم مجموعة الصلاحيات اللي اتمنحت للمستخدم. المدير واخد MANAGER_ROLE. قيمة NO تحت ADMIN_OPTION معناها إن المنحة دي ما بتديهوش حق يمنح الدور لغيره. |
 | `PRIVILEGE` | الفعل المسموح به. CREATE SESSION بيسمح بالدخول، و SELECT بيسمح بقراءة البيانات. |
@@ -79,7 +95,7 @@ ORDER BY grantee, table_name, privilege;
 | `GRANTABLE` | لو YES، المستلم يقدر يمنح نفس الصلاحية على نفس الكائن. USER2 يقدر يدي SELECT على USER1.PRODUCTS. |
 | `NO` | المستخدم عنده الصلاحية المكتوبة في الصف، لكن المنحة دي ما بتسمحلوش ينقلها لحد تاني. مثالها UPDATE على PRODUCTS عند USER2. |
 
-[الكود الأصلي](https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/A_Users_Roles_Privileges) · `05,06,07`
+[الكود الأصلي](https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/A_Users_Roles_Privileges) · `01,02,03,04,05,06,07`
 
 <a id="task-b"></a>
 
@@ -87,14 +103,14 @@ ORDER BY grantee, table_name, privilege;
 
 DB2_ALL_Sections.pdf · pp. 2–3, 36, 41, 98–99
 
-اعرض القيود، بعدين مولّدات الأرقام والبيانات. استخدمنا استعلام منفصل لكل نتيجة عشان تتقري بسهولة.
+اعرض أسماء الجداول، القيود، مولّدات الأرقام والبيانات. استخدمنا استعلام منفصل لكل نتيجة عشان تتقري بسهولة.
 
 ### POS_USER1
 
 ```sql
 -- Task B | Tables, Constraints and Data
 -- Run as: USER1 (POS_USER1)
--- Purpose: Show keys and checks on the four project tables.
+-- Purpose: List the tables owned by USER1.
 SET LINESIZE 175
 SET PAGESIZE 50
 COLUMN table_name FORMAT A15
@@ -106,6 +122,13 @@ COLUMN sequence_name FORMAT A19
 COLUMN name FORMAT A16
 COLUMN category FORMAT A10
 COLUMN phone FORMAT A14
+COLUMN actiontype FORMAT A10
+COLUMN actiontime FORMAT A32
+SELECT table_name FROM user_tables;
+
+-- Task B | Tables, Constraints and Data
+-- Run as: USER1 (POS_USER1)
+-- Purpose: Show the primary keys, foreign keys and checks.
 SELECT table_name, constraint_type, constraint_name,
        r_constraint_name, search_condition_vc, status
 FROM user_constraints
@@ -129,13 +152,13 @@ SELECT * FROM customers ORDER BY customerid;
 
 -- Task B | Tables, Constraints and Data
 -- Run as: USER1 (POS_USER1)
--- Purpose: Count the purchases in the project.
-SELECT COUNT(*) AS sales FROM purchases;
+-- Purpose: Show the six purchases entered by USER2.
+SELECT * FROM purchases ORDER BY purchaseid;
 
 -- Task B | Tables, Constraints and Data
 -- Run as: USER1 (POS_USER1)
--- Purpose: Count the audit rows.
-SELECT COUNT(*) AS log_rows FROM purchases_log;
+-- Purpose: Show the log table and its four columns.
+SELECT * FROM purchases_log ORDER BY logid;
 
 -- P = primary key, R = foreign key, C = check, U = unique.
 -- R_CONSTRAINT_NAME is the referenced key. SEARCH_CONDITION_VC is the check.
@@ -152,9 +175,9 @@ SELECT COUNT(*) AS log_rows FROM purchases_log;
 | `U / Unique` | القيمة ما تتكررش، زي رقم تليفون العميل. |
 | `ENABLED` | Oracle بيطبّق القيد. الاستعلام بيعرض القيود اللي سمّيناها، فمش بيعرض كل قيود NOT NULL اللي Oracle سمّاها تلقائي. |
 | `SEQUENCE` | بتطلع رقم جديد للصف. PURCHASE_SEQ لعملية الشراء، و LOG_SEQ لسجل التغيير. |
-| `SALES / LOG_ROWS` | الأول عدد المشتريات، والتاني عدد التغييرات المسجلة. لو عدّلت عملية قديمة ممكن عدد السجلات يزيد عن عدد المشتريات. |
+| `PURCHASES_LOG` | كل صف حدث واحد. طابق PURCHASEID مع رقم العملية في PURCHASES. عند البداية فيه ٦ عمليات و٦ سجلات INSERT. لو عملت UPDATE بيظهر سجل جديد لنفس العملية. |
 
-[الكود الأصلي](https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/B_Tables_Constraints_Data) · `01,02,07,08`
+[الكود الأصلي](https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/B_Tables_Constraints_Data) · `01,02,03,04,05,06,07,08`
 
 <a id="task-c"></a>
 
@@ -171,7 +194,9 @@ DB2_ALL_Sections.pdf · pp. 59, 76, 190
 -- Run as: MANAGER_USER (POS_MANAGER)
 -- Purpose: Lock USER2 and immediately unlock it. Run both lines together.
 COLUMN username FORMAT A14
+PROMPT Lock USER2
 ALTER USER user2 ACCOUNT LOCK;
+PROMPT Unlock USER2
 ALTER USER user2 ACCOUNT UNLOCK;
 
 -- Task C | ALTER USER and Session Info
@@ -244,6 +269,17 @@ DB2_ALL_Sections.pdf · pp. 118, 145–148, 154, 172, 190
 ```sql
 -- Task E | Stored Procedure
 -- Run as: USER2 (POS_USER2)
+-- Purpose: Show the actual error messages in the stored procedure.
+SET LINESIZE 145
+COLUMN text FORMAT A90
+SELECT line, text
+FROM all_source
+WHERE owner = 'USER1' AND name = 'REGISTER_PURCHASE'
+  AND text LIKE '%RAISE_APPLICATION_ERROR%'
+ORDER BY line;
+
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
 -- Purpose: Read the stock before the sale.
 SET AUTOCOMMIT OFF
 SELECT stockquantity FROM user1.products WHERE productid = 1;
@@ -252,6 +288,11 @@ SELECT stockquantity FROM user1.products WHERE productid = 1;
 -- Run as: USER2 (POS_USER2)
 -- Purpose: Sell one unit to customer 1.
 EXEC user1.register_purchase(1, 1, 1)
+
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
+-- Purpose: Show the new sale first. Check its quantity and total.
+SELECT * FROM user1.purchases ORDER BY purchaseid DESC;
 
 -- Task E | Stored Procedure
 -- Run as: USER2 (POS_USER2)
@@ -284,16 +325,22 @@ EXEC user1.register_purchase(1, -1, 1)
 -- Run as: USER2 (POS_USER2)
 -- Purpose: Try zero units. Expect ORA-20004.
 EXEC user1.register_purchase(1, 1, 0)
+
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
+-- Purpose: Confirm the original stock after the tests.
 ROLLBACK;
+SELECT stockquantity FROM user1.products WHERE productid = 1;
 
 -- Arguments are product ID, customer ID and quantity, in that order.
 -- RAISE_APPLICATION_ERROR rejects each invalid sale. These four errors are expected.
 ```
 
-**ورّي المعيدة إيه؟** المخزون بينزل من 40 لـ39 ويرجع بعد ROLLBACK. متوقع تظهر أربع رسائل رفض من الإجراء. افتح تعريف الإجراء لو المعيدة طلبت تشوف RAISE_APPLICATION_ERROR.
+**ورّي المعيدة إيه؟** ورّيها سطور RAISE_APPLICATION_ERROR الأربعة، وبعد البيع هتلاقي ٧ عمليات. أول صف هو البيع الجديد لوحدة واحدة بإجمالي 2.5. المخزون بينزل من 40 لـ39. بعد التراجع وتجارب الرفض الأربع هتلاقيه رجع 40.
 
 | المصطلح | معناه في النتيجة |
 | --- | --- |
+| `ALL_SOURCE` | بيورّي كود الإجراء المحفوظ في Oracle. LINE هو رقم السطر و TEXT هو الكود. فلتر LIKE بيخلّي اللي ظاهر هو سطور الرفض بس. |
 | `EXEC` | بيشغّل إجراء متخزّن. أول نداء بيشتري وحدة من المنتج 1 للعميل 1. |
 | `SELECT INTO` | بيحفظ المخزون في متغير اسمه stock عشان نطلب وحدة زيادة على الموجود مهما كانت قيمته. |
 | `ORA-20001` | الكمية المطلوبة أكبر من المخزون. |
@@ -476,7 +523,7 @@ UPDATE user1.purchases SET purchasedate = purchasedate WHERE purchaseid = 1;
 -- Task I | Blocking
 -- Run as: MANAGER_USER (POS_MANAGER)
 -- Purpose: 3. Show the waiter and the real blocker while USER2 waits.
-SET LINESIZE 175
+SET LINESIZE 210
 SET PAGESIZE 50
 COLUMN waiting_user FORMAT A12
 COLUMN waiting_event FORMAT A30
@@ -486,8 +533,10 @@ SELECT w.username AS waiting_user, w.sid AS waiting_sid,
        w.serial# AS waiting_serial, w.event AS waiting_event,
        w.blocking_session,
        b.username AS blocking_user, b.sid AS blocking_sid,
-       b.serial# AS blocking_serial, b.event AS blocking_event
-FROM v$session w JOIN v$session b ON w.blocking_session = b.sid
+       b.serial# AS blocking_serial, b.event AS blocking_event,
+       b.blocking_session AS blocker_waits_for
+FROM v$session w
+JOIN v$session b ON w.blocking_session = b.sid
 WHERE w.username = 'USER2' AND b.username = 'USER1';
 ```
 
@@ -537,6 +586,7 @@ WHERE username IN ('USER1', 'USER2')
 | `SID / SERIAL#` | كل جلسة ليها رقمين. WAITING_SERIAL و BLOCKING_SERIAL هما SERIAL# للجلستين. |
 | `BLOCKING_SESSION` | رقم SID للجلسة اللي معطّلة USER2. لازم يساوي BLOCKING_SID في نفس الصف. |
 | `WAITING_EVENT` | رسالة enq: TX - row lock contention معناها إن الجلسة مستنية قفل صف من معاملة تانية. |
+| `BLOCKER_WAITS_FOR` | ده عمود BLOCKING_SESSION عند USER1. فاضي هنا لأن الجلسة ماسكة الصف ومش مستنية حد. |
 | `BLOCKING_EVENT` | ممكن يظهر SQL*Net message from client. الجلسة مستنية أمر جديد من المستخدم ولسه محتفظة بالقفل. |
 | `No rows selected` | بعد التراجع مفيش انتظار بين الجلسات المعروضة. لو ظهر في الخطوة ٣ اتأكد إن خطوة ٢ لسه مستنية وإن Auto Commit مقفول. |
 
@@ -648,9 +698,9 @@ WHERE username IN ('USER1', 'USER2')
 
 ## K · Trigger & Log Table
 
-DB2_ALL_Sections.pdf · pp. 118, 170, 173–174, 190
+DB2_ALL_Sections.pdf · pp. 118, 160, 170, 173–174, 190
 
-اعرض تعريف التريجر، أضف عملية مؤقتة وعدّل تاريخها. طابق الرقم المطبوع مع صفّين في سجل التغييرات.
+اعرض التريجر، أضف عملية مؤقتة وعدّل تاريخها. اللوب بيقرأ من PURCHASES_LOG السطرين اللي ليهم نفس رقم العملية الجديدة.
 
 ### POS_USER2
 
@@ -661,17 +711,16 @@ DB2_ALL_Sections.pdf · pp. 118, 170, 173–174, 190
 SET LINESIZE 175
 SET PAGESIZE 50
 COLUMN trigger_name FORMAT A18
+COLUMN table_name FORMAT A12
 COLUMN triggering_event FORMAT A18
-COLUMN actiontype FORMAT A10
-COLUMN actiontime FORMAT A32
 SET AUTOCOMMIT OFF
-SELECT trigger_name, trigger_type, triggering_event
+SELECT trigger_name, table_name, trigger_type, triggering_event, status
 FROM all_triggers
 WHERE owner = 'USER1' AND trigger_name = 'PURCHASES_AUDIT';
 
 -- Task K | Trigger and Log Table
 -- Run as: USER2 (POS_USER2)
--- Purpose: Insert one purchase and update its date.
+-- Purpose: Insert one purchase, update it, then print only its two log rows.
 SET SERVEROUTPUT ON
 DECLARE
   sale_id NUMBER;
@@ -684,28 +733,27 @@ BEGIN
   VALUES (sale_id, 2, 1, SYSDATE, 2, 2 * price_each);
   UPDATE user1.purchases SET purchasedate = purchasedate + 1
   WHERE purchaseid = sale_id;
-  DBMS_OUTPUT.PUT_LINE('Test purchase ID = ' || sale_id);
+  DBMS_OUTPUT.PUT_LINE('LOGID | PURCHASEID | ACTIONTYPE | ACTIONTIME');
+  FOR rec IN (SELECT * FROM user1.purchases_log
+              WHERE purchaseid = sale_id ORDER BY logid) LOOP
+    DBMS_OUTPUT.PUT_LINE(rec.logid || ' | ' || rec.purchaseid || ' | ' ||
+                         rec.actiontype || ' | ' || rec.actiontime);
+  END LOOP;
 END;
 /
-
--- Task K | Trigger and Log Table
--- Run as: USER2 (POS_USER2)
--- Purpose: Show the log, then undo both changes.
-SELECT logid, purchaseid, actiontype, actiontime
-FROM user1.purchases_log
-ORDER BY logid DESC;
 ROLLBACK;
 
--- Find the printed purchase ID twice. INSERT and UPDATE have different log IDs.
+-- Both rows have the same purchase ID. INSERT and UPDATE have different log IDs.
 -- ROLLBACK removes the test purchase and both log rows. Sequence IDs can skip.
 ```
 
-**ورّي المعيدة إيه؟** دوّر على Test purchase ID. لنفس الرقم هتلاقي INSERT و UPDATE برقمين مختلفين في LOGID. الترتيب تنازلي فالتعديل هيظهر فوق الإضافة.
+**ورّي المعيدة إيه؟** ورّيها PURCHASES_AUDIT على PURCHASES وحالته ENABLED. تحتها هتلاقي INSERT وبعده UPDATE لنفس PURCHASEID. لكل حدث LOGID ووقت خاص بيه.
 
 | المصطلح | معناه في النتيجة |
 | --- | --- |
 | `AFTER EACH ROW` | التريجر بيشتغل بعد كل صف اتأثر بالأمر. |
 | `INSERT OR UPDATE` | الإضافة والتعديل بيشغّلوا التريجر تلقائيًا. مش بنضيف أي صف في السجل بإيدنا. |
+| `FOR rec IN` | نفس فكرة اللوب في السكشن. الشرط بيختار سجلات العملية الجديدة بس وبنطبع كل سجل في سطر. |
 | `NEXTVAL` | بيولّد رقم عملية شراء جديد. ممكن الأرقام يبقى فيها فجوات حتى بعد ROLLBACK. |
 | `PURCHASEID / LOGID` | الأول رقم عملية الشراء، والتاني رقم الحدث في السجل. عملية واحدة ليها حدثين في التجربة. |
 | `ACTIONTYPE / ACTIONTIME` | نوع التغيير وتوقيته. السجل بيظهر قبل التراجع، وبعده بيفضل الست سجلات الأصليين بس. |

@@ -50,6 +50,16 @@ nav{width:100%;padding:10px 0;display:flex;top:0;background:#f5f6f3;overflow-x:a
 nav a{padding:0}nav a b{width:31px;height:34px}
 h1{font-size:19px}article{scroll-margin-top:60px}pre,code{font-size:12px}pre{padding:12px}
 }
+bdi{white-space:nowrap}
+@media(max-width:540px){bdi{white-space:normal}}
+.cover{margin:0 0 16px;border-color:#adcec9}
+.cover summary{color:#115e53;background:#ebf6f2}
+.cover a{display:grid;grid-template-columns:26px minmax(165px,27%) 1fr;align-items:center;gap:14px;padding:11px 14px;color:#143f4b;border-top:1px solid #dbe9e6}
+.cover a:hover{background:#f2faf7;text-decoration:none}
+.cover a b{display:grid;place-items:center;background:#10695c;color:white;height:26px;border-radius:7px}
+.cover a span:nth-child(2){font-weight:bold}
+.cover small{display:block;color:#247466;margin-top:2px;letter-spacing:.5px}
+@media(max-width:660px){.cover a{grid-template-columns:26px 1fr;gap:6px 12px}.cover a span:last-child{grid-column:1/-1}}
 .reference{color:#506875;font:14px/1.6 Arial}
 .toggle{cursor:pointer;display:block;padding:7px 16px;color:#4f676d;background:#f7faf9;font-size:13px}
 input{vertical-align:middle;accent-color:#046958}
@@ -77,8 +87,8 @@ dd{margin:0;font-size:15px}
 <a href="#I" aria-label="I Blocking"><b>I</b><span>انتظار الصف</span></a>
 <a href="#J" aria-label="J Deadlock"><b>J</b><span>التعارض</span></a>
 <a href="#K" aria-label="K Trigger &amp; Log Table"><b>K</b><span>سجل التغييرات</span></a></nav><div class="content">
-<details class="help" dir="rtl"><summary>قبل العرض &nbsp; · &nbsp; استخدم جلسات جديدة واقفل Auto Commit</summary><p>افتح <bdi>Worksheet</bdi> جديدة لكل حساب مطلوب على قاعدة المشروع الجاهزة <bdi>XEPDB1</bdi> أو <bdi>FREEPDB1</bdi>. اقفل <bdi>Auto Commit</bdi>، انسخ كود التاسك كله واضغط <bdi>F5</bdi>. اقرأ النتيجة في <bdi>Script Output</bdi>. الأرقام هنا من بيانات المشروع الأصلية. أرقام الجلسات والتسلسلات والتوقيتات بتتغير مع كل تجربة.</p><p>نفّذ <bdi>I</bdi> و <bdi>J</bdi> خطوة بخطوة في جلسات مستقلة. استخدم جلسات مخصصة للعرض لأن <bdi>ROLLBACK</bdi> بيلغي كل شغل الجلسة اللي لسه ما اتحفظش. في <bdi>C</bdi> أوامر <bdi>ALTER USER</bdi> بتعمل <bdi>COMMIT</bdi> تلقائي. لو وقفت في نص تجربة الأقفال، اعمل <bdi>ROLLBACK</bdi> في الجلسة اللي ماسكة الصف وبعدها في التانية أول ما تخلص.</p><p>أسطر <bdi>COLUMN</bdi> و <bdi>SET LINESIZE</bdi> و <bdi>SET PAGESIZE</bdi> بتظبط شكل النتيجة بس. أرقام الصفحات هنا حسب ترتيب صفحات ملف <bdi>DB2_ALL_Sections.pdf</bdi>. الأمثلة متطبقة على جداول المشروع، وفيه استعلامات إضافية من قاموس <bdi>Oracle</bdi> لإثبات متطلبات الكفر شيت.</p></details>
-<article id="A"><div class="kicker">TASK A &nbsp; / &nbsp; 01 OF 11</div><h2>Users, Roles &amp; Privileges</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 54–56, 66, 78–80</div><p dir="rtl">شغّل الأربع استعلامات مع بعض. كل نتيجة بتجاوب على سؤال واحد عن الحسابات والصلاحيات.</p><section><div class="bar"><b>POS_DBA</b><button data-copy="A0">نسخ الكود</button></div><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="A0"><span class="comment">-- Task A | Users, Roles and Privileges</span>
+<details class="help" dir="rtl"><summary>قبل العرض &nbsp; · &nbsp; استخدم جلسات جديدة واقفل Auto Commit</summary><p>افتح <bdi>Worksheet</bdi> جديدة لكل حساب مطلوب على قاعدة المشروع الجاهزة <bdi>XEPDB1</bdi> أو <bdi>FREEPDB1</bdi>. اقفل <bdi>Auto Commit</bdi>، انسخ كود التاسك كله واضغط <bdi>F5</bdi>. اقرأ النتيجة في <bdi>Script Output</bdi>. الأرقام هنا من بيانات المشروع الأصلية. أرقام الجلسات والتسلسلات والتوقيتات بتتغير مع كل تجربة.</p><p>نفّذ <bdi>I</bdi> و <bdi>J</bdi> خطوة بخطوة في جلسات مستقلة. استخدم جلسات مخصصة للعرض لأن <bdi>ROLLBACK</bdi> بيلغي كل شغل الجلسة اللي لسه ما اتحفظش. في <bdi>C</bdi> أوامر <bdi>ALTER USER</bdi> بتعمل <bdi>COMMIT</bdi> تلقائي. لو وقفت في نص تجربة الأقفال، اعمل <bdi>ROLLBACK</bdi> في الجلسة اللي ماسكة الصف وبعدها في التانية أول ما تخلص.</p><p>أسطر <bdi>COLUMN</bdi> و <bdi>SET LINESIZE</bdi> و <bdi>SET PAGESIZE</bdi> بتظبط شكل النتيجة بس. أرقام الصفحات حسب ترتيب ملف <bdi>DB2_ALL_Sections.pdf</bdi>. استخدمنا <bdi>USER_CONSTRAINTS</bdi> و <bdi>USER_SEQUENCES</bdi> في <bdi>B</bdi> و <bdi>ALL_SOURCE</bdi> في <bdi>E</bdi> و <bdi>ALL_TRIGGERS</bdi> في <bdi>K</bdi> لإظهار دليل من قاعدة البيانات. أمثلة السكاشن هنا مطبّقة على جداول المشروع.</p></details>
+<details class="cover"><summary dir="rtl">الكفر شيت &nbsp; · &nbsp; ورّي المعيدة إيه في كل تاسك؟</summary><a href="#A" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>A</b><span>Users, Roles &amp; Privileges<small>POS_DBA</small></span><span dir="rtl">ورّيها <bdi>MANAGER_ROLE</bdi> وصفّين في قاموس البيانات. <bdi>USER1</bdi> عنده <bdi>ADMIN_OPTION = YES</bdi> على <bdi>CREATE SESSION</bdi> و <bdi>USER2</bdi> عنده <bdi>GRANTABLE = YES</bdi> على قراءة <bdi>PRODUCTS</bdi>.</span></a><a href="#B" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>B</b><span>Tables, Constraints &amp; Data<small>POS_USER1</small></span><span dir="rtl">٤ جداول و٤ <bdi>sequences</bdi>. شاور على <bdi>P</bdi> و <bdi>R</bdi> و <bdi>C</bdi>، وبعدها ٥ منتجات و٥ عملاء و٦ مشتريات وجدول <bdi>PURCHASES_LOG</bdi>.</span></a><a href="#C" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>C</b><span>ALTER USER + Session Info<small>POS_MANAGER</small></span><span dir="rtl">نفّذ <bdi>LOCK</bdi> و <bdi>UNLOCK</bdi> مع بعض على <bdi>USER2</bdi>. شاور على <bdi>MANAGER_USER</bdi> ورقمي <bdi>SID</bdi> و <bdi>SERIAL#</bdi> في نفس الجلسة.</span></a><a href="#D" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>D</b><span>Functions (3)<small>POS_USER1</small></span><span dir="rtl">استعلام واحد من <bdi>DUAL</bdi> بيرجع متوسط <bdi>4.33</bdi> وإجمالي <bdi>10.50</bdi> والمنتج <bdi>Oat crackers</bdi>.</span></a><a href="#E" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>E</b><span>Stored Procedure<small>POS_USER2</small></span><span dir="rtl">ورّيها <bdi>RAISE_APPLICATION_ERROR</bdi> والبيع الناجح. المخزون <bdi>40</bdi> ثم <bdi>39</bdi> ثم <bdi>40</bdi>. أخطاء <bdi>ORA-20001</bdi> لحد <bdi>ORA-20004</bdi> مقصودة.</span></a><a href="#F" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>F</b><span>Report Block<small>POS_USER1</small></span><span dir="rtl">شاور على <bdi>FOR</bdi> و <bdi>JOIN</bdi> و <bdi>IF</bdi> و <bdi>ELSIF</bdi>. الست سطور فيهم حالة <bdi>SINGLE ITEM</bdi> وأربع <bdi>REGULAR</bdi> وواحدة <bdi>BULK PURCHASE</bdi>.</span></a><a href="#G" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>G</b><span>Additional SQL Query<small>POS_USER1</small></span><span dir="rtl">ربط العملاء بالمشتريات. <bdi>Omar Sami</bdi> الأول بإجمالي <bdi>32.25</bdi> و <bdi>Tariq Ali</bdi> ظاهر بصفر بسبب <bdi>LEFT JOIN</bdi>.</span></a><a href="#H" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>H</b><span>Views (2)<small>POS_USER1</small></span><span dir="rtl">اعرض <bdi>V_PURCHASES_DETAILS</bdi> ثم <bdi>V_PURCHASES_SUMMARY</bdi>. ٦ عمليات و٤ فئات. إجمالي <bdi>Dairy</bdi> يساوي <bdi>13</bdi>.</span></a><a href="#I" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>I</b><span>Blocking Demonstration<small>POS_USER1 · POS_USER2 · POS_MANAGER</small></span><span dir="rtl">وقت الانتظار ورّيها من المدير <bdi>SID</bdi> و <bdi>SERIAL#</bdi> لكل جلسة. <bdi>USER2</bdi> مستني <bdi>USER1</bdi>. بعد أول <bdi>ROLLBACK</bdi> تحديث <bdi>USER2</bdi> هيكمل. اتراجع عنه كمان.</span></a><a href="#J" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>J</b><span>Deadlock Demonstration<small>POS_USER1 · POS_USER2 · POS_MANAGER</small></span><span dir="rtl">ابدأ بـ <bdi>PURCHASES</bdi> عند <bdi>USER1</bdi> و <bdi>PRODUCTS</bdi> عند <bdi>USER2</bdi>، وبعدين اعكس الطلبين. ورّيها <bdi>ORA-00060</bdi>، وبعدها اعمل <bdi>ROLLBACK</bdi> في الجلستين.</span></a><a href="#K" onclick="this.closest('details').open=false;window.scrollTo(0,0)"><b>K</b><span>Trigger &amp; Log Table<small>POS_USER2</small></span><span dir="rtl">التريجر <bdi>AFTER INSERT OR UPDATE</bdi> شغّال على <bdi>PURCHASES</bdi>. ورّيها سطر <bdi>INSERT</bdi> وسطر <bdi>UPDATE</bdi> لنفس <bdi>PURCHASEID</bdi>.</span></a></details><article id="A"><div class="kicker">TASK A &nbsp; / &nbsp; 01 OF 11</div><h2>Users, Roles &amp; Privileges</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 54–56, 66, 78–80</div><p dir="rtl">شغّل الأربع استعلامات مع بعض. كل نتيجة بتجاوب على سؤال واحد عن الحسابات والصلاحيات.</p><section><div class="bar"><b>POS_DBA</b><button data-copy="A0">نسخ الكود</button></div><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="A0"><span class="comment">-- Task A | Users, Roles and Privileges</span>
 <span class="comment">-- Run as: SYS AS SYSDBA (POS_DBA)</span>
 <span class="comment">-- Purpose: Show the three project accounts.</span>
 <span class="extra"><span class="kw">SET</span> LINESIZE 175
@@ -90,6 +100,7 @@ dd{margin:0;font-size:15px}
 </span><span class="extra"><span class="kw">COLUMN</span> privilege <span class="kw">FORMAT</span> A23
 </span><span class="extra"><span class="kw">COLUMN</span> admin_option <span class="kw">FORMAT</span> A12
 </span><span class="extra"><span class="kw">COLUMN</span> owner <span class="kw">FORMAT</span> A8
+</span><span class="extra"><span class="kw">COLUMN</span> grantor <span class="kw">FORMAT</span> A10
 </span><span class="extra"><span class="kw">COLUMN</span> table_name <span class="kw">FORMAT</span> A19
 </span><span class="extra"><span class="kw">COLUMN</span> grantable <span class="kw">FORMAT</span> A10
 </span><span class="kw">SELECT</span> username, account_status
@@ -114,12 +125,12 @@ dd{margin:0;font-size:15px}
 <span class="comment">-- Task A | Users, Roles and Privileges</span>
 <span class="comment">-- Run as: SYS AS SYSDBA (POS_DBA)</span>
 <span class="comment">-- Purpose: Check object privileges and GRANT OPTION.</span>
-<span class="kw">SELECT</span> grantee, owner, table_name, privilege, grantable
+<span class="kw">SELECT</span> grantee, owner, table_name, privilege, grantable, grantor
 <span class="kw">FROM</span> dba_tab_privs
 <span class="kw">WHERE</span> grantee <span class="kw">IN</span> (<span class="literal">'MANAGER_ROLE'</span>, <span class="literal">'USER2'</span>)
 <span class="kw">ORDER BY</span> grantee, table_name, privilege;
 
-<span class="comment">-- GRANTEE receives the privilege. OWNER owns the object.</span>
+<span class="comment">-- GRANTOR gave the privilege to GRANTEE. OWNER owns the object.</span>
 <span class="comment">-- ADMIN_OPTION = YES lets USER1 grant CREATE SESSION to another user.</span>
 <span class="comment">-- GRANTABLE = YES lets USER2 grant SELECT on USER1.PRODUCTS to others.</span>
 <span class="comment">-- NO means this grant does not include the right to pass it on.</span></code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>ورّيها إن <bdi>MANAGER_USER</bdi> واخد <bdi>MANAGER_ROLE</bdi>، وإن <bdi>USER1</bdi> يقدر يدي صلاحية الدخول، و<bdi>USER2</bdi> يقدر يدي صلاحية قراءة المنتجات.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">USERNAME       ACCOUNT_STATUS
@@ -155,23 +166,50 @@ USER2          CREATE SESSION          NO
 11 rows selected.
 
 
-GRANTEE        OWNER    TABLE_NAME          PRIVILEGE               GRANTABLE
--------------- -------- ------------------- ----------------------- ----------
-MANAGER_ROLE   SYS      V_$SESSION          SELECT                  NO
-USER2          USER1    CUSTOMERS           SELECT                  NO
-USER2          USER1    PRODUCTS            SELECT                  YES
-USER2          USER1    PRODUCTS            UPDATE                  NO
-USER2          USER1    PURCHASES           INSERT                  NO
-USER2          USER1    PURCHASES           SELECT                  NO
-USER2          USER1    PURCHASES           UPDATE                  NO
-USER2          USER1    PURCHASES_LOG       SELECT                  NO
-USER2          USER1    PURCHASE_SEQ        SELECT                  NO
-USER2          USER1    REGISTER_PURCHASE   EXECUTE                 NO
+GRANTEE        OWNER    TABLE_NAME          PRIVILEGE               GRANTABLE  GRANTOR
+-------------- -------- ------------------- ----------------------- ---------- ----------
+MANAGER_ROLE   SYS      V_$SESSION          SELECT                  NO         SYS
+USER2          USER1    CUSTOMERS           SELECT                  NO         USER1
+USER2          USER1    PRODUCTS            SELECT                  YES        USER1
+USER2          USER1    PRODUCTS            UPDATE                  NO         USER1
+USER2          USER1    PURCHASES           INSERT                  NO         USER1
+USER2          USER1    PURCHASES           SELECT                  NO         USER1
+USER2          USER1    PURCHASES           UPDATE                  NO         USER1
+USER2          USER1    PURCHASES_LOG       SELECT                  NO         USER1
+USER2          USER1    PURCHASE_SEQ        SELECT                  NO         USER1
+USER2          USER1    REGISTER_PURCHASE   EXECUTE                 NO         USER1
 
-10 rows selected.</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">ACCOUNT_STATUS</dt><dd><bdi>OPEN</bdi> معناه إن الحساب مفتوح. الدخول نفسه محتاج صلاحية <bdi>CREATE SESSION</bdi>.</dd></div><div><dt dir="ltr">GRANTEE</dt><dd>المستخدم أو الدور اللي استلم الصلاحية. في صف قراءة المنتجات المستلم هو <bdi>USER2</bdi>.</dd></div><div><dt dir="ltr">GRANTED_ROLE</dt><dd>اسم مجموعة الصلاحيات اللي اتمنحت للمستخدم. المدير واخد <bdi>MANAGER_ROLE</bdi>. قيمة <bdi>NO</bdi> تحت <bdi>ADMIN_OPTION</bdi> معناها إن المنحة دي ما بتديهوش حق يمنح الدور لغيره.</dd></div><div><dt dir="ltr">PRIVILEGE</dt><dd>الفعل المسموح به. <bdi>CREATE SESSION</bdi> بيسمح بالدخول، و <bdi>SELECT</bdi> بيسمح بقراءة البيانات.</dd></div><div><dt dir="ltr">ADMIN_OPTION</dt><dd>لو <bdi>YES</bdi>، المستلم يقدر يمنح نفس صلاحية النظام أو الدور لغيره. مثالنا <bdi>USER1</bdi> يقدر يمنح <bdi>CREATE SESSION</bdi> لمستخدم تاني.</dd></div><div><dt dir="ltr">OWNER / TABLE_NAME</dt><dd>صاحب الكائن واسمه. <bdi>USER1</bdi> هو صاحب <bdi>PRODUCTS</bdi>. العمود <bdi>TABLE_NAME</bdi> ممكن يعرض كمان اسم إجراء أو <bdi>sequence</bdi>.</dd></div><div><dt dir="ltr">GRANTABLE</dt><dd>لو <bdi>YES</bdi>، المستلم يقدر يمنح نفس الصلاحية على نفس الكائن. <bdi>USER2</bdi> يقدر يدي <bdi>SELECT</bdi> على <bdi>USER1.PRODUCTS</bdi>.</dd></div><div><dt dir="ltr">NO</dt><dd>المستخدم عنده الصلاحية المكتوبة في الصف، لكن المنحة دي ما بتسمحلوش ينقلها لحد تاني. مثالها <bdi>UPDATE</bdi> على <bdi>PRODUCTS</bdi> عند <bdi>USER2</bdi>.</dd></div></dl><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/A_Users_Roles_Privileges" target="_blank" rel="noopener">Tasks / A &nbsp; · &nbsp; 05, 06, 07</a><a href="#B">Next &nbsp; B →</a></footer></article>
-<article id="B"><div class="kicker">TASK B &nbsp; / &nbsp; 02 OF 11</div><h2>Tables, Constraints &amp; Data</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 2–3, 36, 41, 98–99</div><p dir="rtl">اعرض القيود، بعدين مولّدات الأرقام والبيانات. استخدمنا استعلام منفصل لكل نتيجة عشان تتقري بسهولة.</p><section><div class="bar"><b>POS_USER1</b><button data-copy="B0">نسخ الكود</button></div><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="B0"><span class="comment">-- Task B | Tables, Constraints and Data</span>
+10 rows selected.</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">ACCOUNT_STATUS</dt><dd><bdi>OPEN</bdi> معناه إن الحساب مفتوح. الدخول نفسه محتاج صلاحية <bdi>CREATE SESSION</bdi>.</dd></div><div><dt dir="ltr">GRANTOR</dt><dd>اللي منح الصلاحية. في صف <bdi>PRODUCTS</bdi> هتلاقي <bdi>USER1</bdi> هو اللي منح الصلاحية لـ <bdi>USER2</bdi>.</dd></div><div><dt dir="ltr">GRANTEE</dt><dd>المستخدم أو الدور اللي استلم الصلاحية. في صف قراءة المنتجات المستلم هو <bdi>USER2</bdi>.</dd></div><div><dt dir="ltr">GRANTED_ROLE</dt><dd>اسم مجموعة الصلاحيات اللي اتمنحت للمستخدم. المدير واخد <bdi>MANAGER_ROLE</bdi>. قيمة <bdi>NO</bdi> تحت <bdi>ADMIN_OPTION</bdi> معناها إن المنحة دي ما بتديهوش حق يمنح الدور لغيره.</dd></div><div><dt dir="ltr">PRIVILEGE</dt><dd>الفعل المسموح به. <bdi>CREATE SESSION</bdi> بيسمح بالدخول، و <bdi>SELECT</bdi> بيسمح بقراءة البيانات.</dd></div><div><dt dir="ltr">ADMIN_OPTION</dt><dd>لو <bdi>YES</bdi>، المستلم يقدر يمنح نفس صلاحية النظام أو الدور لغيره. مثالنا <bdi>USER1</bdi> يقدر يمنح <bdi>CREATE SESSION</bdi> لمستخدم تاني.</dd></div><div><dt dir="ltr">OWNER / TABLE_NAME</dt><dd>صاحب الكائن واسمه. <bdi>USER1</bdi> هو صاحب <bdi>PRODUCTS</bdi>. العمود <bdi>TABLE_NAME</bdi> ممكن يعرض كمان اسم إجراء أو <bdi>sequence</bdi>.</dd></div><div><dt dir="ltr">GRANTABLE</dt><dd>لو <bdi>YES</bdi>، المستلم يقدر يمنح نفس الصلاحية على نفس الكائن. <bdi>USER2</bdi> يقدر يدي <bdi>SELECT</bdi> على <bdi>USER1.PRODUCTS</bdi>.</dd></div><div><dt dir="ltr">NO</dt><dd>المستخدم عنده الصلاحية المكتوبة في الصف، لكن المنحة دي ما بتسمحلوش ينقلها لحد تاني. مثالها <bdi>UPDATE</bdi> على <bdi>PRODUCTS</bdi> عند <bdi>USER2</bdi>.</dd></div></dl><details><summary>GRANT · ADMIN OPTION · GRANT OPTION &nbsp; / &nbsp; كود التثبيت للشرح فقط</summary><pre><span class="comment">-- Task A | Users, Roles and Privileges</span>
+<span class="comment">-- Run as: SYS AS SYSDBA in the project PDB during setup.</span>
+<span class="comment">-- Purpose: Show the original grants from setup.</span>
+GRANT manager_role TO manager_user;
+GRANT CREATE SESSION, CREATE USER, <span class="kw">ALTER USER</span>, GRANT ANY PRIVILEGE TO manager_role;
+GRANT <span class="kw">SELECT</span> <span class="kw">ON</span> sys.v_$session TO manager_role;
+
+<span class="comment">-- Task A | Users, Roles and Privileges</span>
+<span class="comment">-- Run as: MANAGER_USER</span>
+<span class="comment">-- Purpose: Show the original grants from setup.</span>
+GRANT CREATE SESSION TO user1 WITH ADMIN OPTION;
+GRANT CREATE TABLE, CREATE SEQUENCE, CREATE VIEW, CREATE <span class="kw">PROCEDURE</span>, CREATE TRIGGER TO user1;
+
+<span class="comment">-- Task A | Users, Roles and Privileges</span>
+<span class="comment">-- Run as: USER1</span>
+<span class="comment">-- Purpose: Show the original grants from setup.</span>
+GRANT CREATE SESSION TO user2;
+
+<span class="comment">-- Task A | Users, Roles and Privileges</span>
+<span class="comment">-- Run as: USER1</span>
+<span class="comment">-- Purpose: Show the original grants from setup.</span>
+GRANT <span class="kw">SELECT</span> <span class="kw">ON</span> Products TO user2 WITH GRANT OPTION;
+GRANT <span class="kw">UPDATE</span> <span class="kw">ON</span> Products TO user2;
+GRANT <span class="kw">SELECT</span> <span class="kw">ON</span> Customers TO user2;
+GRANT <span class="kw">SELECT</span>, <span class="kw">INSERT</span>, <span class="kw">UPDATE</span> <span class="kw">ON</span> Purchases TO user2;
+GRANT <span class="kw">SELECT</span> <span class="kw">ON</span> Purchases_LOG TO user2;
+GRANT <span class="kw">SELECT</span> <span class="kw">ON</span> purchase_seq TO user2;
+GRANT EXECUTE <span class="kw">ON</span> register_purchase TO user2;</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/A_Users_Roles_Privileges" target="_blank" rel="noopener">Tasks / A &nbsp; · &nbsp; 01, 02, 03, 04, 05, 06, 07</a><a href="#B">Next &nbsp; B →</a></footer></article>
+<article id="B"><div class="kicker">TASK B &nbsp; / &nbsp; 02 OF 11</div><h2>Tables, Constraints &amp; Data</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 2–3, 36, 41, 98–99</div><p dir="rtl">اعرض أسماء الجداول، القيود، مولّدات الأرقام والبيانات. استخدمنا استعلام منفصل لكل نتيجة عشان تتقري بسهولة.</p><section><div class="bar"><b>POS_USER1</b><button data-copy="B0">نسخ الكود</button></div><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="B0"><span class="comment">-- Task B | Tables, Constraints and Data</span>
 <span class="comment">-- Run as: USER1 (POS_USER1)</span>
-<span class="comment">-- Purpose: Show keys and checks on the four project tables.</span>
+<span class="comment">-- Purpose: List the tables owned by USER1.</span>
 <span class="extra"><span class="kw">SET</span> LINESIZE 175
 </span><span class="extra"><span class="kw">SET</span> PAGESIZE 50
 </span><span class="extra"><span class="kw">COLUMN</span> table_name <span class="kw">FORMAT</span> A15
@@ -183,7 +221,14 @@ USER2          USER1    REGISTER_PURCHASE   EXECUTE                 NO
 </span><span class="extra"><span class="kw">COLUMN</span> name <span class="kw">FORMAT</span> A16
 </span><span class="extra"><span class="kw">COLUMN</span> category <span class="kw">FORMAT</span> A10
 </span><span class="extra"><span class="kw">COLUMN</span> phone <span class="kw">FORMAT</span> A14
-</span><span class="kw">SELECT</span> table_name, constraint_type, constraint_name,
+</span><span class="extra"><span class="kw">COLUMN</span> actiontype <span class="kw">FORMAT</span> A10
+</span><span class="extra"><span class="kw">COLUMN</span> actiontime <span class="kw">FORMAT</span> A32
+</span><span class="kw">SELECT</span> table_name <span class="kw">FROM</span> user_tables;
+
+<span class="comment">-- Task B | Tables, Constraints and Data</span>
+<span class="comment">-- Run as: USER1 (POS_USER1)</span>
+<span class="comment">-- Purpose: Show the primary keys, foreign keys and checks.</span>
+<span class="kw">SELECT</span> table_name, constraint_type, constraint_name,
        r_constraint_name, search_condition_vc, status
 <span class="kw">FROM</span> user_constraints
 <span class="kw">WHERE</span> generated = <span class="literal">'USER NAME'</span>
@@ -206,17 +251,27 @@ USER2          USER1    REGISTER_PURCHASE   EXECUTE                 NO
 
 <span class="comment">-- Task B | Tables, Constraints and Data</span>
 <span class="comment">-- Run as: USER1 (POS_USER1)</span>
-<span class="comment">-- Purpose: Count the purchases in the project.</span>
-<span class="kw">SELECT</span> COUNT(*) <span class="kw">AS</span> sales <span class="kw">FROM</span> purchases;
+<span class="comment">-- Purpose: Show the six purchases entered by USER2.</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> purchases <span class="kw">ORDER BY</span> purchaseid;
 
 <span class="comment">-- Task B | Tables, Constraints and Data</span>
 <span class="comment">-- Run as: USER1 (POS_USER1)</span>
-<span class="comment">-- Purpose: Count the audit rows.</span>
-<span class="kw">SELECT</span> COUNT(*) <span class="kw">AS</span> log_rows <span class="kw">FROM</span> purchases_log;
+<span class="comment">-- Purpose: Show the log table and its four columns.</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> purchases_log <span class="kw">ORDER BY</span> logid;
 
 <span class="comment">-- P = primary key, R = foreign key, C = check, U = unique.</span>
 <span class="comment">-- R_CONSTRAINT_NAME is the referenced key. SEARCH_CONDITION_VC is the check.</span>
-<span class="comment">-- ENABLED means Oracle enforces the rule. Each sequence generates IDs.</span></code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>٤ جداول منها <bdi>PURCHASES_LOG</bdi>، و٤ <bdi>sequences</bdi>، و٥ منتجات، و٥ عملاء، و٦ عمليات شراء و٦ سجلات قبل التجارب.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">TABLE_NAME      CONSTRAINT_TYPE CONSTRAINT_NAME            R_CONSTRAINT_NAME  SEARCH_CONDITION_VC                                            STATUS
+<span class="comment">-- ENABLED means Oracle enforces the rule. Each sequence generates IDs.</span></code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>٤ جداول منها <bdi>PURCHASES_LOG</bdi>، و٤ <bdi>sequences</bdi>، و٥ منتجات، و٥ عملاء، و٦ عمليات شراء و٦ سجلات قبل التجارب.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">TABLE_NAME
+---------------
+PRODUCTS
+CUSTOMERS
+PURCHASES
+PURCHASES_LOG
+
+4 rows selected.
+
+
+TABLE_NAME      CONSTRAINT_TYPE CONSTRAINT_NAME            R_CONSTRAINT_NAME  SEARCH_CONDITION_VC                                            STATUS
 --------------- --------------- -------------------------- ------------------ -------------------------------------------------------------- --------
 CUSTOMERS       P               CUSTOMERS_PK                                                                                                 ENABLED
 CUSTOMERS       U               CUSTOMERS_PHONE_UQ                                                                                           ENABLED
@@ -266,23 +321,80 @@ CUSTOMERID NAME             PHONE
 5 rows selected.
 
 
-     SALES
-----------
-         6
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+         1          1          1 16-DEC-26                   1        2.5
+         2          2          1 16-DEC-26                   2          8
+         3          3          2 16-DEC-26                   9      29.25
+         4          4          3 16-DEC-26                  10         18
+         5          1          4 16-DEC-26                   3        7.5
+         6          5          2 16-DEC-26                   2          3
 
-1 row selected.
+6 rows selected.
 
 
-  LOG_ROWS
-----------
-         6
+     LOGID PURCHASEID ACTIONTYPE ACTIONTIME
+---------- ---------- ---------- --------------------------------
+         1          1 INSERT     16-DEC-26 09.08.01.195231 AM
+         2          2 INSERT     16-DEC-26 09.08.01.199915 AM
+         3          3 INSERT     16-DEC-26 09.08.01.204651 AM
+         4          4 INSERT     16-DEC-26 09.08.01.207119 AM
+         5          5 INSERT     16-DEC-26 09.08.01.209155 AM
+         6          6 INSERT     16-DEC-26 09.08.01.210692 AM
 
-1 row selected.</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">P / Primary Key</dt><dd>رقم مميز لكل صف. مثالها <bdi>PURCHASEID</bdi> في <bdi>PURCHASES</bdi>.</dd></div><div><dt dir="ltr">R / Foreign Key</dt><dd>بيربط العملية بمنتج وعميل موجودين. <bdi>R_CONSTRAINT_NAME</bdi> بيعرض اسم المفتاح اللي الربط رايح له.</dd></div><div><dt dir="ltr">C / Check</dt><dd>شرط على القيمة. <bdi>SEARCH_CONDITION_VC</bdi> بيعرض نصه، زي <bdi>Price</bdi> &<bdi>gt; 0</bdi>.</dd></div><div><dt dir="ltr">U / Unique</dt><dd>القيمة ما تتكررش، زي رقم تليفون العميل.</dd></div><div><dt dir="ltr">ENABLED</dt><dd><bdi>Oracle</bdi> بيطبّق القيد. الاستعلام بيعرض القيود اللي سمّيناها، فمش بيعرض كل قيود <bdi>NOT NULL</bdi> اللي <bdi>Oracle</bdi> سمّاها تلقائي.</dd></div><div><dt dir="ltr">SEQUENCE</dt><dd>بتطلع رقم جديد للصف. <bdi>PURCHASE_SEQ</bdi> لعملية الشراء، و <bdi>LOG_SEQ</bdi> لسجل التغيير.</dd></div><div><dt dir="ltr">SALES / LOG_ROWS</dt><dd>الأول عدد المشتريات، والتاني عدد التغييرات المسجلة. لو عدّلت عملية قديمة ممكن عدد السجلات يزيد عن عدد المشتريات.</dd></div></dl><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/B_Tables_Constraints_Data" target="_blank" rel="noopener">Tasks / B &nbsp; · &nbsp; 01, 02, 07, 08</a><a href="#C">Next &nbsp; C →</a></footer></article>
+6 rows selected.</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">P / Primary Key</dt><dd>رقم مميز لكل صف. مثالها <bdi>PURCHASEID</bdi> في <bdi>PURCHASES</bdi>.</dd></div><div><dt dir="ltr">R / Foreign Key</dt><dd>بيربط العملية بمنتج وعميل موجودين. <bdi>R_CONSTRAINT_NAME</bdi> بيعرض اسم المفتاح اللي الربط رايح له.</dd></div><div><dt dir="ltr">C / Check</dt><dd>شرط على القيمة. <bdi>SEARCH_CONDITION_VC</bdi> بيعرض نصه، زي <bdi>Price</bdi> &<bdi>gt; 0</bdi>.</dd></div><div><dt dir="ltr">U / Unique</dt><dd>القيمة ما تتكررش، زي رقم تليفون العميل.</dd></div><div><dt dir="ltr">ENABLED</dt><dd><bdi>Oracle</bdi> بيطبّق القيد. الاستعلام بيعرض القيود اللي سمّيناها، فمش بيعرض كل قيود <bdi>NOT NULL</bdi> اللي <bdi>Oracle</bdi> سمّاها تلقائي.</dd></div><div><dt dir="ltr">SEQUENCE</dt><dd>بتطلع رقم جديد للصف. <bdi>PURCHASE_SEQ</bdi> لعملية الشراء، و <bdi>LOG_SEQ</bdi> لسجل التغيير.</dd></div><div><dt dir="ltr">PURCHASES_LOG</dt><dd>كل صف حدث واحد. طابق <bdi>PURCHASEID</bdi> مع رقم العملية في <bdi>PURCHASES</bdi>. عند البداية فيه ٦ عمليات و٦ سجلات <bdi>INSERT</bdi>. لو عملت <bdi>UPDATE</bdi> بيظهر سجل جديد لنفس العملية.</dd></div></dl><details><summary>CREATE TABLE · CREATE SEQUENCE &nbsp; / &nbsp; كود التثبيت للشرح فقط</summary><pre><span class="comment">-- Task B | Tables Constraints Data</span>
+<span class="comment">-- File: 01_Create_Tables.sql</span>
+<span class="comment">-- Run as: USER1</span>
+<span class="comment">-- Purpose: Define products, customers, purchases and their activity log.</span>
+<span class="comment">-- Expected: Each table has a primary key. Each purchase points to one product and one customer.</span>
+<span class="comment">-- Transaction: DDL commits. Run during initial setup.</span>
+
+CREATE TABLE Products (
+  ProductID NUMBER CONSTRAINT products_pk PRIMARY KEY,
+  Name VARCHAR2(80) NOT NULL,
+  Category VARCHAR2(40) NOT NULL,
+  Price NUMBER(10,2) NOT NULL CONSTRAINT products_price_ck CHECK (Price &gt; 0),
+  StockQuantity NUMBER NOT NULL CONSTRAINT products_stock_ck
+    CHECK (StockQuantity &gt;= 0 AND StockQuantity = TRUNC(StockQuantity))
+);
+CREATE TABLE Customers (
+  CustomerID NUMBER CONSTRAINT customers_pk PRIMARY KEY,
+  Name VARCHAR2(80) NOT NULL,
+  Phone VARCHAR2(24) NOT NULL CONSTRAINT customers_phone_uq UNIQUE
+);
+CREATE TABLE Purchases (
+  PurchaseID NUMBER CONSTRAINT purchases_pk PRIMARY KEY,
+  ProductID NUMBER NOT NULL CONSTRAINT purchases_product_fk REFERENCES Products(ProductID),
+  CustomerID NUMBER NOT NULL CONSTRAINT purchases_customer_fk REFERENCES Customers(CustomerID),
+  PurchaseDate DATE NOT NULL,
+  Quantity NUMBER NOT NULL CONSTRAINT purchases_qty_ck CHECK (Quantity &gt; 0 AND Quantity = TRUNC(Quantity)),
+  Total NUMBER(10,2) NOT NULL CONSTRAINT purchases_total_ck CHECK (Total &gt; 0)
+);
+CREATE TABLE Purchases_LOG (
+  LogID NUMBER CONSTRAINT purchases_log_pk PRIMARY KEY,
+  PurchaseID NUMBER NOT NULL,
+  ActionType VARCHAR2(6) NOT NULL CONSTRAINT purchases_log_action_ck CHECK (ActionType <span class="kw">IN</span> (<span class="literal">'INSERT'</span>,<span class="literal">'UPDATE'</span>)),
+  ActionTime TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL
+);
+
+<span class="comment">-- Task B | Tables Constraints Data</span>
+<span class="comment">-- File: 02_Create_Sequences.sql</span>
+<span class="comment">-- Run as: USER1</span>
+<span class="comment">-- Purpose: Generate a separate series of IDs for each table.</span>
+<span class="comment">-- Expected: Four sequences start at 1. A rollback or restart can leave a gap.</span>
+<span class="comment">-- Transaction: DDL commits. Run during initial setup.</span>
+
+CREATE SEQUENCE product_seq START WITH 1 CACHE 20;
+CREATE SEQUENCE customer_seq START WITH 1 CACHE 20;
+CREATE SEQUENCE purchase_seq START WITH 1 CACHE 20;
+CREATE SEQUENCE log_seq START WITH 1 CACHE 20;</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/B_Tables_Constraints_Data" target="_blank" rel="noopener">Tasks / B &nbsp; · &nbsp; 01, 02, 03, 04, 05, 06, 07, 08</a><a href="#C">Next &nbsp; C →</a></footer></article>
 <article id="C"><div class="kicker">TASK C &nbsp; / &nbsp; 03 OF 11</div><h2>ALTER USER &amp; Session Info</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 59, 76, 190</div><p dir="rtl">شغّل الكود كامل من جلسة مدير جديدة. اقفل حساب <bdi>USER2</bdi> وافتحه فورًا واعرض بيانات نفس جلسة المدير.</p><section><div class="bar"><b>POS_MANAGER</b><button data-copy="C0">نسخ الكود</button></div><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="C0"><span class="comment">-- Task C | ALTER USER and Session Info</span>
 <span class="comment">-- Run as: MANAGER_USER (POS_MANAGER)</span>
 <span class="comment">-- Purpose: Lock USER2 and immediately unlock it. Run both lines together.</span>
 <span class="extra"><span class="kw">COLUMN</span> username <span class="kw">FORMAT</span> A14
-</span><span class="kw">ALTER USER</span> user2 ACCOUNT LOCK;
+</span>PROMPT Lock USER2
+<span class="kw">ALTER USER</span> user2 ACCOUNT LOCK;
+PROMPT Unlock USER2
 <span class="kw">ALTER USER</span> user2 ACCOUNT UNLOCK;
 
 <span class="comment">-- Task C | ALTER USER and Session Info</span>
@@ -293,15 +405,18 @@ CUSTOMERID NAME             PHONE
 <span class="kw">WHERE</span> sid = SYS_CONTEXT(<span class="literal">'USERENV'</span>, <span class="literal">'SID'</span>);
 
 <span class="comment">-- SID is the session number. SERIAL# distinguishes reused SIDs.</span>
-<span class="comment">-- ALTER USER commits. Run this task in a clean manager session.</span></code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>هتشوف <bdi>User altered</bdi> مرتين وبعدها <bdi>MANAGER_USER</bdi>. لو وقفت بعد القفل، نفّذ <bdi>ALTER USER user2 ACCOUNT UNLOCK</bdi>; من المدير قبل ما تكمّل.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">User altered.
+<span class="comment">-- ALTER USER commits. Run this task in a clean manager session.</span></code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>هتشوف <bdi>User altered</bdi> مرتين وبعدها <bdi>MANAGER_USER</bdi>. لو وقفت بعد القفل، نفّذ <bdi>ALTER USER user2 ACCOUNT UNLOCK</bdi>; من المدير قبل ما تكمّل.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">Lock USER2
 
+User altered.
+
+Unlock USER2
 
 User altered.
 
 
 USERNAME              SID    SERIAL#
 -------------- ---------- ----------
-MANAGER_USER          288      64445
+MANAGER_USER          278      48979
 
 1 row selected.</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">USERNAME</dt><dd>المستخدم اللي شغّل الأمر هو <bdi>MANAGER_USER</bdi>. الحساب اللي اتعدّل هو <bdi>USER2</bdi>.</dd></div><div><dt dir="ltr">SID</dt><dd>رقم الجلسة الحالية. <bdi>SYS_CONTEXT</bdi> بيجيب الرقم عشان نعرض الجلسة دي بس.</dd></div><div><dt dir="ltr">SERIAL#</dt><dd>رقم بيفرّق بين جلستين استخدموا نفس <bdi>SID</bdi> في أوقات مختلفة. عشان كده بنقرأ الرقمين مع بعض.</dd></div><div><dt dir="ltr">LOCK / UNLOCK</dt><dd>القفل يمنع تسجيل دخول جديد. فتح الحساب بيسمح بالدخول تاني. الخطوتين بيعملوا <bdi>COMMIT</bdi> تلقائي.</dd></div></dl><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/C_Alter_User_Session" target="_blank" rel="noopener">Tasks / C &nbsp; · &nbsp; 02, 04, 06</a><a href="#D">Next &nbsp; D →</a></footer></article>
 <article id="D"><div class="kicker">TASK D &nbsp; / &nbsp; 04 OF 11</div><h2>Three Functions</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 124–126, 129–131</div><p dir="rtl">نفّذ الدوال التلاتة في <bdi>SELECT</bdi> واحد من <bdi>DUAL</bdi>.</p><section><div class="bar"><b>POS_USER1</b><button data-copy="D0">نسخ الكود</button></div><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="D0"><span class="comment">-- Task D | Functions</span>
@@ -356,7 +471,18 @@ CREATE OR REPLACE FUNCTION get_best_selling_product RETURN VARCHAR2 IS
   RETURN NULL;
 <span class="kw">END</span>;
 /</pre></details><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/D_Functions" target="_blank" rel="noopener">Tasks / D &nbsp; · &nbsp; 01, 02, 03, 05</a><a href="#E">Next &nbsp; E →</a></footer></article>
-<article id="E"><div class="kicker">TASK E &nbsp; / &nbsp; 05 OF 11</div><h2>REGISTER_PURCHASE</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 118, 145–148, 154, 172, 190</div><p dir="rtl">ترتيب المدخلات هو رقم المنتج، رقم العميل، الكمية. شغّل بـ <bdi>F5</bdi> وشوف المخزون قبل وبعد. بعد التراجع، بنختبر كل سبب للرفض لوحده.</p><section><div class="bar"><b>POS_USER2</b><button data-copy="E0">نسخ الكود</button></div><pre><code id="E0"><span class="comment">-- Task E | Stored Procedure</span>
+<article id="E"><div class="kicker">TASK E &nbsp; / &nbsp; 05 OF 11</div><h2>REGISTER_PURCHASE</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 118, 145–148, 154, 172, 190</div><p dir="rtl">ترتيب المدخلات هو رقم المنتج، رقم العميل، الكمية. شغّل بـ <bdi>F5</bdi> وشوف المخزون قبل وبعد. بعد التراجع، بنختبر كل سبب للرفض لوحده.</p><section><div class="bar"><b>POS_USER2</b><button data-copy="E0">نسخ الكود</button></div><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="E0"><span class="comment">-- Task E | Stored Procedure</span>
+<span class="comment">-- Run as: USER2 (POS_USER2)</span>
+<span class="comment">-- Purpose: Show the actual error messages in the stored procedure.</span>
+<span class="extra"><span class="kw">SET</span> LINESIZE 145
+</span><span class="extra"><span class="kw">COLUMN</span> text <span class="kw">FORMAT</span> A90
+</span><span class="kw">SELECT</span> line, text
+<span class="kw">FROM</span> all_source
+<span class="kw">WHERE</span> owner = <span class="literal">'USER1'</span> AND name = <span class="literal">'REGISTER_PURCHASE'</span>
+  AND text LIKE <span class="literal">'%RAISE_APPLICATION_ERROR%'</span>
+<span class="kw">ORDER BY</span> line;
+
+<span class="comment">-- Task E | Stored Procedure</span>
 <span class="comment">-- Run as: USER2 (POS_USER2)</span>
 <span class="comment">-- Purpose: Read the stock before the sale.</span>
 <span class="kw">SET</span> AUTOCOMMIT <span class="kw">OFF</span>
@@ -366,6 +492,11 @@ CREATE OR REPLACE FUNCTION get_best_selling_product RETURN VARCHAR2 IS
 <span class="comment">-- Run as: USER2 (POS_USER2)</span>
 <span class="comment">-- Purpose: Sell one unit to customer 1.</span>
 <span class="kw">EXEC</span> user1.register_purchase(1, 1, 1)
+
+<span class="comment">-- Task E | Stored Procedure</span>
+<span class="comment">-- Run as: USER2 (POS_USER2)</span>
+<span class="comment">-- Purpose: Show the new sale first. Check its quantity and total.</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> user1.purchases <span class="kw">ORDER BY</span> purchaseid <span class="kw">DESC</span>;
 
 <span class="comment">-- Task E | Stored Procedure</span>
 <span class="comment">-- Run as: USER2 (POS_USER2)</span>
@@ -398,10 +529,25 @@ CREATE OR REPLACE FUNCTION get_best_selling_product RETURN VARCHAR2 IS
 <span class="comment">-- Run as: USER2 (POS_USER2)</span>
 <span class="comment">-- Purpose: Try zero units. Expect ORA-20004.</span>
 <span class="kw">EXEC</span> user1.register_purchase(1, 1, 0)
+
+<span class="comment">-- Task E | Stored Procedure</span>
+<span class="comment">-- Run as: USER2 (POS_USER2)</span>
+<span class="comment">-- Purpose: Confirm the original stock after the tests.</span>
 <span class="kw">ROLLBACK</span>;
+<span class="kw">SELECT</span> stockquantity <span class="kw">FROM</span> user1.products <span class="kw">WHERE</span> productid = 1;
 
 <span class="comment">-- Arguments are product ID, customer ID and quantity, in that order.</span>
-<span class="comment">-- RAISE_APPLICATION_ERROR rejects each invalid sale. These four errors are expected.</span></code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>المخزون بينزل من <bdi>40</bdi> لـ<bdi>39</bdi> ويرجع بعد <bdi>ROLLBACK</bdi>. متوقع تظهر أربع رسائل رفض من الإجراء. افتح تعريف الإجراء لو المعيدة طلبت تشوف <bdi>RAISE_APPLICATION_ERROR</bdi>.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">STOCKQUANTITY
+<span class="comment">-- RAISE_APPLICATION_ERROR rejects each invalid sale. These four errors are expected.</span></code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>ورّيها سطور <bdi>RAISE_APPLICATION_ERROR</bdi> الأربعة، وبعد البيع هتلاقي ٧ عمليات. أول صف هو البيع الجديد لوحدة واحدة بإجمالي <bdi>2.5</bdi>. المخزون بينزل من <bdi>40</bdi> لـ<bdi>39</bdi>. بعد التراجع وتجارب الرفض الأربع هتلاقيه رجع <bdi>40</bdi>.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">LINE TEXT
+---------- ------------------------------------------------------------------------------------------
+         8     RAISE_APPLICATION_ERROR(-20004,&#x27;Quantity must be a positive whole number.&#x27;);
+        16     RAISE_APPLICATION_ERROR(-20002,&#x27;Unknown product.&#x27;);
+        22     RAISE_APPLICATION_ERROR(-20003,&#x27;Unknown customer.&#x27;);
+        25     RAISE_APPLICATION_ERROR(-20001,&#x27;Insufficient stock.&#x27;);
+
+4 rows selected.
+
+
+STOCKQUANTITY
 -------------
            40
 
@@ -409,6 +555,19 @@ CREATE OR REPLACE FUNCTION get_best_selling_product RETURN VARCHAR2 IS
 
 
 PL/SQL procedure successfully completed.
+
+
+PURCHASEID  PRODUCTID CUSTOMERID PURCHASEDATE         QUANTITY      TOTAL
+---------- ---------- ---------- ------------------ ---------- ----------
+        21          1          1 16-DEC-26                   1        2.5
+         6          5          2 16-DEC-26                   2          3
+         5          1          4 16-DEC-26                   3        7.5
+         4          4          3 16-DEC-26                  10         18
+         3          3          2 16-DEC-26                   9      29.25
+         2          2          1 16-DEC-26                   2          8
+         1          1          1 16-DEC-26                   1        2.5
+
+7 rows selected.
 
 
 STOCKQUANTITY
@@ -460,7 +619,14 @@ ORA-06512: at line 1
 
 
 
-Rollback complete.</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">EXEC</dt><dd>بيشغّل إجراء متخزّن. أول نداء بيشتري وحدة من المنتج <bdi>1</bdi> للعميل <bdi>1</bdi>.</dd></div><div><dt dir="ltr">SELECT INTO</dt><dd>بيحفظ المخزون في متغير اسمه <bdi>stock</bdi> عشان نطلب وحدة زيادة على الموجود مهما كانت قيمته.</dd></div><div><dt dir="ltr">ORA-20001</dt><dd>الكمية المطلوبة أكبر من المخزون.</dd></div><div><dt dir="ltr">ORA-20002</dt><dd>المنتج رقم -<bdi>1</bdi> مش موجود.</dd></div><div><dt dir="ltr">ORA-20003</dt><dd>العميل رقم -<bdi>1</bdi> مش موجود.</dd></div><div><dt dir="ltr">ORA-20004</dt><dd>الكمية صفر. لازم تكون عدد صحيح موجب.</dd></div><div><dt dir="ltr">ORA-06512</dt><dd>بيحدّد مكان الخطأ في كود <bdi>PL/SQL</bdi>. اقرأ رسالة <bdi>ORA-2000x</bdi> اللي فوقه عشان تعرف السبب.</dd></div><div><dt dir="ltr">RAISE_APPLICATION_ERROR</dt><dd>الإجراء بيوقف الطلب المرفوض وبيبعت رقم ورسالة توضح السبب. <bdi>ROLLBACK</bdi> بيرجع البيع التجريبي.</dd></div></dl><details><summary>Original SQL · Create Procedure &nbsp; / &nbsp; للشرح فقط</summary><pre><span class="comment">-- Task E | Stored Procedure</span>
+Rollback complete.
+
+
+STOCKQUANTITY
+-------------
+           40
+
+1 row selected.</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">ALL_SOURCE</dt><dd>بيورّي كود الإجراء المحفوظ في <bdi>Oracle. LINE</bdi> هو رقم السطر و <bdi>TEXT</bdi> هو الكود. فلتر <bdi>LIKE</bdi> بيخلّي اللي ظاهر هو سطور الرفض بس.</dd></div><div><dt dir="ltr">EXEC</dt><dd>بيشغّل إجراء متخزّن. أول نداء بيشتري وحدة من المنتج <bdi>1</bdi> للعميل <bdi>1</bdi>.</dd></div><div><dt dir="ltr">SELECT INTO</dt><dd>بيحفظ المخزون في متغير اسمه <bdi>stock</bdi> عشان نطلب وحدة زيادة على الموجود مهما كانت قيمته.</dd></div><div><dt dir="ltr">ORA-20001</dt><dd>الكمية المطلوبة أكبر من المخزون.</dd></div><div><dt dir="ltr">ORA-20002</dt><dd>المنتج رقم -<bdi>1</bdi> مش موجود.</dd></div><div><dt dir="ltr">ORA-20003</dt><dd>العميل رقم -<bdi>1</bdi> مش موجود.</dd></div><div><dt dir="ltr">ORA-20004</dt><dd>الكمية صفر. لازم تكون عدد صحيح موجب.</dd></div><div><dt dir="ltr">ORA-06512</dt><dd>بيحدّد مكان الخطأ في كود <bdi>PL/SQL</bdi>. اقرأ رسالة <bdi>ORA-2000x</bdi> اللي فوقه عشان تعرف السبب.</dd></div><div><dt dir="ltr">RAISE_APPLICATION_ERROR</dt><dd>الإجراء بيوقف الطلب المرفوض وبيبعت رقم ورسالة توضح السبب. <bdi>ROLLBACK</bdi> بيرجع البيع التجريبي.</dd></div></dl><details><summary>Original SQL · Create Procedure &nbsp; / &nbsp; للشرح فقط</summary><pre><span class="comment">-- Task E | Stored Procedure</span>
 <span class="comment">-- Run as: USER1</span>
 <span class="comment">-- Purpose: Register one purchase and subtract its quantity from stock.</span>
 CREATE OR REPLACE <span class="kw">PROCEDURE</span> register_purchase(p_product_id NUMBER, p_customer_id NUMBER, p_quantity NUMBER) IS
@@ -615,7 +781,7 @@ CREATE OR REPLACE VIEW V_Purchases_SUMMARY <span class="kw">AS</span>
 <span class="kw">UPDATE</span> user1.purchases <span class="kw">SET</span> purchasedate = purchasedate <span class="kw">WHERE</span> purchaseid = 1;</code></pre></section><section><div class="bar"><b>3 · POS_MANAGER</b><button data-copy="I2">نسخ الكود</button></div><p dir="rtl">اعرض الجلستين أثناء الانتظار وخد لقطة للنتيجة.</p><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="I2"><span class="comment">-- Task I | Blocking</span>
 <span class="comment">-- Run as: MANAGER_USER (POS_MANAGER)</span>
 <span class="comment">-- Purpose: 3. Show the waiter and the real blocker while USER2 waits.</span>
-<span class="extra"><span class="kw">SET</span> LINESIZE 175
+<span class="extra"><span class="kw">SET</span> LINESIZE 210
 </span><span class="extra"><span class="kw">SET</span> PAGESIZE 50
 </span><span class="extra"><span class="kw">COLUMN</span> waiting_user <span class="kw">FORMAT</span> A12
 </span><span class="extra"><span class="kw">COLUMN</span> waiting_event <span class="kw">FORMAT</span> A30
@@ -625,8 +791,10 @@ CREATE OR REPLACE VIEW V_Purchases_SUMMARY <span class="kw">AS</span>
        w.serial# <span class="kw">AS</span> waiting_serial, w.event <span class="kw">AS</span> waiting_event,
        w.blocking_session,
        b.username <span class="kw">AS</span> blocking_user, b.sid <span class="kw">AS</span> blocking_sid,
-       b.serial# <span class="kw">AS</span> blocking_serial, b.event <span class="kw">AS</span> blocking_event
-<span class="kw">FROM</span> v$session w <span class="kw">JOIN</span> v$session b <span class="kw">ON</span> w.blocking_session = b.sid
+       b.serial# <span class="kw">AS</span> blocking_serial, b.event <span class="kw">AS</span> blocking_event,
+       b.blocking_session <span class="kw">AS</span> blocker_waits_for
+<span class="kw">FROM</span> v$session w
+<span class="kw">JOIN</span> v$session b <span class="kw">ON</span> w.blocking_session = b.sid
 <span class="kw">WHERE</span> w.username = <span class="literal">'USER2'</span> AND b.username = <span class="literal">'USER1'</span>;</code></pre></section><section><div class="bar"><b>4 · POS_USER1</b><button data-copy="I3">نسخ الكود</button></div><p dir="rtl">فك القفل من شيت <bdi>USER1</bdi>.</p><pre><code id="I3"><span class="comment">-- Task I | Blocking</span>
 <span class="comment">-- Run as: USER1 (POS_USER1)</span>
 <span class="comment">-- Purpose: 4. Release the lock.</span>
@@ -643,9 +811,9 @@ CREATE OR REPLACE VIEW V_Purchases_SUMMARY <span class="kw">AS</span>
   AND blocking_session IS NOT NULL;</code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>وقت الانتظار هتلاقي <bdi>USER2</bdi> مستني <bdi>USER1</bdi>. قارن <bdi>BLOCKING_SESSION</bdi> مع <bdi>BLOCKING_SID</bdi>. بعد فك القفل والتراجع المفروض استعلام الانتظار يرجّع صفر صفوف.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">1 row updated.
 
 
-WAITING_USER WAITING_SID WAITING_SERIAL WAITING_EVENT                  BLOCKING_SESSION BLOCKING_USER BLOCKING_SID BLOCKING_SERIAL BLOCKING_EVENT
------------- ----------- -------------- ------------------------------ ---------------- ------------- ------------ --------------- -----------------------------
-USER2                307          58024 enq: TX - row lock contention                51 USER1                   51           18602 SQL*Net message from client
+WAITING_USER WAITING_SID WAITING_SERIAL WAITING_EVENT                  BLOCKING_SESSION BLOCKING_USER BLOCKING_SID BLOCKING_SERIAL BLOCKING_EVENT                BLOCKER_WAITS_FOR
+------------ ----------- -------------- ------------------------------ ---------------- ------------- ------------ --------------- ----------------------------- -----------------
+USER2                293          28864 enq: TX - row lock contention               278 USER1                  278           38317 SQL*Net message from client
 
 1 row selected.
 
@@ -659,7 +827,7 @@ Rollback complete.
 Rollback complete.
 
 
-no rows selected</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">WAITING_USER</dt><dd><bdi>USER2</bdi> حاول يعدّل نفس الصف اللي <bdi>USER1</bdi> لسه ماسكه.</dd></div><div><dt dir="ltr">BLOCKING_USER</dt><dd><bdi>USER1</bdi> هو اللي ماسك القفل. حتى تحديث العمود بنفس قيمته بيحجز الصف لحد نهاية المعاملة.</dd></div><div><dt dir="ltr">SID / SERIAL#</dt><dd>كل جلسة ليها رقمين. <bdi>WAITING_SERIAL</bdi> و <bdi>BLOCKING_SERIAL</bdi> هما <bdi>SERIAL#</bdi> للجلستين.</dd></div><div><dt dir="ltr">BLOCKING_SESSION</dt><dd>رقم <bdi>SID</bdi> للجلسة اللي معطّلة <bdi>USER2</bdi>. لازم يساوي <bdi>BLOCKING_SID</bdi> في نفس الصف.</dd></div><div><dt dir="ltr">WAITING_EVENT</dt><dd>رسالة <bdi>enq: TX - row lock contention</bdi> معناها إن الجلسة مستنية قفل صف من معاملة تانية.</dd></div><div><dt dir="ltr">BLOCKING_EVENT</dt><dd>ممكن يظهر <bdi>SQL</bdi>*<bdi>Net message from client</bdi>. الجلسة مستنية أمر جديد من المستخدم ولسه محتفظة بالقفل.</dd></div><div><dt dir="ltr">No rows selected</dt><dd>بعد التراجع مفيش انتظار بين الجلسات المعروضة. لو ظهر في الخطوة ٣ اتأكد إن خطوة ٢ لسه مستنية وإن <bdi>Auto Commit</bdi> مقفول.</dd></div></dl><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/I_Blocking" target="_blank" rel="noopener">Tasks / I &nbsp; · &nbsp; 02, 03, 04, 05, 06, 07</a><a href="#J">Next &nbsp; J →</a></footer></article>
+no rows selected</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">WAITING_USER</dt><dd><bdi>USER2</bdi> حاول يعدّل نفس الصف اللي <bdi>USER1</bdi> لسه ماسكه.</dd></div><div><dt dir="ltr">BLOCKING_USER</dt><dd><bdi>USER1</bdi> هو اللي ماسك القفل. حتى تحديث العمود بنفس قيمته بيحجز الصف لحد نهاية المعاملة.</dd></div><div><dt dir="ltr">SID / SERIAL#</dt><dd>كل جلسة ليها رقمين. <bdi>WAITING_SERIAL</bdi> و <bdi>BLOCKING_SERIAL</bdi> هما <bdi>SERIAL#</bdi> للجلستين.</dd></div><div><dt dir="ltr">BLOCKING_SESSION</dt><dd>رقم <bdi>SID</bdi> للجلسة اللي معطّلة <bdi>USER2</bdi>. لازم يساوي <bdi>BLOCKING_SID</bdi> في نفس الصف.</dd></div><div><dt dir="ltr">WAITING_EVENT</dt><dd>رسالة <bdi>enq: TX - row lock contention</bdi> معناها إن الجلسة مستنية قفل صف من معاملة تانية.</dd></div><div><dt dir="ltr">BLOCKER_WAITS_FOR</dt><dd>ده عمود <bdi>BLOCKING_SESSION</bdi> عند <bdi>USER1</bdi>. فاضي هنا لأن الجلسة ماسكة الصف ومش مستنية حد.</dd></div><div><dt dir="ltr">BLOCKING_EVENT</dt><dd>ممكن يظهر <bdi>SQL</bdi>*<bdi>Net message from client</bdi>. الجلسة مستنية أمر جديد من المستخدم ولسه محتفظة بالقفل.</dd></div><div><dt dir="ltr">No rows selected</dt><dd>بعد التراجع مفيش انتظار بين الجلسات المعروضة. لو ظهر في الخطوة ٣ اتأكد إن خطوة ٢ لسه مستنية وإن <bdi>Auto Commit</bdi> مقفول.</dd></div></dl><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/I_Blocking" target="_blank" rel="noopener">Tasks / I &nbsp; · &nbsp; 02, 03, 04, 05, 06, 07</a><a href="#J">Next &nbsp; J →</a></footer></article>
 <article id="J"><div class="kicker">TASK J &nbsp; / &nbsp; 10 OF 11</div><h2>Deadlock</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 190, 201–203</div><p dir="rtl">خلّص <bdi>I</bdi> قبل ما تبدأ. شيت <bdi>USER1</bdi> ماسك عملية شراء، وشيت <bdi>USER2</bdi> ماسك منتج. كل واحد هيطلب الصف اللي مع التاني.</p><section><div class="bar"><b>1 · POS_USER1</b><button data-copy="J0">نسخ الكود</button></div><p dir="rtl">امسك صف رقم <bdi>1</bdi> في <bdi>PURCHASES</bdi>.</p><pre><code id="J0"><span class="comment">-- Task J | Deadlock</span>
 <span class="comment">-- Run as: USER1 (POS_USER1)</span>
 <span class="comment">-- Purpose: 1. Lock the purchase row.</span>
@@ -709,23 +877,22 @@ Rollback complete.
 
 
 no rows selected</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">DEADLOCK</dt><dd>دائرة انتظار. كل جلسة ماسكة صف ومحتاجة صف ماسكاه الجلسة التانية.</dd></div><div><dt dir="ltr">ORA-00060</dt><dd><bdi>Oracle</bdi> اكتشف التعارض وألغى أمر واحد. التعديلات الأقدم ممكن تكون لسه ماسكة أقفال، عشان كده بنرجع المعاملتين.</dd></div><div><dt dir="ltr">1 row updated</dt><dd>بعد التراجع الأول، التحديث اللي كان مستني قدر يكمّل. لسه لازم تتراجع عنه.</dd></div><div><dt dir="ltr">No rows selected</dt><dd>استعلام المدير مش شايف جلسة منتظرة. ده فحص للانتظار، وخطوتا التراجع مطلوبتين في كل الأحوال.</dd></div></dl><footer><a href="https://github.com/AliMSHusseinDev/Database-project-2/tree/main/Tasks/J_Deadlock" target="_blank" rel="noopener">Tasks / J &nbsp; · &nbsp; 02, 03, 04, 05, 06A, 06B, 07</a><a href="#K">Next &nbsp; K →</a></footer></article>
-<article id="K"><div class="kicker">TASK K &nbsp; / &nbsp; 11 OF 11</div><h2>Trigger &amp; Log Table</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 118, 170, 173–174, 190</div><p dir="rtl">اعرض تعريف التريجر، أضف عملية مؤقتة وعدّل تاريخها. طابق الرقم المطبوع مع صفّين في سجل التغييرات.</p><section><div class="bar"><b>POS_USER2</b><button data-copy="K0">نسخ الكود</button></div><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="K0"><span class="comment">-- Task K | Trigger and Log Table</span>
+<article id="K"><div class="kicker">TASK K &nbsp; / &nbsp; 11 OF 11</div><h2>Trigger &amp; Log Table</h2><div class="reference">DB2_ALL_Sections.pdf &nbsp; · &nbsp; pp. 118, 160, 170, 173–174, 190</div><p dir="rtl">اعرض التريجر، أضف عملية مؤقتة وعدّل تاريخها. اللوب بيقرأ من <bdi>PURCHASES_LOG</bdi> السطرين اللي ليهم نفس رقم العملية الجديدة.</p><section><div class="bar"><b>POS_USER2</b><button data-copy="K0">نسخ الكود</button></div><label class="toggle" dir="rtl"><input type="checkbox" onchange="this.closest('section').classList.toggle('expanded',this.checked)"> إظهار أوامر تنسيق النتيجة &nbsp; · &nbsp; بتتنسخ تلقائيًا مع الكود</label><pre><code id="K0"><span class="comment">-- Task K | Trigger and Log Table</span>
 <span class="comment">-- Run as: USER2 (POS_USER2)</span>
 <span class="comment">-- Purpose: Check when the audit trigger runs.</span>
 <span class="extra"><span class="kw">SET</span> LINESIZE 175
 </span><span class="extra"><span class="kw">SET</span> PAGESIZE 50
 </span><span class="extra"><span class="kw">COLUMN</span> trigger_name <span class="kw">FORMAT</span> A18
+</span><span class="extra"><span class="kw">COLUMN</span> table_name <span class="kw">FORMAT</span> A12
 </span><span class="extra"><span class="kw">COLUMN</span> triggering_event <span class="kw">FORMAT</span> A18
-</span><span class="extra"><span class="kw">COLUMN</span> actiontype <span class="kw">FORMAT</span> A10
-</span><span class="extra"><span class="kw">COLUMN</span> actiontime <span class="kw">FORMAT</span> A32
 </span><span class="kw">SET</span> AUTOCOMMIT <span class="kw">OFF</span>
-<span class="kw">SELECT</span> trigger_name, trigger_type, triggering_event
+<span class="kw">SELECT</span> trigger_name, table_name, trigger_type, triggering_event, status
 <span class="kw">FROM</span> all_triggers
 <span class="kw">WHERE</span> owner = <span class="literal">'USER1'</span> AND trigger_name = <span class="literal">'PURCHASES_AUDIT'</span>;
 
 <span class="comment">-- Task K | Trigger and Log Table</span>
 <span class="comment">-- Run as: USER2 (POS_USER2)</span>
-<span class="comment">-- Purpose: Insert one purchase and update its date.</span>
+<span class="comment">-- Purpose: Insert one purchase, update it, then print only its two log rows.</span>
 <span class="kw">SET</span> SERVEROUTPUT <span class="kw">ON</span>
 <span class="kw">DECLARE</span>
   sale_id NUMBER;
@@ -738,45 +905,31 @@ no rows selected</pre></details><h3 dir="rtl">معاني المصطلحات</h3>
   VALUES (sale_id, 2, 1, SYSDATE, 2, 2 * price_each);
   <span class="kw">UPDATE</span> user1.purchases <span class="kw">SET</span> purchasedate = purchasedate + 1
   <span class="kw">WHERE</span> purchaseid = sale_id;
-  DBMS_OUTPUT.PUT_LINE(<span class="literal">'Test purchase ID = '</span> || sale_id);
+  DBMS_OUTPUT.PUT_LINE(<span class="literal">'LOGID | PURCHASEID | ACTIONTYPE | ACTIONTIME'</span>);
+  <span class="kw">FOR</span> rec <span class="kw">IN</span> (<span class="kw">SELECT</span> * <span class="kw">FROM</span> user1.purchases_log
+              <span class="kw">WHERE</span> purchaseid = sale_id <span class="kw">ORDER BY</span> logid) <span class="kw">LOOP</span>
+    DBMS_OUTPUT.PUT_LINE(rec.logid || <span class="literal">' | '</span> || rec.purchaseid || <span class="literal">' | '</span> ||
+                         rec.actiontype || <span class="literal">' | '</span> || rec.actiontime);
+  <span class="kw">END</span> <span class="kw">LOOP</span>;
 <span class="kw">END</span>;
 /
-
-<span class="comment">-- Task K | Trigger and Log Table</span>
-<span class="comment">-- Run as: USER2 (POS_USER2)</span>
-<span class="comment">-- Purpose: Show the log, then undo both changes.</span>
-<span class="kw">SELECT</span> logid, purchaseid, actiontype, actiontime
-<span class="kw">FROM</span> user1.purchases_log
-<span class="kw">ORDER BY</span> logid <span class="kw">DESC</span>;
 <span class="kw">ROLLBACK</span>;
 
-<span class="comment">-- Find the printed purchase ID twice. INSERT and UPDATE have different log IDs.</span>
-<span class="comment">-- ROLLBACK removes the test purchase and both log rows. Sequence IDs can skip.</span></code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>دوّر على <bdi>Test purchase ID</bdi>. لنفس الرقم هتلاقي <bdi>INSERT</bdi> و <bdi>UPDATE</bdi> برقمين مختلفين في <bdi>LOGID</bdi>. الترتيب تنازلي فالتعديل هيظهر فوق الإضافة.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">TRIGGER_NAME       TRIGGER_TYPE     TRIGGERING_EVENT
------------------- ---------------- ------------------
-PURCHASES_AUDIT    AFTER EACH ROW   INSERT OR UPDATE
+<span class="comment">-- Both rows have the same purchase ID. INSERT and UPDATE have different log IDs.</span>
+<span class="comment">-- ROLLBACK removes the test purchase and both log rows. Sequence IDs can skip.</span></code></pre></section><div class="result" dir="rtl"><strong>ورّي المعيدة إيه؟</strong><br>ورّيها <bdi>PURCHASES_AUDIT</bdi> على <bdi>PURCHASES</bdi> وحالته <bdi>ENABLED</bdi>. تحتها هتلاقي <bdi>INSERT</bdi> وبعده <bdi>UPDATE</bdi> لنفس <bdi>PURCHASEID</bdi>. لكل حدث <bdi>LOGID</bdi> ووقت خاص بيه.</div><details dir="rtl"><summary>نتيجة تجربة فعلية على Oracle XE</summary><pre dir="ltr">TRIGGER_NAME       TABLE_NAME   TRIGGER_TYPE     TRIGGERING_EVENT   STATUS
+------------------ ------------ ---------------- ------------------ --------
+PURCHASES_AUDIT    PURCHASES    AFTER EACH ROW   INSERT OR UPDATE   ENABLED
 
 1 row selected.
 
-Test purchase ID = 18
+LOGID | PURCHASEID | ACTIONTYPE | ACTIONTIME
+49 | 22 | INSERT | 16-DEC-26 09.46.31.904161 AM
+50 | 22 | UPDATE | 16-DEC-26 09.46.31.904343 AM
 
 PL/SQL procedure successfully completed.
 
 
-     LOGID PURCHASEID ACTIONTYPE ACTIONTIME
----------- ---------- ---------- --------------------------------
-        36         18 UPDATE     16-DEC-26 09.14.25.974529 AM
-        35         18 INSERT     16-DEC-26 09.14.25.974352 AM
-         6          6 INSERT     16-DEC-26 09.08.01.210692 AM
-         5          5 INSERT     16-DEC-26 09.08.01.209155 AM
-         4          4 INSERT     16-DEC-26 09.08.01.207119 AM
-         3          3 INSERT     16-DEC-26 09.08.01.204651 AM
-         2          2 INSERT     16-DEC-26 09.08.01.199915 AM
-         1          1 INSERT     16-DEC-26 09.08.01.195231 AM
-
-8 rows selected.
-
-
-Rollback complete.</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">AFTER EACH ROW</dt><dd>التريجر بيشتغل بعد كل صف اتأثر بالأمر.</dd></div><div><dt dir="ltr">INSERT OR UPDATE</dt><dd>الإضافة والتعديل بيشغّلوا التريجر تلقائيًا. مش بنضيف أي صف في السجل بإيدنا.</dd></div><div><dt dir="ltr">NEXTVAL</dt><dd>بيولّد رقم عملية شراء جديد. ممكن الأرقام يبقى فيها فجوات حتى بعد <bdi>ROLLBACK</bdi>.</dd></div><div><dt dir="ltr">PURCHASEID / LOGID</dt><dd>الأول رقم عملية الشراء، والتاني رقم الحدث في السجل. عملية واحدة ليها حدثين في التجربة.</dd></div><div><dt dir="ltr">ACTIONTYPE / ACTIONTIME</dt><dd>نوع التغيير وتوقيته. السجل بيظهر قبل التراجع، وبعده بيفضل الست سجلات الأصليين بس.</dd></div></dl><details><summary>Original SQL · Create Trigger &nbsp; / &nbsp; للشرح فقط</summary><pre><span class="comment">-- Task K | Trigger</span>
+Rollback complete.</pre></details><h3 dir="rtl">معاني المصطلحات</h3><dl dir="rtl"><div><dt dir="ltr">AFTER EACH ROW</dt><dd>التريجر بيشتغل بعد كل صف اتأثر بالأمر.</dd></div><div><dt dir="ltr">INSERT OR UPDATE</dt><dd>الإضافة والتعديل بيشغّلوا التريجر تلقائيًا. مش بنضيف أي صف في السجل بإيدنا.</dd></div><div><dt dir="ltr">FOR rec IN</dt><dd>نفس فكرة اللوب في السكشن. الشرط بيختار سجلات العملية الجديدة بس وبنطبع كل سجل في سطر.</dd></div><div><dt dir="ltr">NEXTVAL</dt><dd>بيولّد رقم عملية شراء جديد. ممكن الأرقام يبقى فيها فجوات حتى بعد <bdi>ROLLBACK</bdi>.</dd></div><div><dt dir="ltr">PURCHASEID / LOGID</dt><dd>الأول رقم عملية الشراء، والتاني رقم الحدث في السجل. عملية واحدة ليها حدثين في التجربة.</dd></div><div><dt dir="ltr">ACTIONTYPE / ACTIONTIME</dt><dd>نوع التغيير وتوقيته. السجل بيظهر قبل التراجع، وبعده بيفضل الست سجلات الأصليين بس.</dd></div></dl><details><summary>Original SQL · Create Trigger &nbsp; / &nbsp; للشرح فقط</summary><pre><span class="comment">-- Task K | Trigger</span>
 <span class="comment">-- Run as: USER1</span>
 <span class="comment">-- Purpose: Log each purchase insert or update in the same transaction.</span>
 CREATE OR REPLACE TRIGGER purchases_audit
@@ -797,6 +950,7 @@ AFTER <span class="kw">INSERT</span> OR <span class="kw">UPDATE</span> <span cla
 <script>
 const links=[...document.querySelectorAll('nav a')];
 function show(){
+ document.querySelector(".cover").open=false;
  const key=/^#[A-K]$/.test(location.hash)?location.hash:'#A';
  document.querySelectorAll('article').forEach(a=>a.hidden='#'+a.id!==key);
  links.forEach(a=>{if(a.hash===key){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.clientWidth/2}else a.removeAttribute('aria-current')});
