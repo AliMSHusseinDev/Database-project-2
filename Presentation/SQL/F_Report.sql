@@ -1,9 +1,11 @@
--- POS_USER1 | One line per purchase
+-- Task F | Report Block
+-- Run as: USER1 (POS_USER1)
+-- Purpose: Print each sale and label its quantity.
 SET SERVEROUTPUT ON
 DECLARE
-  label_text VARCHAR2(16);
+  size_name VARCHAR2(20);
 BEGIN
-  FOR r IN (
+  FOR sale IN (
     SELECT c.name AS customer, p.name AS product, p.category,
            s.purchasedate, s.quantity, s.total
     FROM purchases s
@@ -11,17 +13,19 @@ BEGIN
     JOIN products p ON p.productid = s.productid
     ORDER BY s.purchaseid
   ) LOOP
-    IF r.quantity >= 10 THEN
-      label_text := 'BULK PURCHASE';
-    ELSIF r.quantity >= 2 THEN
-      label_text := 'REGULAR';
+    IF sale.quantity >= 10 THEN
+      size_name := 'BULK PURCHASE';
+    ELSIF sale.quantity >= 2 THEN
+      size_name := 'REGULAR';
     ELSE
-      label_text := 'SINGLE ITEM';
+      size_name := 'SINGLE ITEM';
     END IF;
-
-    DBMS_OUTPUT.PUT_LINE(r.customer || ' | ' || r.product || ' | ' ||
-      r.category || ' | ' || TO_CHAR(r.purchasedate, 'YYYY-MM-DD HH24:MI') ||
-      ' | ' || r.quantity || ' | ' || r.total || ' | ' || label_text);
+    DBMS_OUTPUT.PUT_LINE(sale.customer || ' | ' || sale.product || ' | ' ||
+      sale.category || ' | ' || TO_CHAR(sale.purchasedate, 'YYYY-MM-DD HH24:MI') ||
+      ' | ' || sale.quantity || ' | ' || sale.total || ' | ' || size_name);
   END LOOP;
 END;
 /
+
+-- One loop per purchase. The first true condition wins.
+-- 1 = single item, 2 to 9 = regular, 10 or more = bulk.

@@ -1,3 +1,4 @@
+-- Task E | Stored Procedure
 -- Run as: USER2
 -- Purpose: Test each rejection and check that it leaves no changes.
 -- Expected: Nine rejected calls. The original stock, sales and logs remain.

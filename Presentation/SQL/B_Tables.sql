@@ -1,19 +1,48 @@
--- POS_USER1 | P = primary key, R = foreign key, C = check, U = unique
-SET LINESIZE 150
+-- Task B | Tables, Constraints and Data
+-- Run as: USER1 (POS_USER1)
+-- Purpose: Show keys and checks on the four project tables.
+SET LINESIZE 175
 SET PAGESIZE 50
-COLUMN source_name FORMAT A16
-COLUMN kind FORMAT A10
-COLUMN item FORMAT A28
-COLUMN details FORMAT A60
-
-SELECT table_name AS source_name, constraint_type AS kind,
-       constraint_name AS item, NVL(search_condition_vc, r_constraint_name) AS details
+COLUMN table_name FORMAT A15
+COLUMN constraint_type FORMAT A15
+COLUMN constraint_name FORMAT A26
+COLUMN r_constraint_name FORMAT A18
+COLUMN search_condition_vc FORMAT A62
+COLUMN sequence_name FORMAT A19
+COLUMN name FORMAT A16
+COLUMN category FORMAT A10
+COLUMN phone FORMAT A14
+SELECT table_name, constraint_type, constraint_name,
+       r_constraint_name, search_condition_vc, status
 FROM user_constraints
 WHERE generated = 'USER NAME'
-UNION ALL
-SELECT 'SEQUENCES', 'ID', sequence_name, NULL FROM user_sequences
-UNION ALL
-SELECT 'PRODUCTS', 'DATA', name, category FROM products
-UNION ALL
-SELECT 'CUSTOMERS', 'DATA', name, phone FROM customers
-ORDER BY 1, 2, 3;
+ORDER BY table_name, constraint_type;
+
+-- Task B | Tables, Constraints and Data
+-- Run as: USER1 (POS_USER1)
+-- Purpose: Show the four ID sequences.
+SELECT sequence_name FROM user_sequences;
+
+-- Task B | Tables, Constraints and Data
+-- Run as: USER1 (POS_USER1)
+-- Purpose: Show reference products and stock.
+SELECT * FROM products ORDER BY productid;
+
+-- Task B | Tables, Constraints and Data
+-- Run as: USER1 (POS_USER1)
+-- Purpose: Show reference customers.
+SELECT * FROM customers ORDER BY customerid;
+
+-- Task B | Tables, Constraints and Data
+-- Run as: USER1 (POS_USER1)
+-- Purpose: Count the purchases in the project.
+SELECT COUNT(*) AS sales FROM purchases;
+
+-- Task B | Tables, Constraints and Data
+-- Run as: USER1 (POS_USER1)
+-- Purpose: Count the audit rows.
+SELECT COUNT(*) AS log_rows FROM purchases_log;
+
+-- P = primary key, R = foreign key, C = check, U = unique.
+-- R_CONSTRAINT_NAME is the referenced key. SEARCH_CONDITION_VC is the check.
+-- ENABLED means Oracle enforces the rule. Each sequence generates IDs.

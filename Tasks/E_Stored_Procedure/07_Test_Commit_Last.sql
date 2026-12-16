@@ -1,5 +1,6 @@
 -- Task E | Stored Procedure
 -- Run as: USER2, in a clean session with no pending changes.
+-- Purpose: Verify a committed sale and its stock change.
 -- Run ONLY after all other task tests and baseline checks.
 -- This demonstration permanently adds one sale and reduces stock.
 -- Use the launcher to rebuild the original sample data.

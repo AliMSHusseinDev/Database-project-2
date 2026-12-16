@@ -1,4 +1,6 @@
--- DBA creates a marked local account and its role after the safety checks.
+-- Task A | Users Roles Privileges
+-- Run as: SYS AS SYSDBA in the project PDB during setup.
+-- Purpose: Create the manager and grant the management role.
 CREATE USER manager_user IDENTIFIED BY "&manager_pw" PROFILE pos17_xe_demo;
 CREATE ROLE manager_role;
 GRANT manager_role TO manager_user;

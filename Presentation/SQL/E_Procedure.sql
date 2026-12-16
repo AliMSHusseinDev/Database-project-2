@@ -1,31 +1,46 @@
--- POS_USER2 | One sale and four expected errors
-SET SERVEROUTPUT ON
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
+-- Purpose: Read the stock before the sale.
+SET AUTOCOMMIT OFF
+SELECT stockquantity FROM user1.products WHERE productid = 1;
+
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
+-- Purpose: Sell one unit to customer 1.
+EXEC user1.register_purchase(1, 1, 1)
+
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
+-- Purpose: Check the new stock, then undo the test sale.
+SELECT stockquantity FROM user1.products WHERE productid = 1;
+ROLLBACK;
+
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
+-- Purpose: Ask for more than the available stock. Expect ORA-20001.
 DECLARE
   stock NUMBER;
-  PROCEDURE try_sale(product_id NUMBER, customer_id NUMBER, qty NUMBER) IS
-  BEGIN
-    user1.register_purchase(product_id, customer_id, qty);
-    DBMS_OUTPUT.PUT_LINE('Sale accepted');
-  EXCEPTION
-    WHEN OTHERS THEN
-      IF SQLCODE NOT BETWEEN -20004 AND -20001 THEN RAISE; END IF;
-      DBMS_OUTPUT.PUT_LINE(SQLERRM);
-  END;
 BEGIN
-  SAVEPOINT demo_e;
   SELECT stockquantity INTO stock FROM user1.products WHERE productid = 1;
-  DBMS_OUTPUT.PUT_LINE('Stock before = ' || stock);
-  try_sale(1, 1, 1);
-  SELECT stockquantity INTO stock FROM user1.products WHERE productid = 1;
-  DBMS_OUTPUT.PUT_LINE('Stock after = ' || stock);
-  try_sale(1, 1, stock + 1);  -- Insufficient stock
-  try_sale(-1, 1, 1);         -- Unknown product
-  try_sale(1, -1, 1);         -- Unknown customer
-  try_sale(1, 1, 0);          -- Invalid quantity
-  ROLLBACK TO demo_e;
-EXCEPTION
-  WHEN OTHERS THEN
-    ROLLBACK TO demo_e;
-    RAISE;
+  user1.register_purchase(1, 1, stock + 1);
 END;
 /
+
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
+-- Purpose: Try an unknown product. Expect ORA-20002.
+EXEC user1.register_purchase(-1, 1, 1)
+
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
+-- Purpose: Try an unknown customer. Expect ORA-20003.
+EXEC user1.register_purchase(1, -1, 1)
+
+-- Task E | Stored Procedure
+-- Run as: USER2 (POS_USER2)
+-- Purpose: Try zero units. Expect ORA-20004.
+EXEC user1.register_purchase(1, 1, 0)
+ROLLBACK;
+
+-- Arguments are product ID, customer ID and quantity, in that order.
+-- RAISE_APPLICATION_ERROR rejects each invalid sale. These four errors are expected.
