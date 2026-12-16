@@ -39,6 +39,12 @@ Stopping the test listener reproduced ORA-12541. Full_Setup.sql stopped before a
 
 Wine tests used simulated registry entries, service states and Oracle tools. They covered a non-default home number with spaces in its path, an unrelated Oracle home, ambiguous listeners, missing XE, stopped and running services, a denied start and authentication fallback. Physical Windows services, UAC and the SQL Developer desktop were unavailable.
 
+### Repair v2
+
+The repair reports RUNNING, STOPPED or START_PENDING and stops on an unreadable service state. When localhost fails, it checks the TCP bindings for the matched XE listener process and looks for XEPDB1 with an XE instance in READY state. An alternate address is for existing demos only. The installer still requires localhost:1521. No shared listener configuration is edited.
+
+Wine with simulated services and utilities exercised stopped, running, ambiguous, access-denied, unreadable and alternate-address cases. PowerShell with simulated Windows service and socket information used actual Oracle 21c XE listener output on 127.0.0.1. The helper rejected an unrelated home, no sockets and a different database instance. A simulated second port produced its own connection file. SQLcl imported all four generated loopback profiles, connected USER1, USER2 and MANAGER_USER to XEPDB1 and ran Start_POS.sql. The actual Windows host binding and SQL Developer GUI remain unverified.
+
 ### Earlier XE checks
 
 | Actual run | Result |

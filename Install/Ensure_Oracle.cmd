@@ -4,6 +4,8 @@ rem Only service startup and registration may be retried, never project setup.
 set "check=%TEMP%\POS17-Listener.log"
 set "network=%TEMP%\POS17-Network.log"
 set "auth=0"
+set "makeProfile=no"
+if /I "%~1"=="repair" set "makeProfile=yes"
 echo Checking localhost:1521 before opening the project...
 call :listen
 if not errorlevel 1 goto database
@@ -11,6 +13,7 @@ if not defined listener goto noListener
 set "service=%listener%"
 call :startService
 if errorlevel 1 goto serviceError
+if "%serviceState%"=="RUNNING" goto alternate
 set /a attempts=0
 :waitListener
 timeout /t 2 /nobreak >nul
@@ -18,12 +21,25 @@ call :listen
 if not errorlevel 1 goto database
 set /a attempts+=1
 if %attempts% LSS 20 goto waitListener
+
+:alternate
+rem A running XE service may bind only to the PC address or another port.
+set "service=%dbService%"
+call :startService
+if errorlevel 1 goto serviceError
+call :listen
+if not errorlevel 1 goto prepareDatabase
+if not exist "Install\Locate_XE.cmd" goto noListener
+echo Checking the actual local addresses of the XE listener...
+call Install\Locate_XE.cmd
+if "%errorlevel%"=="18" exit /b 18
 goto noListener
 
 :database
 set "service=%dbService%"
 call :startService
 if errorlevel 1 goto serviceError
+:prepareDatabase
 set /a attempts=0
 :prepare
 set /a attempts+=1
@@ -70,9 +86,18 @@ findstr /L /C:"TNS-12541" /C:"TNS-12535" "%check%" >nul && exit /b 1
 exit /b 0
 
 :startService
-rem Use the numeric service state, independent of Windows display language.
-"%sc%" query "%service%" | findstr /R /C:":  *1  *" >nul
-if errorlevel 1 exit /b 0
+rem Never interpret an unreadable state as RUNNING.
+set "stateLog=%TEMP%\POS17-%service%.log"
+set "serviceState="
+"%sc%" query "%service%" >"%stateLog%" 2>&1
+set "startCode=%errorlevel%"
+if not "%startCode%"=="0" goto unknownState
+findstr /R /C:":  *4  *" "%stateLog%" >nul && set "serviceState=RUNNING"
+findstr /R /C:":  *2  *" "%stateLog%" >nul && set "serviceState=START_PENDING"
+findstr /R /C:":  *1  *" "%stateLog%" >nul && set "serviceState=STOPPED"
+if not defined serviceState goto unknownState
+echo %service%: %serviceState%
+if not "%serviceState%"=="STOPPED" exit /b 0
 echo Starting %service%...
 "%sc%" start "%service%" >nul 2>&1
 set "startCode=%errorlevel%"
@@ -85,6 +110,12 @@ echo Windows needs permission to start %service%.
 set "startCode=%errorlevel%"
 if "%startCode%"=="1056" exit /b 0
 exit /b %startCode%
+
+:unknownState
+echo Cannot verify the state of %service%. No service was restarted.
+type "%stateLog%"
+if "%startCode%"=="0" set "startCode=1"
+exit /b 1
 
 :serviceError
 echo Windows could not start %service%. Code %startCode%.
@@ -100,6 +131,8 @@ type "%check%"
 exit /b 1
 
 :notRegistered
+if defined listener if exist "Install\Locate_XE.cmd" call Install\Locate_XE.cmd
+if "%errorlevel%"=="18" exit /b 18
 echo A listener answered, but XEPDB1 is not registered on localhost:1521.
 echo Check OracleServiceXE and the listener port. No project accounts were changed.
 echo See "%check%" and "%network%".

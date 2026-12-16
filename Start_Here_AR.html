@@ -32,10 +32,12 @@ a{color:#00675d;font-weight:bold;text-underline-offset:4px}
 </section>
 <section><h2>لو ظهر <bdi>ORA-12541</bdi> والمشروع متثبت</h2>
 <p>البرنامج ما قدرش يوصل للـ <bdi>Listener</bdi> على <code>localhost:1521</code>. افتح <code>Repair_XE.bat</code> ووافق لو ويندوز طلب تشغيل خدمة تخص XE. الأداة بتتحقق من تسجيل <code>XEPDB1</code> من غير إعادة تثبيت المشروع أو تغيير حساباته.</p>
+<p>لو ظهر <code>XEPDB1 READY</code> ومعاه <bdi>Hostname</bdi> و<bdi>Port</bdi>، افتح خصائص <code>POS_USER1</code> واكتب القيم اللي ظهرت. استخدم <bdi>Service name</bdi> بقيمة <code>XEPDB1</code> واضغط <bdi>Test</bdi>. احفظ التعديل لما النتيجة تبقى <bdi>Success</bdi>.</p>
+<p>أو استورد ملف <code>POS-XE-Local-*.json</code> اللي الأداة أنشأته في نفس الفولدر لو لقت عنوان شغّال. استخدم <code>POS_USER1_LOCAL</code> للعرض. الملف للجهاز ده بس وبيانات الاتصال الأصلية بتفضل زي ما هي. لو عنوان الجهاز اتغيّر، شغّل الأداة تاني. التثبيت الجديد لسه محتاج <code>localhost:1521</code>.</p>
 <p>لو استمر الخطأ، اضغط <code>Win + R</code> واكتب <code>services.msc</code>. راجع <code>OracleServiceXE</code> وخدمة <bdi>TNSListener</bdi> اللي مسارها في نفس مجلد <bdi>bin</bdi> بتاع XE. شغّل الخدمة المتوقفة فقط. لو الخدمة شغالة، راجع عنوان الاستماع والمنفذ من تقرير <code>Check_Oracle.bat</code> في <code>%TEMP%\\POS17-Check.log</code>.</p>
 <p>لو <code>OracleServiceXE</code> مش موجودة، الجهاز محتاج تثبيت أو إصلاح <bdi>Oracle Database 21c XE</bdi>. تغيير اسم الاتصال لوحده مش هينشئ قاعدة بيانات.</p></section>
 <section><h2>اتصالات المشروع</h2>
-<p>في <bdi>SQL Developer</bdi> اختار خصائص <code>POS_USER1</code>. اتأكد إن <bdi>Service name</bdi> هو <code>XEPDB1</code> والعنوان <code>localhost</code> والمنفذ <code>1521</code>. اضغط <bdi>Test</bdi> ثم <bdi>Connect</bdi>.</p>
+<p>في <bdi>SQL Developer</bdi> اختار خصائص <code>POS_USER1</code>. في الإعداد الافتراضي اتأكد إن <bdi>Service name</bdi> هو <code>XEPDB1</code> والعنوان <code>localhost</code> والمنفذ <code>1521</code>. اضغط <bdi>Test</bdi> ثم <bdi>Connect</bdi>.</p>
 <p>لو الاتصالات قديمة أو ناقصة، اضغط يمين على <bdi>Oracle Connections</bdi> واختار <bdi>Import Connections</bdi>. افتح <code>Install\\POS-connections.json</code> واختار <bdi>Strip</bdi>. خُد نسخة احتياطية قبل استبدال اتصالات المشروع القديمة. أول نتيجة بعد <code>F5</code> لازم تعرض <code>USER1</code> و<code>XEPDB1</code>.</p></section>
 <section><h2>لو ملفات التاسكات بتفتح في Microsoft</h2>
 <p>افتح <code>Set_SQL_Developer.bat</code> مرة واحدة. لو ويندوز طلب تأكيد، اختار Oracle SQL Developer لكل ملفات <code>.sql</code> واضغط <bdi>Set default</bdi>. أو دوس يمين على ملف SQL واختار <bdi>Open with → Choose another app → Oracle SQL Developer → Always</bdi>. تقدر كمان تسحب ملف SQL على ملف الإعداد عشان تفتحه من غير تنفيذ.</p></section>

@@ -15,6 +15,7 @@ if errorlevel 1 goto help
 if not exist "Install\%pos_json%" goto incomplete
 set "option="
 call Install\Ensure_Oracle.cmd
+if "%errorlevel%"=="18" goto alternateAddress
 if "%errorlevel%"=="17" goto passwordLogin
 if errorlevel 1 goto help
 
@@ -90,6 +91,13 @@ findstr /X /C:"POS17 USER1 CONNECTED TO XEPDB1" "%TEMP%\POS17-Login.log" >nul ||
 echo Verified POS_USER1 on localhost:1521/XEPDB1.
 call Set_SQL_Developer.bat --open
 if errorlevel 1 goto manual
+goto done
+
+:alternateAddress
+echo Setup stopped before any project changes. The installer requires localhost:1521.
+echo For an existing demo use the settings above or run Repair_XE.bat for a separate import file.
+set "rc=1"
+pause
 goto done
 
 :loginFailed
